@@ -740,6 +740,7 @@ body.dark .ctlval { background: #24444d; }
       <button class="btn alt block" id="coverHomeBtn">🏠 الذهاب إلى الرئيسية</button>
       <p class="small">ملخصات مبسّطة بأسلوبنا الخاص مبنية على فهرس الكتاب المدرسي — ليست نص الكتاب الرسمي.</p>
     </div>
+    <div class="card center about-card"><h3 style="margin:0 0 8px">ℹ️ عن التطبيق</h3><p>هذا العمل خالص لوجه الله تعالى مني أنا الطالبة / آلاء نائف، مدرسة نعمة رسام.</p><p>لملاحظاتكم وآرائكم تواصلوا معي على الرقم السعودي:</p><a class="btn block" href="https://wa.me/966531519289" target="_blank" rel="noopener" style="text-decoration:none;display:block;text-align:center">واتساب 966531519289+</a></div>
   </section>
 
   <!-- HOME -->
@@ -859,6 +860,13 @@ body.dark .ctlval { background: #24444d; }
   <section class="screen" id="scr-summary">
     <button class="backbtn" id="sumBack">→ رجوع</button>
     <div id="sumBody"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="screen" id="scr-about">
+    <button class="backbtn" onclick="show('home')">→ رجوع</button>
+    <h2 class="sec">ℹ️ عن التطبيق</h2>
+    <div class="card center about-card"><p>هذا العمل خالص لوجه الله تعالى مني أنا الطالبة / آلاء نائف، مدرسة نعمة رسام.</p><p>لملاحظاتكم وآرائكم تواصلوا معي على الرقم السعودي:</p><a class="btn block" href="https://wa.me/966531519289" target="_blank" rel="noopener" style="text-decoration:none;display:block;text-align:center">واتساب 966531519289+</a></div>
   </section>
 
   <!-- SEARCH -->
@@ -1283,8 +1291,8 @@ var ARNUM = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
 function arNum(n){ return (""+n); }
 
 /* ================= التنقّل ================= */
-var NAVMAP = { home:"scr-home", units:"scr-units", book:"scr-book", quiz:"scr-quiz", table:"scr-table", tools:"scr-tools", exam:"scr-exam", summary:"scr-summary", search:"scr-search", cover:"scr-cover", lab:"scr-lab", games:"scr-games" };
-var TITLES = { home:"كيمياء أول ثانوي", units:"فهرس المحتويات", book:"الكتاب", quiz:"الاختبار", table:"الجدول الدوري", tools:"الأدوات", exam:"الامتحان النهائي", summary:"ملخص ليلة الامتحان", search:"البحث", cover:"كيمياء أول ثانوي", lab:"المختبر الافتراضي", games:"ألعاب الكيمياء" };
+var NAVMAP = { home:"scr-home", units:"scr-units", book:"scr-book", quiz:"scr-quiz", table:"scr-table", tools:"scr-tools", exam:"scr-exam", summary:"scr-summary", about:"scr-about", search:"scr-search", cover:"scr-cover", lab:"scr-lab", games:"scr-games" };
+var TITLES = { home:"كيمياء أول ثانوي", units:"فهرس المحتويات", book:"الكتاب", quiz:"الاختبار", table:"الجدول الدوري", tools:"الأدوات", exam:"الامتحان النهائي", summary:"ملخص ليلة الامتحان", about:"عن التطبيق", search:"البحث", cover:"كيمياء أول ثانوي", lab:"المختبر الافتراضي", games:"ألعاب الكيمياء" };
 function show(name){
   if (name !== "lab" && typeof EXP !== "undefined" && EXP.timer){ clearInterval(EXP.timer); EXP.timer = null; }
   if (name !== "quiz") stopTimer();
@@ -1313,6 +1321,7 @@ function buildDrawer(){
   h += '<button class="ditem" data-dgo="games">🎮 ألعاب الكيمياء</button>';
   h += '<button class="ditem" data-dgo="exam">📝 الامتحان النهائي</button>';
   h += '<button class="ditem" data-dgo="search">🔍 البحث في الدروس</button>';
+  h += '<button class="ditem" data-dgo="about">ℹ️ عن التطبيق</button>';
   h += "<h3>📖 الفصول</h3>";
   for (var i=0;i<UNITS.length;i++){ h += '<button class="ditem dunit" data-dunit="'+i+'">الفصل '+(i+1)+": "+UNITS[i].t+"</button>"; }
   h += "<h3>⚙️ إعدادات</h3>";
