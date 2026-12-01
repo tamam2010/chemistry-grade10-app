@@ -1,0 +1,2525 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كيمياء الصف الأول الثانوي — كتاب تفاعلي</title><style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0.08); }
+html, body { margin:0; padding:0; }
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7;
+  background: #eef4f3; color: #14232a;
+  padding-bottom: 76px;
+  transition: background .3s, color .3s;
+}
+body.dark { background: #0d1b1e; color: #e6f0ee; }
+button, input, select { font-family: inherit; font-size: 16px; min-height: 44px; }
+button { cursor: pointer; }
+.ltr { direction: ltr; unicode-bidi: embed; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+sub, sup { font-size: 0.68em; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed; top:0; right:0; left:0; z-index: 60;
+  background: #0f766e; color: #fff;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  height: 56px; padding: 0 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.topbar .tb-title { font-size: 17px; font-weight: bold; -webkit-box-flex:1; -webkit-flex:1; flex:1; text-align:center; white-space:nowrap; overflow:hidden; }
+.iconbtn {
+  background: rgba(255,255,255,.14); color:#fff; border:0; border-radius: 10px;
+  width: 44px; height: 44px; font-size: 20px; line-height: 1; padding:0;
+}
+.iconbtn:active { background: rgba(255,255,255,.3); }
+main { padding-top: 64px; max-width: 860px; margin: 0 auto; }
+.screen { display: none; padding: 6px 12px 20px; }
+.screen.on { display: block; }
+
+/* ---------- Drawer ---------- */
+.drawerWrap { position: fixed; top:0; right:0; left:0; bottom:0; z-index: 90; display:none; }
+.drawerWrap.on { display:block; }
+.drawerShade { position:absolute; top:0; right:0; left:0; bottom:0; background: rgba(0,0,0,.45); }
+.drawer {
+  position: absolute; top:0; bottom:0; right:0; width: 290px; max-width: 84%;
+  background: #ffffff; color:#14232a; overflow-y: auto; padding: 14px 0 20px;
+  box-shadow: -4px 0 18px rgba(0,0,0,.3);
+  -webkit-transform: translateX(105%); transform: translateX(105%);
+  transition: -webkit-transform .3s, transform .3s;
+}
+body.dark .drawer { background:#12262b; color:#e6f0ee; }
+.drawerWrap.on .drawer { -webkit-transform: translateX(0); transform: translateX(0); }
+.drawer h3 { margin: 10px 16px 6px; font-size: 15px; color: #0f766e; }
+.drawer a, .drawer button.ditem {
+  display: block; width: 100%; text-align: right; background: none; border: 0;
+  padding: 12px 16px; font-size: 16px; color: inherit; text-decoration: none; min-height: 48px;
+}
+.drawer a:active, .drawer button.ditem:active { background: rgba(15,118,110,.12); }
+.drawer .dunit { font-size: 14.5px; padding-top: 9px; padding-bottom: 9px; }
+
+/* ---------- Cards & buttons ---------- */
+.card {
+  background: #ffffff; border-radius: 16px; padding: 16px;
+  margin: 12px 0; box-shadow: 0 2px 10px rgba(20,50,55,.10);
+  transition: background .3s;
+}
+body.dark .card { background: #17333a; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.btn {
+  display: inline-block; border: 0; border-radius: 12px; padding: 10px 18px;
+  background: #0f766e; color: #fff; font-weight: bold; font-size: 16px; min-height: 48px;
+  transition: background .2s, -webkit-transform .15s, transform .15s;
+}
+.btn:active { -webkit-transform: scale(.97); transform: scale(.97); }
+.btn.alt { background: #e2e8f0; color: #14232a; }
+body.dark .btn.alt { background: #24444d; color: #e6f0ee; }
+.btn.warn { background: #d97706; }
+.btn.block { display: block; width: 100%; text-align: center; margin-top: 10px; }
+.btn:disabled { opacity: .45; }
+.pbar { background: #d7e3e1; border-radius: 99px; height: 14px; overflow: hidden; }
+body.dark .pbar { background: #24444d; }
+.pbar > div { background: #0f766e; height: 100%; border-radius: 99px; transition: width .5s; }
+.pbar.gold > div { background: #d97706; }
+.small { font-size: 13.5px; opacity: .8; }
+.stars { color: #d97706; font-size: 18px; letter-spacing: 2px; }
+.stars .off { color: #b9c6c4; }
+
+/* ---------- Cover ---------- */
+.cover {
+  text-align: center; padding: 34px 18px 26px; border-radius: 0 0 28px 28px;
+  background: #0f766e; color: #fff; margin: -6px -12px 8px;
+  background-image: -webkit-linear-gradient(160deg, #0f766e, #115e59 60%, #134e4a);
+  background-image: linear-gradient(160deg, #0f766e, #115e59 60%, #134e4a);
+}
+.cover .flask { font-size: 64px; line-height: 1.2; }
+.cover h1 { font-size: 27px; margin: 8px 0 4px; line-height: 1.5; }
+.cover h2 { font-size: 17px; font-weight: normal; margin: 0 0 6px; opacity: .92; }
+.cover .coverline { width: 64px; height: 4px; background: #fbbf24; border-radius: 99px; margin: 12px auto; }
+
+/* ---------- Unit list ---------- */
+.unitrow {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  width: 100%; text-align: right; background: #fff; border: 0; border-radius: 14px;
+  padding: 12px 14px; margin: 8px 0; box-shadow: 0 2px 8px rgba(20,50,55,.08);
+  color: inherit; transition: background .3s;
+}
+body.dark .unitrow { background: #17333a; }
+.unitnum {
+  background: #0f766e; color: #fff; border-radius: 12px; min-width: 46px; height: 46px;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  font-size: 20px; font-weight: bold; margin-left: 12px;
+}
+.unitrow .umain { -webkit-box-flex:1; -webkit-flex:1; flex:1; }
+.unitrow .utitle { font-weight: bold; font-size: 16.5px; display:block; }
+.unitrow .ubar { margin-top: 6px; }
+
+/* ---------- Accordion ---------- */
+.acc { border-radius: 14px; overflow: hidden; margin: 10px 0; background:#fff; box-shadow: 0 2px 8px rgba(20,50,55,.08); }
+body.dark .acc { background:#17333a; }
+.accHead {
+  width: 100%; text-align: right; background: none; border: 0; padding: 14px 16px;
+  font-size: 16.5px; font-weight: bold; color: inherit; min-height: 52px;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+}
+.accHead .chev { margin-right: auto; transition: -webkit-transform .3s, transform .3s; color:#0f766e; font-size: 20px; }
+.acc.open .accHead .chev { -webkit-transform: rotate(180deg); transform: rotate(180deg); }
+.accBody { display: none; padding: 0 16px 14px; }
+.acc.open .accBody { display: block; }
+.accBody .lrow {
+  display:block; width:100%; text-align:right; background: rgba(15,118,110,.07);
+  border:0; border-radius: 10px; padding: 11px 12px; margin: 6px 0; font-size: 15.5px; color: inherit; min-height: 46px;
+}
+
+/* ---------- Book reader ---------- */
+.bookbar {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+}
+.bookbar .bb { -webkit-box-flex:1; -webkit-flex:1; flex:1; margin: 0 10px; }
+.pageview { overflow: hidden; border-radius: 18px; }
+.pagecard {
+  background: #fffdf6; border-radius: 18px; padding: 22px 18px 18px; min-height: 380px;
+  box-shadow: 0 4px 16px rgba(20,50,55,.14); position: relative;
+  border-right: 6px solid #0f766e;
+  transition: opacity .28s, -webkit-transform .28s, transform .28s, background .3s;
+}
+body.dark .pagecard { background: #182e34; }
+.pagecard.slideL { opacity: 0; -webkit-transform: translateX(-46px); transform: translateX(-46px); }
+.pagecard.slideR { opacity: 0; -webkit-transform: translateX(46px); transform: translateX(46px); }
+.pagecard h2 { margin: 0 0 4px; font-size: 21px; color: #0f766e; line-height: 1.5; }
+body.dark .pagecard h2 { color: #5eead4; }
+.pagecard h3 { margin: 14px 0 4px; font-size: 17.5px; }
+.pagecard p { margin: 6px 0; font-size: 16.5px; }
+.pagecard .pagenum {
+  position: absolute; bottom: 10px; left: 0; right: 0; text-align: center;
+  font-size: 13px; opacity: .55;
+}
+.kt {
+  background: #fef3c7; border-radius: 6px; padding: 0 5px; font-weight: bold; color: #92400e;
+}
+body.dark .kt { background: #574410; color: #fde68a; }
+.note {
+  border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15.5px;
+}
+.note.remember { background: #ecfdf5; border: 1.5px dashed #0f766e; }
+body.dark .note.remember { background: #0c2e2a; }
+.note.mistake { background: #fef2f2; border: 1.5px dashed #dc2626; }
+body.dark .note.mistake { background: #3a1518; }
+.note .ntitle { font-weight: bold; display: block; margin-bottom: 2px; }
+.note.remember .ntitle { color: #0f766e; }
+.note.mistake .ntitle { color: #dc2626; }
+.pagenav {
+  display: -webkit-box; display: -webkit-flex; display: flex; margin-top: 12px;
+}
+.pagenav .btn { -webkit-box-flex:1; -webkit-flex:1; flex:1; }
+.pagenav .sp { width: 10px; }
+
+/* ---------- Flashcards ---------- */
+.flash {
+  border-radius: 16px; padding: 26px 16px; text-align: center; min-height: 150px;
+  background: #0f766e; color: #fff; font-size: 19px; font-weight: bold;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  transition: background .25s, -webkit-transform .25s, transform .25s;
+  width: 100%; border: 0;
+}
+.flash.back { background: #134e4a; -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
+.flash .fback-in { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); font-weight: normal; font-size: 16.5px; }
+.flash .fhint { font-size: 12.5px; font-weight: normal; opacity: .8; margin-top: 8px; }
+
+/* ---------- Quiz ---------- */
+.qopt {
+  display: block; width: 100%; text-align: right; border: 2px solid #cbd5e1; background: #fff;
+  border-radius: 12px; padding: 13px 14px; margin: 8px 0; font-size: 16.5px; color: inherit; min-height: 52px;
+  transition: background .2s, border-color .2s;
+}
+body.dark .qopt { background: #1b3a42; border-color: #33565f; }
+.qopt.right { border-color: #16a34a; background: #dcfce7; color:#14532d; }
+body.dark .qopt.right { background: #14532d; color:#dcfce7; }
+.qopt.wrong { border-color: #dc2626; background: #fee2e2; color:#7f1d1d; }
+body.dark .qopt.wrong { background: #7f1d1d; color:#fee2e2; }
+.feedback { border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 15.5px; display:none; }
+.feedback.ok { display:block; background: #dcfce7; color: #14532d; }
+.feedback.no { display:block; background: #fee2e2; color: #7f1d1d; }
+body.dark .feedback.ok { background:#14532d; color:#dcfce7; }
+body.dark .feedback.no { background:#7f1d1d; color:#fee2e2; }
+.timer {
+  display: inline-block; background: #14232a; color: #fff; border-radius: 99px;
+  padding: 4px 16px; font-weight: bold; font-size: 17px;
+}
+.timer.low { background: #dc2626; }
+
+/* ---------- Periodic table ---------- */
+.ptwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+table.pt { border-collapse: separate; border-spacing: 3px; margin: 0 auto; }
+table.pt td { padding: 0; }
+.el {
+  width: 46px; height: 52px; border: 0; border-radius: 8px; padding: 2px;
+  background: #e0f2f1; color: #14232a; text-align: center; line-height: 1.25;
+  transition: opacity .25s, -webkit-transform .15s, transform .15s;
+}
+.el .ez { display:block; font-size: 10px; opacity:.7; }
+.el .es { display:block; font-size: 16px; font-weight: bold; }
+.el .en { display:block; font-size: 9.5px; white-space: nowrap; overflow: hidden; }
+.el.cat-alkali { background:#fecaca; } .el.cat-alkaline { background:#fed7aa; }
+.el.cat-halogen { background:#bbf7d0; } .el.cat-noble { background:#bfdbfe; }
+.el.cat-nonmetal { background:#fef9c3; } .el.cat-metalloid { background:#e9d5ff; }
+.el.cat-metal { background:#e2e8f0; }
+.el.dim { opacity: .22; }
+.el.sel { outline: 3px solid #0f766e; -webkit-transform: scale(1.08); transform: scale(1.08); }
+.chip {
+  border: 2px solid #0f766e; background: #fff; color: #0f766e; border-radius: 99px;
+  padding: 6px 14px; margin: 3px; font-weight: bold; min-height: 44px;
+}
+body.dark .chip { background: #17333a; }
+.chip.on { background: #0f766e; color: #fff; }
+
+/* ---------- Tools ---------- */
+select, input[type="number"], input[type="text"], input[type="search"] {
+  width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 12px;
+  background: #fff; color: #14232a; min-height: 48px;
+}
+body.dark select, body.dark input { background: #1b3a42; border-color: #33565f; color: #e6f0ee; }
+label.lbl { display: block; font-weight: bold; margin: 12px 0 5px; }
+.coefrow {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  margin: 8px 0;
+}
+.coefbtn {
+  width: 48px; height: 48px; border-radius: 12px; border: 0; font-size: 22px; font-weight: bold;
+  background: #0f766e; color: #fff;
+}
+.coefval {
+  min-width: 44px; text-align: center; font-size: 22px; font-weight: bold;
+  background: #eef4f3; border-radius: 10px; margin: 0 6px; padding: 6px 0;
+}
+body.dark .coefval { background: #24444d; }
+.coefname { -webkit-box-flex:1; -webkit-flex:1; flex:1; font-size: 18px; }
+.eqbig { font-size: 21px; text-align: center; padding: 10px 4px; direction: ltr; }
+.atomtable { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.atomtable th, .atomtable td { border-bottom: 1px solid #d7e3e1; padding: 7px 6px; text-align: center; font-size: 15px; }
+.atomtable th { color: #0f766e; }
+tr.balanced td { color: #16a34a; font-weight: bold; }
+tr.unbalanced td { color: #dc2626; }
+
+/* ---------- Bottom nav ---------- */
+.bottomnav {
+  position: fixed; bottom: 0; right: 0; left: 0; z-index: 60;
+  background: #ffffff; border-top: 1px solid #d7e3e1;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  box-shadow: 0 -2px 10px rgba(0,0,0,.08);
+}
+body.dark .bottomnav { background: #12262b; border-top-color: #24444d; }
+.bottomnav button {
+  -webkit-box-flex:1; -webkit-flex:1; flex:1; background: none; border: 0;
+  padding: 7px 2px 9px; font-size: 12.5px; color: #5b6f75; min-height: 60px; line-height: 1.35;
+}
+.bottomnav button .ni { display: block; font-size: 21px; }
+.bottomnav button.on { color: #0f766e; font-weight: bold; }
+body.dark .bottomnav button { color: #9db8b4; }
+body.dark .bottomnav button.on { color: #5eead4; }
+
+.backbtn {
+  background: none; border: 0; color: #0f766e; font-weight: bold; font-size: 16px;
+  padding: 8px 2px; min-height: 44px;
+}
+h2.sec { font-size: 20px; margin: 14px 2px 4px; color: #0f766e; }
+body.dark h2.sec { color: #5eead4; }
+.center { text-align: center; }
+.bigscore { font-size: 44px; font-weight: bold; color: #0f766e; }
+.searchrow { display: -webkit-box; display: -webkit-flex; display: flex; }
+.searchrow input { -webkit-box-flex:1; -webkit-flex:1; flex:1; }
+.hidden { display: none !important; }
+.toast {
+  position: fixed; bottom: 84px; right: 50%; -webkit-transform: translateX(50%); transform: translateX(50%);
+  background: #14232a; color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 15px;
+  z-index: 120; display: none; box-shadow: 0 4px 14px rgba(0,0,0,.3); white-space: nowrap;
+}
+.toast.on { display: block; }
+@media (min-width: 700px) {
+  .pagecard { min-height: 430px; padding: 30px 34px 24px; }
+  .cover h1 { font-size: 33px; }
+}
+/* ---------- Illustrations & lab ---------- */
+.fig { text-align: center; margin: 10px 0 4px; }
+.fig svg { max-width: 100%; height: auto; }
+.fig .cap { font-size: 13px; opacity: .75; display: block; margin-top: 2px; }
+.labstage {
+  background: #f8fafc; border: 2px solid #d7e3e1; border-radius: 16px;
+  padding: 12px 8px 6px; text-align: center; margin: 10px 0;
+}
+body.dark .labstage { background: #10222a; border-color: #24444d; }
+.stepdot {
+  display: inline-block; width: 34px; height: 34px; border-radius: 50%; line-height: 34px;
+  background: #d7e3e1; color: #14232a; font-weight: bold; margin: 0 3px; text-align: center;
+}
+.stepdot.done { background: #0f766e; color: #fff; }
+.stepdot.now { background: #d97706; color: #fff; }
+.bubble { transition: opacity .4s; }
+.flamepath { transition: fill .5s; }
+.mat li { margin: 3px 0; }
+/* ---------- Games ---------- */
+.gstat { display: inline-block; background: #eef4f3; border-radius: 99px; padding: 4px 14px; font-weight: bold; margin: 2px; font-size: 15px; }
+body.dark .gstat { background: #24444d; }
+.gstat.lives { color: #dc2626; }
+.gstat.score { color: #0f766e; }
+.atomstage { text-align: center; }
+.atomstage svg { max-width: 100%; height: auto; }
+.ctlrow {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  margin: 10px 0; background: #fff; border-radius: 14px; padding: 8px 10px;
+  box-shadow: 0 2px 8px rgba(20,50,55,.08);
+}
+body.dark .ctlrow { background: #17333a; }
+.ctlrow .clabel { -webkit-box-flex:1; -webkit-flex:1; flex:1; font-size: 16.5px; font-weight: bold; }
+.ctlrow .cdot { display:inline-block; width:14px; height:14px; border-radius:50%; margin-left:7px; vertical-align: middle; }
+.ctlval { min-width: 46px; text-align: center; font-size: 23px; font-weight: bold; background: #eef4f3; border-radius: 10px; margin: 0 6px; padding: 5px 0; }
+body.dark .ctlval { background: #24444d; }
+.ctlval.okv { background: #dcfce7; color: #14532d; }
+.ctlval.badv { background: #fee2e2; color: #7f1d1d; }
+.coefinput { width: 52px !important; min-height: 46px; text-align: center; font-size: 20px; font-weight: bold; margin: 0 4px; padding: 6px 2px !important; }
+.besttable { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.besttable th, .besttable td { border-bottom: 1px solid #d7e3e1; padding: 8px 6px; text-align: center; font-size: 15px; }
+.besttable th { color: #0f766e; }
+@media (prefers-reduced-motion: reduce) {
+  .pagecard, .btn, .flash { transition: none; }
+}
+</style></head><body><div id="root" style="display: contents;">
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:,">
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;كيمياء أول ثانوي&quot;,&quot;short_name&quot;:&quot;كيمياء ١٠&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;dir&quot;:&quot;rtl&quot;,&quot;lang&quot;:&quot;ar&quot;}">
+<title>كيمياء الصف الأول الثانوي — كتاب تفاعلي</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0.08); }
+html, body { margin:0; padding:0; }
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 16px; line-height: 1.7;
+  background: #eef4f3; color: #14232a;
+  padding-bottom: 76px;
+  transition: background .3s, color .3s;
+}
+body.dark { background: #0d1b1e; color: #e6f0ee; }
+button, input, select { font-family: inherit; font-size: 16px; min-height: 44px; }
+button { cursor: pointer; }
+.ltr { direction: ltr; unicode-bidi: embed; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+sub, sup { font-size: 0.68em; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed; top:0; right:0; left:0; z-index: 60;
+  background: #0f766e; color: #fff;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  height: 56px; padding: 0 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.topbar .tb-title { font-size: 17px; font-weight: bold; -webkit-box-flex:1; -webkit-flex:1; flex:1; text-align:center; white-space:nowrap; overflow:hidden; }
+.iconbtn {
+  background: rgba(255,255,255,.14); color:#fff; border:0; border-radius: 10px;
+  width: 44px; height: 44px; font-size: 20px; line-height: 1; padding:0;
+}
+.iconbtn:active { background: rgba(255,255,255,.3); }
+main { padding-top: 64px; max-width: 860px; margin: 0 auto; }
+.screen { display: none; padding: 6px 12px 20px; }
+.screen.on { display: block; }
+
+/* ---------- Drawer ---------- */
+.drawerWrap { position: fixed; top:0; right:0; left:0; bottom:0; z-index: 90; display:none; }
+.drawerWrap.on { display:block; }
+.drawerShade { position:absolute; top:0; right:0; left:0; bottom:0; background: rgba(0,0,0,.45); }
+.drawer {
+  position: absolute; top:0; bottom:0; right:0; width: 290px; max-width: 84%;
+  background: #ffffff; color:#14232a; overflow-y: auto; padding: 14px 0 20px;
+  box-shadow: -4px 0 18px rgba(0,0,0,.3);
+  -webkit-transform: translateX(105%); transform: translateX(105%);
+  transition: -webkit-transform .3s, transform .3s;
+}
+body.dark .drawer { background:#12262b; color:#e6f0ee; }
+.drawerWrap.on .drawer { -webkit-transform: translateX(0); transform: translateX(0); }
+.drawer h3 { margin: 10px 16px 6px; font-size: 15px; color: #0f766e; }
+.drawer a, .drawer button.ditem {
+  display: block; width: 100%; text-align: right; background: none; border: 0;
+  padding: 12px 16px; font-size: 16px; color: inherit; text-decoration: none; min-height: 48px;
+}
+.drawer a:active, .drawer button.ditem:active { background: rgba(15,118,110,.12); }
+.drawer .dunit { font-size: 14.5px; padding-top: 9px; padding-bottom: 9px; }
+
+/* ---------- Cards & buttons ---------- */
+.card {
+  background: #ffffff; border-radius: 16px; padding: 16px;
+  margin: 12px 0; box-shadow: 0 2px 10px rgba(20,50,55,.10);
+  transition: background .3s;
+}
+body.dark .card { background: #17333a; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.btn {
+  display: inline-block; border: 0; border-radius: 12px; padding: 10px 18px;
+  background: #0f766e; color: #fff; font-weight: bold; font-size: 16px; min-height: 48px;
+  transition: background .2s, -webkit-transform .15s, transform .15s;
+}
+.btn:active { -webkit-transform: scale(.97); transform: scale(.97); }
+.btn.alt { background: #e2e8f0; color: #14232a; }
+body.dark .btn.alt { background: #24444d; color: #e6f0ee; }
+.btn.warn { background: #d97706; }
+.btn.block { display: block; width: 100%; text-align: center; margin-top: 10px; }
+.btn:disabled { opacity: .45; }
+.pbar { background: #d7e3e1; border-radius: 99px; height: 14px; overflow: hidden; }
+body.dark .pbar { background: #24444d; }
+.pbar > div { background: #0f766e; height: 100%; border-radius: 99px; transition: width .5s; }
+.pbar.gold > div { background: #d97706; }
+.small { font-size: 13.5px; opacity: .8; }
+.stars { color: #d97706; font-size: 18px; letter-spacing: 2px; }
+.stars .off { color: #b9c6c4; }
+
+/* ---------- Cover ---------- */
+.cover {
+  text-align: center; padding: 34px 18px 26px; border-radius: 0 0 28px 28px;
+  background: #0f766e; color: #fff; margin: -6px -12px 8px;
+  background-image: -webkit-linear-gradient(160deg, #0f766e, #115e59 60%, #134e4a);
+  background-image: linear-gradient(160deg, #0f766e, #115e59 60%, #134e4a);
+}
+.cover .flask { font-size: 64px; line-height: 1.2; }
+.cover h1 { font-size: 27px; margin: 8px 0 4px; line-height: 1.5; }
+.cover h2 { font-size: 17px; font-weight: normal; margin: 0 0 6px; opacity: .92; }
+.cover .coverline { width: 64px; height: 4px; background: #fbbf24; border-radius: 99px; margin: 12px auto; }
+
+/* ---------- Unit list ---------- */
+.unitrow {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  width: 100%; text-align: right; background: #fff; border: 0; border-radius: 14px;
+  padding: 12px 14px; margin: 8px 0; box-shadow: 0 2px 8px rgba(20,50,55,.08);
+  color: inherit; transition: background .3s;
+}
+body.dark .unitrow { background: #17333a; }
+.unitnum {
+  background: #0f766e; color: #fff; border-radius: 12px; min-width: 46px; height: 46px;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  font-size: 20px; font-weight: bold; margin-left: 12px;
+}
+.unitrow .umain { -webkit-box-flex:1; -webkit-flex:1; flex:1; }
+.unitrow .utitle { font-weight: bold; font-size: 16.5px; display:block; }
+.unitrow .ubar { margin-top: 6px; }
+
+/* ---------- Accordion ---------- */
+.acc { border-radius: 14px; overflow: hidden; margin: 10px 0; background:#fff; box-shadow: 0 2px 8px rgba(20,50,55,.08); }
+body.dark .acc { background:#17333a; }
+.accHead {
+  width: 100%; text-align: right; background: none; border: 0; padding: 14px 16px;
+  font-size: 16.5px; font-weight: bold; color: inherit; min-height: 52px;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+}
+.accHead .chev { margin-right: auto; transition: -webkit-transform .3s, transform .3s; color:#0f766e; font-size: 20px; }
+.acc.open .accHead .chev { -webkit-transform: rotate(180deg); transform: rotate(180deg); }
+.accBody { display: none; padding: 0 16px 14px; }
+.acc.open .accBody { display: block; }
+.accBody .lrow {
+  display:block; width:100%; text-align:right; background: rgba(15,118,110,.07);
+  border:0; border-radius: 10px; padding: 11px 12px; margin: 6px 0; font-size: 15.5px; color: inherit; min-height: 46px;
+}
+
+/* ---------- Book reader ---------- */
+.bookbar {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+}
+.bookbar .bb { -webkit-box-flex:1; -webkit-flex:1; flex:1; margin: 0 10px; }
+.pageview { overflow: hidden; border-radius: 18px; }
+.pagecard {
+  background: #fffdf6; border-radius: 18px; padding: 22px 18px 18px; min-height: 380px;
+  box-shadow: 0 4px 16px rgba(20,50,55,.14); position: relative;
+  border-right: 6px solid #0f766e;
+  transition: opacity .28s, -webkit-transform .28s, transform .28s, background .3s;
+}
+body.dark .pagecard { background: #182e34; }
+.pagecard.slideL { opacity: 0; -webkit-transform: translateX(-46px); transform: translateX(-46px); }
+.pagecard.slideR { opacity: 0; -webkit-transform: translateX(46px); transform: translateX(46px); }
+.pagecard h2 { margin: 0 0 4px; font-size: 21px; color: #0f766e; line-height: 1.5; }
+body.dark .pagecard h2 { color: #5eead4; }
+.pagecard h3 { margin: 14px 0 4px; font-size: 17.5px; }
+.pagecard p { margin: 6px 0; font-size: 16.5px; }
+.pagecard .pagenum {
+  position: absolute; bottom: 10px; left: 0; right: 0; text-align: center;
+  font-size: 13px; opacity: .55;
+}
+.kt {
+  background: #fef3c7; border-radius: 6px; padding: 0 5px; font-weight: bold; color: #92400e;
+}
+body.dark .kt { background: #574410; color: #fde68a; }
+.note {
+  border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15.5px;
+}
+.note.remember { background: #ecfdf5; border: 1.5px dashed #0f766e; }
+body.dark .note.remember { background: #0c2e2a; }
+.note.mistake { background: #fef2f2; border: 1.5px dashed #dc2626; }
+body.dark .note.mistake { background: #3a1518; }
+.note .ntitle { font-weight: bold; display: block; margin-bottom: 2px; }
+.note.remember .ntitle { color: #0f766e; }
+.note.mistake .ntitle { color: #dc2626; }
+.pagenav {
+  display: -webkit-box; display: -webkit-flex; display: flex; margin-top: 12px;
+}
+.pagenav .btn { -webkit-box-flex:1; -webkit-flex:1; flex:1; }
+.pagenav .sp { width: 10px; }
+
+/* ---------- Flashcards ---------- */
+.flash {
+  border-radius: 16px; padding: 26px 16px; text-align: center; min-height: 150px;
+  background: #0f766e; color: #fff; font-size: 19px; font-weight: bold;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  transition: background .25s, -webkit-transform .25s, transform .25s;
+  width: 100%; border: 0;
+}
+.flash.back { background: #134e4a; -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
+.flash .fback-in { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); font-weight: normal; font-size: 16.5px; }
+.flash .fhint { font-size: 12.5px; font-weight: normal; opacity: .8; margin-top: 8px; }
+
+/* ---------- Quiz ---------- */
+.qopt {
+  display: block; width: 100%; text-align: right; border: 2px solid #cbd5e1; background: #fff;
+  border-radius: 12px; padding: 13px 14px; margin: 8px 0; font-size: 16.5px; color: inherit; min-height: 52px;
+  transition: background .2s, border-color .2s;
+}
+body.dark .qopt { background: #1b3a42; border-color: #33565f; }
+.qopt.right { border-color: #16a34a; background: #dcfce7; color:#14532d; }
+body.dark .qopt.right { background: #14532d; color:#dcfce7; }
+.qopt.wrong { border-color: #dc2626; background: #fee2e2; color:#7f1d1d; }
+body.dark .qopt.wrong { background: #7f1d1d; color:#fee2e2; }
+.feedback { border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 15.5px; display:none; }
+.feedback.ok { display:block; background: #dcfce7; color: #14532d; }
+.feedback.no { display:block; background: #fee2e2; color: #7f1d1d; }
+body.dark .feedback.ok { background:#14532d; color:#dcfce7; }
+body.dark .feedback.no { background:#7f1d1d; color:#fee2e2; }
+.timer {
+  display: inline-block; background: #14232a; color: #fff; border-radius: 99px;
+  padding: 4px 16px; font-weight: bold; font-size: 17px;
+}
+.timer.low { background: #dc2626; }
+
+/* ---------- Periodic table ---------- */
+.ptwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+table.pt { border-collapse: separate; border-spacing: 3px; margin: 0 auto; }
+table.pt td { padding: 0; }
+.el {
+  width: 46px; height: 52px; border: 0; border-radius: 8px; padding: 2px;
+  background: #e0f2f1; color: #14232a; text-align: center; line-height: 1.25;
+  transition: opacity .25s, -webkit-transform .15s, transform .15s;
+}
+.el .ez { display:block; font-size: 10px; opacity:.7; }
+.el .es { display:block; font-size: 16px; font-weight: bold; }
+.el .en { display:block; font-size: 9.5px; white-space: nowrap; overflow: hidden; }
+.el.cat-alkali { background:#fecaca; } .el.cat-alkaline { background:#fed7aa; }
+.el.cat-halogen { background:#bbf7d0; } .el.cat-noble { background:#bfdbfe; }
+.el.cat-nonmetal { background:#fef9c3; } .el.cat-metalloid { background:#e9d5ff; }
+.el.cat-metal { background:#e2e8f0; }
+.el.dim { opacity: .22; }
+.el.sel { outline: 3px solid #0f766e; -webkit-transform: scale(1.08); transform: scale(1.08); }
+.chip {
+  border: 2px solid #0f766e; background: #fff; color: #0f766e; border-radius: 99px;
+  padding: 6px 14px; margin: 3px; font-weight: bold; min-height: 44px;
+}
+body.dark .chip { background: #17333a; }
+.chip.on { background: #0f766e; color: #fff; }
+
+/* ---------- Tools ---------- */
+select, input[type="number"], input[type="text"], input[type="search"] {
+  width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 12px;
+  background: #fff; color: #14232a; min-height: 48px;
+}
+body.dark select, body.dark input { background: #1b3a42; border-color: #33565f; color: #e6f0ee; }
+label.lbl { display: block; font-weight: bold; margin: 12px 0 5px; }
+.coefrow {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  margin: 8px 0;
+}
+.coefbtn {
+  width: 48px; height: 48px; border-radius: 12px; border: 0; font-size: 22px; font-weight: bold;
+  background: #0f766e; color: #fff;
+}
+.coefval {
+  min-width: 44px; text-align: center; font-size: 22px; font-weight: bold;
+  background: #eef4f3; border-radius: 10px; margin: 0 6px; padding: 6px 0;
+}
+body.dark .coefval { background: #24444d; }
+.coefname { -webkit-box-flex:1; -webkit-flex:1; flex:1; font-size: 18px; }
+.eqbig { font-size: 21px; text-align: center; padding: 10px 4px; direction: ltr; }
+.atomtable { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.atomtable th, .atomtable td { border-bottom: 1px solid #d7e3e1; padding: 7px 6px; text-align: center; font-size: 15px; }
+.atomtable th { color: #0f766e; }
+tr.balanced td { color: #16a34a; font-weight: bold; }
+tr.unbalanced td { color: #dc2626; }
+
+/* ---------- Bottom nav ---------- */
+.bottomnav {
+  position: fixed; bottom: 0; right: 0; left: 0; z-index: 60;
+  background: #ffffff; border-top: 1px solid #d7e3e1;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  box-shadow: 0 -2px 10px rgba(0,0,0,.08);
+}
+body.dark .bottomnav { background: #12262b; border-top-color: #24444d; }
+.bottomnav button {
+  -webkit-box-flex:1; -webkit-flex:1; flex:1; background: none; border: 0;
+  padding: 7px 2px 9px; font-size: 12.5px; color: #5b6f75; min-height: 60px; line-height: 1.35;
+}
+.bottomnav button .ni { display: block; font-size: 21px; }
+.bottomnav button.on { color: #0f766e; font-weight: bold; }
+body.dark .bottomnav button { color: #9db8b4; }
+body.dark .bottomnav button.on { color: #5eead4; }
+
+.backbtn {
+  background: none; border: 0; color: #0f766e; font-weight: bold; font-size: 16px;
+  padding: 8px 2px; min-height: 44px;
+}
+h2.sec { font-size: 20px; margin: 14px 2px 4px; color: #0f766e; }
+body.dark h2.sec { color: #5eead4; }
+.center { text-align: center; }
+.bigscore { font-size: 44px; font-weight: bold; color: #0f766e; }
+.searchrow { display: -webkit-box; display: -webkit-flex; display: flex; }
+.searchrow input { -webkit-box-flex:1; -webkit-flex:1; flex:1; }
+.hidden { display: none !important; }
+.toast {
+  position: fixed; bottom: 84px; right: 50%; -webkit-transform: translateX(50%); transform: translateX(50%);
+  background: #14232a; color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 15px;
+  z-index: 120; display: none; box-shadow: 0 4px 14px rgba(0,0,0,.3); white-space: nowrap;
+}
+.toast.on { display: block; }
+@media (min-width: 700px) {
+  .pagecard { min-height: 430px; padding: 30px 34px 24px; }
+  .cover h1 { font-size: 33px; }
+}
+/* ---------- Illustrations & lab ---------- */
+.fig { text-align: center; margin: 10px 0 4px; }
+.fig svg { max-width: 100%; height: auto; }
+.fig .cap { font-size: 13px; opacity: .75; display: block; margin-top: 2px; }
+.labstage {
+  background: #f8fafc; border: 2px solid #d7e3e1; border-radius: 16px;
+  padding: 12px 8px 6px; text-align: center; margin: 10px 0;
+}
+body.dark .labstage { background: #10222a; border-color: #24444d; }
+.stepdot {
+  display: inline-block; width: 34px; height: 34px; border-radius: 50%; line-height: 34px;
+  background: #d7e3e1; color: #14232a; font-weight: bold; margin: 0 3px; text-align: center;
+}
+.stepdot.done { background: #0f766e; color: #fff; }
+.stepdot.now { background: #d97706; color: #fff; }
+.bubble { transition: opacity .4s; }
+.flamepath { transition: fill .5s; }
+.mat li { margin: 3px 0; }
+/* ---------- Games ---------- */
+.gstat { display: inline-block; background: #eef4f3; border-radius: 99px; padding: 4px 14px; font-weight: bold; margin: 2px; font-size: 15px; }
+body.dark .gstat { background: #24444d; }
+.gstat.lives { color: #dc2626; }
+.gstat.score { color: #0f766e; }
+.atomstage { text-align: center; }
+.atomstage svg { max-width: 100%; height: auto; }
+.ctlrow {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  margin: 10px 0; background: #fff; border-radius: 14px; padding: 8px 10px;
+  box-shadow: 0 2px 8px rgba(20,50,55,.08);
+}
+body.dark .ctlrow { background: #17333a; }
+.ctlrow .clabel { -webkit-box-flex:1; -webkit-flex:1; flex:1; font-size: 16.5px; font-weight: bold; }
+.ctlrow .cdot { display:inline-block; width:14px; height:14px; border-radius:50%; margin-left:7px; vertical-align: middle; }
+.ctlval { min-width: 46px; text-align: center; font-size: 23px; font-weight: bold; background: #eef4f3; border-radius: 10px; margin: 0 6px; padding: 5px 0; }
+body.dark .ctlval { background: #24444d; }
+.ctlval.okv { background: #dcfce7; color: #14532d; }
+.ctlval.badv { background: #fee2e2; color: #7f1d1d; }
+.coefinput { width: 52px !important; min-height: 46px; text-align: center; font-size: 20px; font-weight: bold; margin: 0 4px; padding: 6px 2px !important; }
+.besttable { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.besttable th, .besttable td { border-bottom: 1px solid #d7e3e1; padding: 8px 6px; text-align: center; font-size: 15px; }
+.besttable th { color: #0f766e; }
+@media (prefers-reduced-motion: reduce) {
+  .pagecard, .btn, .flash { transition: none; }
+}
+</style>
+
+
+
+<div class="topbar">
+  <button class="iconbtn" id="hambBtn" aria-label="القائمة">☰</button>
+  <div class="tb-title" id="tbTitle">كيمياء أول ثانوي</div>
+  <button class="iconbtn" id="searchBtn" aria-label="بحث">🔍</button>
+  <button class="iconbtn" id="darkBtn" aria-label="الوضع الليلي">🌙</button>
+</div>
+
+<div class="drawerWrap" id="drawerWrap">
+  <div class="drawerShade" id="drawerShade"></div>
+  <nav class="drawer" id="drawer"><h3>📚 أقسام التطبيق</h3><button class="ditem" data-dgo="cover">📕 غلاف الكتاب</button><button class="ditem" data-dgo="home">🏠 الرئيسية</button><button class="ditem" data-dgo="units">📑 الفهرس والمحفوظة</button><button class="ditem" data-dgo="table">🧪 الجدول الدوري</button><button class="ditem" data-dgo="tools">🛠️ الأدوات (المول والموازنة)</button><button class="ditem" data-dgo="lab">🔬 المختبر الافتراضي — التجارب</button><button class="ditem" data-dgo="games">🎮 ألعاب الكيمياء</button><button class="ditem" data-dgo="exam">📝 الامتحان النهائي</button><button class="ditem" data-dgo="search">🔍 البحث في الدروس</button><h3>📖 الفصول</h3><button class="ditem dunit" data-dunit="0">الفصل 1: الكيمياء وتطوّرها</button><button class="ditem dunit" data-dunit="1">الفصل 2: تطوّر مفهوم الذرة</button><button class="ditem dunit" data-dunit="2">الفصل 3: التركيب الذري والتوزيع الإلكتروني</button><button class="ditem dunit" data-dunit="3">الفصل 4: القانون الدوري وتصنيف العناصر</button><button class="ditem dunit" data-dunit="4">الفصل 5: المجموعة IA — الفلزات القلوية</button><button class="ditem dunit" data-dunit="5">الفصل 6: المجموعة IIA — فلزات الأتربة القلوية</button><button class="ditem dunit" data-dunit="6">الفصل 7: التفاعلات الكيميائية والمول</button><button class="ditem dunit" data-dunit="7">الفصل 8: الكيمياء العضوية</button><h3>⚙️ إعدادات</h3><button class="ditem" id="drawerDark">🌙 تبديل الوضع الليلي</button></nav>
+</div>
+
+<main id="mainEl">
+
+  <!-- COVER -->
+  <section class="screen on" id="scr-cover">
+    <div class="cover">
+      <div class="flask">⚗️</div>
+      <h1>الكيمياء</h1>
+      <h2>الصف الأول الثانوي — المنهج اليمني</h2>
+      <div class="coverline"></div>
+      <p style="margin:0;opacity:.92">كتابك التفاعلي: ٨ فصول • شرح مبسّط • بطاقات واختبارات<br>جدول دوري • حاسبة مول • امتحان نهائي</p>
+    </div>
+    <div class="card center">
+      <p style="margin-top:2px">أهلاً بك! هذا الكتاب يشرح المنهج فكرةً فكرة، بأسئلة وتدريبات تساعدك تتفوّق. اقلب الصفحات مثل الكتاب الورقي تماماً.</p>
+      <button class="btn block" id="openBookBtn" style="font-size:18px">📖 افتح الكتاب وابدأ القراءة</button>
+      <button class="btn alt block" id="coverHomeBtn">🏠 الذهاب إلى الرئيسية</button>
+      <p class="small">ملخصات مبسّطة بأسلوبنا الخاص مبنية على فهرس الكتاب المدرسي — ليست نص الكتاب الرسمي.</p>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" id="scr-home">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:20px">تقدّمك الكلي</h2>
+      <div class="pbar"><div id="overallBar" style="width:0%"></div></div>
+      <p class="small" id="overallTxt" style="margin:6px 0 0">أنجزت 0٪ من الكتاب — واصل التقدّم!</p>
+      <button class="btn block" id="continueBtn">▶️ أكمل من حيث توقفت</button>
+    </div>
+    <div class="card" id="dailyCard"><h2 style="margin:0 0 2px;font-size:19px">🔥 تحدي اليوم</h2><p style="margin:2px 0">٣ أسئلة سريعة كل يوم. سلسلة أيامك المتتالية: <b>0 يوم</b></p><button class="btn warn block" id="dailyBtn">ابدأ تحدي اليوم</button></div>
+    <h2 class="sec">📚 فصول الكتاب</h2>
+    <div id="homeUnits"><button class="unitrow" data-hunit="0"><span class="unitnum">1</span><span class="umain"><span class="utitle">الكيمياء وتطوّرها</span><span class="ubar pbar" style="display:block"><div style="width:0%"></div></span></span><span class="stars"><span class="off">★</span><span class="off">★</span><span class="off">★</span></span><span style="margin-right:8px;color:#0f766e;font-weight:bold">0٪</span></button><button class="unitrow" data-hunit="1"><span class="unitnum">2</span><span class="umain"><span class="utitle">تطوّر مفهوم الذرة</span><span class="ubar pbar" style="display:block"><div style="width:0%"></div></span></span><span class="stars"><span class="off">★</span><span class="off">★</span><span class="off">★</span></span><span style="margin-right:8px;color:#0f766e;font-weight:bold">0٪</span></button><button class="unitrow" data-hunit="2"><span class="unitnum">3</span><span class="umain"><span class="utitle">التركيب الذري والتوزيع الإلكتروني</span><span class="ubar pbar" style="display:block"><div style="width:0%"></div></span></span><span class="stars"><span class="off">★</span><span class="off">★</span><span class="off">★</span></span><span style="margin-right:8px;color:#0f766e;font-weight:bold">0٪</span></button><button class="unitrow" data-hunit="3"><span class="unitnum">4</span><span class="umain"><span class="utitle">القانون الدوري وتصنيف العناصر</span><span class="ubar pbar" style="display:block"><div style="width:0%"></div></span></span><span class="stars"><span class="off">★</span><span class="off">★</span><span class="off">★</span></span><span style="margin-right:8px;color:#0f766e;font-weight:bold">0٪</span></button><button class="unitrow" data-hunit="4"><span class="unitnum">5</span><span class="umain"><span class="utitle">المجموعة IA — الفلزات القلوية</span><span class="ubar pbar" style="display:block"><div style="width:0%"></div></span></span><span class="stars"><span class="off">★</span><span class="off">★</span><span class="off">★</span></span><span style="margin-right:8px;color:#0f766e;font-weight:bold">0٪</span></button><button class="unitrow" data-hunit="5"><span class="unitnum">6</span><span class="umain"><span class="utitle">المجموعة IIA — فلزات الأتربة القلوية</span><span class="ubar pbar" style="display:block"><div style="width:0%"></div></span></span><span class="stars"><span class="off">★</span><span class="off">★</span><span class="off">★</span></span><span style="margin-right:8px;color:#0f766e;font-weight:bold">0٪</span></button><button class="unitrow" data-hunit="6"><span class="unitnum">7</span><span class="umain"><span class="utitle">التفاعلات الكيميائية والمول</span><span class="ubar pbar" style="display:block"><div style="width:0%"></div></span></span><span class="stars"><span class="off">★</span><span class="off">★</span><span class="off">★</span></span><span style="margin-right:8px;color:#0f766e;font-weight:bold">0٪</span></button><button class="unitrow" data-hunit="7"><span class="unitnum">8</span><span class="umain"><span class="utitle">الكيمياء العضوية</span><span class="ubar pbar" style="display:block"><div style="width:0%"></div></span></span><span class="stars"><span class="off">★</span><span class="off">★</span><span class="off">★</span></span><span style="margin-right:8px;color:#0f766e;font-weight:bold">0٪</span></button></div>
+    <div class="card center">
+      <p style="margin:2px 0 8px"><b>روابط سريعة</b></p>
+      <button class="btn alt" data-go="table">الجدول الدوري</button>
+      <button class="btn alt" data-go="tools">الأدوات</button>
+      <button class="btn alt" data-go="lab">🔬 التجارب</button>
+      <button class="btn alt" data-go="games">🎮 الألعاب</button>
+      <button class="btn alt" data-go="exam">الامتحان النهائي</button>
+    </div>
+  </section>
+
+  <!-- UNITS / TOC -->
+  <section class="screen" id="scr-units">
+    <h2 class="sec">📑 فهرس المحتويات</h2>
+    <p class="small" style="margin:2px">اضغط عنوان الفصل لعرض دروسه، أو «قراءة» لفتحه في الكتاب.</p>
+    <div class="searchrow" style="margin:10px 0">
+      <input type="search" id="tocFilter" placeholder="رشّح الفصول والدروس…">
+    </div>
+    <div id="tocList"></div>
+    <h2 class="sec">🔖 دروسي المحفوظة</h2>
+    <div id="bookmarkList"></div>
+  </section>
+
+  <!-- BOOK READER -->
+  <section class="screen" id="scr-book">
+    <button class="backbtn" id="bookBack">→ رجوع إلى الفهرس</button>
+    <div class="bookbar">
+      <span class="small" id="bookUnitName" style="font-weight:bold"></span>
+      <div class="bb"><div class="pbar gold"><div id="bookProg" style="width:0%"></div></div></div>
+      <button class="iconbtn" id="bmBtn" style="background:#d97706" aria-label="حفظ الصفحة">🔖</button>
+    </div>
+    <div class="pageview" id="pageView">
+      <div class="pagecard" id="pageCard"></div>
+    </div>
+    <div class="pagenav">
+      <button class="btn" id="prevPageBtn">→ الصفحة السابقة</button>
+      <div class="sp"></div>
+      <button class="btn" id="nextPageBtn">الصفحة التالية ←</button>
+    </div>
+    <p class="small center">تلميح: اسحب الصفحة بيدك يميناً أو يساراً للتقليب مثل الكتاب.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="scr-quiz">
+    <button class="backbtn" id="quizBack">→ خروج من الاختبار</button>
+    <div id="quizBody"></div>
+  </section>
+
+  <!-- PERIODIC TABLE -->
+  <section class="screen" id="scr-table">
+    <h2 class="sec">🧪 الجدول الدوري — أول ٢٠ عنصراً</h2>
+    <p class="small" style="margin:2px">اضغط أي عنصر لعرض بياناته ونموذج بور له. استخدم المرشحات لإبراز عائلة معينة.</p>
+    <div id="ptFilters" style="margin:8px 0"><button class="chip on" data-pt="all">الكل</button><button class="chip" data-pt="alkali">الفلزات القلوية</button><button class="chip" data-pt="alkaline">القلوية الترابية</button><button class="chip" data-pt="halogen">الهالوجينات</button><button class="chip" data-pt="noble">الغازات النبيلة</button></div>
+    <div class="card" style="padding:8px">
+      <div class="ptwrap"><table class="pt" id="ptTable"><tbody><tr><td><button class="el cat-nonmetal" data-el="1"><span class="ez">1</span><span class="es">H</span><span class="en">الهيدروجين</span></button></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><button class="el cat-noble" data-el="2"><span class="ez">2</span><span class="es">He</span><span class="en">الهيليوم</span></button></td></tr><tr><td><button class="el cat-alkali" data-el="3"><span class="ez">3</span><span class="es">Li</span><span class="en">الليثيوم</span></button></td><td><button class="el cat-alkaline" data-el="4"><span class="ez">4</span><span class="es">Be</span><span class="en">البريليوم</span></button></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><button class="el cat-metalloid" data-el="5"><span class="ez">5</span><span class="es">B</span><span class="en">البورون</span></button></td><td><button class="el cat-nonmetal" data-el="6"><span class="ez">6</span><span class="es">C</span><span class="en">الكربون</span></button></td><td><button class="el cat-nonmetal" data-el="7"><span class="ez">7</span><span class="es">N</span><span class="en">النيتروجين</span></button></td><td><button class="el cat-nonmetal" data-el="8"><span class="ez">8</span><span class="es">O</span><span class="en">الأكسجين</span></button></td><td><button class="el cat-halogen" data-el="9"><span class="ez">9</span><span class="es">F</span><span class="en">الفلور</span></button></td><td><button class="el cat-noble" data-el="10"><span class="ez">10</span><span class="es">Ne</span><span class="en">النيون</span></button></td></tr><tr><td><button class="el cat-alkali" data-el="11"><span class="ez">11</span><span class="es">Na</span><span class="en">الصوديوم</span></button></td><td><button class="el cat-alkaline" data-el="12"><span class="ez">12</span><span class="es">Mg</span><span class="en">المغنيسيوم</span></button></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><button class="el cat-metal" data-el="13"><span class="ez">13</span><span class="es">Al</span><span class="en">الألومنيوم</span></button></td><td><button class="el cat-metalloid" data-el="14"><span class="ez">14</span><span class="es">Si</span><span class="en">السيليكون</span></button></td><td><button class="el cat-nonmetal" data-el="15"><span class="ez">15</span><span class="es">P</span><span class="en">الفوسفور</span></button></td><td><button class="el cat-nonmetal" data-el="16"><span class="ez">16</span><span class="es">S</span><span class="en">الكبريت</span></button></td><td><button class="el cat-halogen" data-el="17"><span class="ez">17</span><span class="es">Cl</span><span class="en">الكلور</span></button></td><td><button class="el cat-noble" data-el="18"><span class="ez">18</span><span class="es">Ar</span><span class="en">الأرجون</span></button></td></tr><tr><td><button class="el cat-alkali" data-el="19"><span class="ez">19</span><span class="es">K</span><span class="en">البوتاسيوم</span></button></td><td><button class="el cat-alkaline" data-el="20"><span class="ez">20</span><span class="es">Ca</span><span class="en">الكالسيوم</span></button></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+    </div>
+    <div id="elDetail"></div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="screen" id="scr-tools">
+    <h2 class="sec">🛠️ الأدوات</h2>
+    <div class="acc open" id="accMole">
+      <button class="accHead">⚖️ حاسبة المول <span class="chev">▾</span></button>
+      <div class="accBody">
+        <label class="lbl" for="moleSub">اختر المادة</label>
+        <select id="moleSub"><option value="0">الماء — H2O</option><option value="1">ثاني أكسيد الكربون — CO2</option><option value="2">كلوريد الصوديوم — NaCl</option><option value="3">هيدروكسيد الصوديوم — NaOH</option><option value="4">كربونات الكالسيوم — CaCO3</option><option value="5">حمض الكبريتيك — H2SO4</option><option value="6">الأكسجين — O2</option></select>
+        <label class="lbl" for="moleGrams">الكتلة بالجرام (g)</label>
+        <input type="number" id="moleGrams" inputmode="decimal" placeholder="مثال: 36">
+        <button class="btn block" id="moleCalcBtn">احسب</button>
+        <div id="moleOut"></div>
+      </div>
+    </div>
+    <div class="acc open" id="accBal">
+      <button class="accHead">⚖️ تدريب موازنة المعادلات <span class="chev">▾</span></button>
+      <div class="accBody">
+        <label class="lbl" for="balSel">اختر معادلة</label>
+        <select id="balSel"><option value="0">تكوين الماء</option><option value="1">الصوديوم مع الماء</option><option value="2">انحلال الحجر الجيري</option><option value="3">احتراق المغنيسيوم</option><option value="4">انحلال كلورات البوتاسيوم</option></select>
+        <div id="balBody"><div class="eqbig" id="balEqBig">H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O</div><p class="small" style="margin:2px 0">غيّر المعاملات بأزرار + و −، أو اكتب الرقم مباشرة في المربع (من ١ إلى ٩).</p><div class="coefrow"><span class="coefname"><span class="ltr" dir="ltr">H<sub>2</sub></span> <span class="small">(متفاعل)</span></span><button class="coefbtn" data-cd="0" aria-label="إنقاص معامل H2">−</button><input type="number" class="coefinput" data-cv="0" value="1" min="1" max="9" inputmode="numeric" aria-label="معامل H2"><button class="coefbtn" data-ci="0" aria-label="زيادة معامل H2">+</button></div><div class="coefrow"><span class="coefname"><span class="ltr" dir="ltr">O<sub>2</sub></span> <span class="small">(متفاعل)</span></span><button class="coefbtn" data-cd="1" aria-label="إنقاص معامل O2">−</button><input type="number" class="coefinput" data-cv="1" value="1" min="1" max="9" inputmode="numeric" aria-label="معامل O2"><button class="coefbtn" data-ci="1" aria-label="زيادة معامل O2">+</button></div><div class="coefrow"><span class="coefname"><span class="ltr" dir="ltr">H<sub>2</sub>O</span> <span class="small">(ناتج)</span></span><button class="coefbtn" data-cd="2" aria-label="إنقاص معامل H2O">−</button><input type="number" class="coefinput" data-cv="2" value="1" min="1" max="9" inputmode="numeric" aria-label="معامل H2O"><button class="coefbtn" data-ci="2" aria-label="زيادة معامل H2O">+</button></div><button class="btn block" id="balCheck">✔ تحقق من الموازنة</button><div id="balOut"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section class="screen" id="scr-games">
+    <button class="backbtn" id="gamesBack">→ رجوع إلى الرئيسية</button>
+    <h2 class="sec">🎮 ألعاب الكيمياء</h2>
+    <div id="gamesBody"></div>
+  </section>
+
+  <!-- EXAM -->
+  <section class="screen" id="scr-exam">
+    <h2 class="sec">📝 الامتحان النهائي</h2>
+    <div id="examBody"></div>
+  </section>
+
+  <!-- LAB -->
+  <section class="screen" id="scr-lab">
+    <button class="backbtn" id="labBack">→ رجوع إلى الرئيسية</button>
+    <h2 class="sec">🔬 المختبر الافتراضي — التجارب</h2>
+    <div id="labBody"></div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="screen" id="scr-summary">
+    <button class="backbtn" id="sumBack">→ رجوع</button>
+    <div id="sumBody"></div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="screen" id="scr-search">
+    <button class="backbtn" id="searchBack">→ رجوع</button>
+    <h2 class="sec">🔍 البحث في الدروس</h2>
+    <div class="searchrow">
+      <input type="search" id="searchInput" placeholder="اكتب كلمة: ذرة، مول، صوديوم…">
+    </div>
+    <div id="searchResults" style="margin-top:10px"></div>
+  </section>
+
+</main>
+
+<nav class="bottomnav" id="bottomNav">
+  <button data-nav="home" class=""><span class="ni">🏠</span>الرئيسية</button>
+  <button data-nav="units" class=""><span class="ni">📚</span>الفصول</button>
+  <button data-nav="table" class=""><span class="ni">🧪</span>الجدول</button>
+  <button data-nav="tools" class=""><span class="ni">🛠️</span>الأدوات</button>
+  <button data-nav="games" class=""><span class="ni">🎮</span>الألعاب</button>
+  <button data-nav="exam" class=""><span class="ni">📝</span>الامتحان</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Service worker: يعمل فقط عند الاستضافة عبر http/https، ويُتجاهل بأمان عند فتح الملف مباشرة */
+try {
+  if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+    navigator.serviceWorker.register('sw.js').then(function(){}, function(){});
+  }
+} catch (e) {}
+</script>
+<script>
+/* ================= البيانات: الفصول ================= */
+function F(s){ return '<span class="ltr" dir="ltr">' + s + '</span>'; }
+
+var UNITS = [
+{ t: "الكيمياء وتطوّرها",
+  lessons: [
+   { h:"ما الكيمياء؟", p:"<span class='kt'>الكيمياء</span> هي العلم الذي يدرس <span class='kt'>المادة</span>: تركيبها وخواصها والتغيّرات التي تطرأ عليها والطاقة المصاحبة لهذه التغيّرات. الماء والهواء والغذاء والدواء كلها مواد، والكيمياء تفسّر كيف تتكوّن وكيف تتفاعل." },
+   { h:"التطوّر التاريخي", p:"بدأت الكيمياء مهاراتٍ عملية قديمة: صناعة الفخار والمعادن والأصباغ. ثم جاء علماء عرب ومسلمون مثل <span class='kt'>جابر بن حيان</span> فأدخلوا التجربة وعمليات مثل التقطير والتبلور. وبعد ذلك ربط <span class='kt'>لافوازييه</span> الكيمياء بالقياس الدقيق فأصبحت علماً حديثاً." },
+   { h:"التفكير العلمي", p:"خطوات التفكير العلمي: <span class='kt'>الملاحظة</span> وتحديد المشكلة، ثم وضع <span class='kt'>الفرضية</span>، ثم اختبارها بالتجربة، وتسجيل النتائج وتحليلها، وأخيراً الاستنتاج. الفرضية تفسير مقترح يمكن اختباره، فإذا تأكدت مراراً صارت نظرية." },
+   { h:"القياس والوحدات", p:"وحدات النظام الدولي " + F("SI") + ": الكتلة " + F("kg") + "، الطول " + F("m") + "، الزمن " + F("s") + "، درجة الحرارة " + F("K") + " (كلفن)، كمية المادة " + F("mol") + ". التحويل: " + F("K = °C + 273") + ". الكثافة: " + F("d = m / V") + "." }
+  ],
+  remember: "احفظ وحدات النظام الدولي الخمس الأساسية: kg و m و s و K و mol — تنقذك علامات كثيرة.",
+  mistake: "الكتلة هي كمية المادة وتُقاس بـ kg، أما الوزن فهو قوة ناتجة عن الجاذبية. لا تخلط بينهما!",
+  flash: [["المادة","كل ما له كتلة ويشغل حيّزاً من الفراغ"],["الفرضية","تفسير مقترح يمكن اختباره بالتجربة"],["وحدة الكتلة في SI","الكيلوجرام kg"],["تحويل °C إلى K","K = °C + 273"],["الكثافة","d = m / V"]],
+  quiz: [
+   { q:"ما أول خطوة في التفكير العلمي؟", o:["الاستنتاج","الملاحظة وتحديد المشكلة","وضع الفرضية","تحليل النتائج"], a:1, e:"نبدأ دائماً بالملاحظة وتحديد المشكلة قبل أي خطوة أخرى." },
+   { q:"ما وحدة قياس الكتلة في النظام الدولي؟", o:["الجرام","النيوتن","الكيلوجرام","اللتر"], a:2, e:"وحدة الكتلة الأساسية في SI هي الكيلوجرام kg." },
+   { q:"كثافة جسم كتلته 20 g وحجمه 4 cm³ تساوي؟", o:["5 g/cm³","24 g/cm³","80 g/cm³","0.2 g/cm³"], a:0, e:"d = m/V = 20/4 = 5 g/cm³." },
+   { q:"الفرضية هي…", o:["قانون ثابت لا يتغير","تفسير مقترح يمكن اختباره","نتيجة نهائية للتجربة","ملاحظة عابرة"], a:1, e:"الفرضية تفسير مقترح نختبره بالتجربة." },
+   { q:"25 °C تساوي كم كلفن؟", o:["248 K","273 K","298 K","300 K"], a:2, e:"K = 25 + 273 = 298 K." },
+   { q:"من العالم العربي الذي أدخل التجربة والتقطير إلى الكيمياء؟", o:["لافوازييه","جابر بن حيان","دالتون","ابن سينا"], a:1, e:"جابر بن حيان من روّاد الكيمياء التجريبية." },
+   { q:"وحدة كمية المادة في النظام الدولي هي…", o:["الجرام","المول","الكلفن","المتر"], a:1, e:"كمية المادة تُقاس بالمـول mol." },
+   { q:"الوزن يختلف عن الكتلة لأنه…", o:["قوة ناتجة عن الجاذبية","كمية المادة في الجسم","يُقاس بالكيلوجرام","لا يتغير أبداً"], a:0, e:"الوزن قوة جذب الأرض للجسم، أما الكتلة فكمية المادة." }
+  ] },
+{ t: "تطوّر مفهوم الذرة",
+  lessons: [
+   { h:"من الفلسفة إلى التجربة", p:"قال <span class='kt'>ديموقريطس</span> إن المادة تتكوّن من جسيمات صغيرة لا تتجزأ سمّاها <span class='kt'>الذرات</span>. وبعد قرون قدّم <span class='kt'>دالتون</span> (1803) نظرية علمية: الذرة كرة مصمتة، وذرات العنصر الواحد متماثلة." },
+   { h:"طومسون والإلكترون", p:"باستخدام أنابيب التفريغ اكتشف <span class='kt'>طومسون</span> جسيمات سالبة هي <span class='kt'>الإلكترونات</span>. وتخيّل الذرة كرة موجبة تنتشر فيها الإلكترونات مثل الزبيب في الكعكة." },
+   { h:"رذرفورد والنواة", p:"أطلق <span class='kt'>رذرفورد</span> جسيمات ألفا على صفيحة ذهب رقيقة: مرّ معظمها، وارتدّ القليل. فاستنتج أن الذرة معظمها فراغ، وفي مركزها <span class='kt'>نواة</span> صغيرة كثيفة موجبة الشحنة." },
+   { h:"بور ثم النموذج الحديث", p:"قال <span class='kt'>بور</span>: الإلكترونات تدور في مستويات طاقة ثابتة. وقال <span class='kt'>شرودنغر</span>: لا نعرف موضع الإلكترون بدقة، بل المنطقة الأرجح لوجوده وتسمى <span class='kt'>الأوربيتال</span>. واكتشف تشادويك النيوترون عام 1932." },
+   { h:"أشعة المهبط وأشعة القناة", p:"<span class='kt'>أشعة المهبط</span> تسير في خطوط مستقيمة، شحنتها سالبة (تنحرف نحو الصفيحة الموجبة)، ولا تعتمد على نوع الغاز. أما <span class='kt'>أشعة القناة</span> فموجبة وتعتمد على الغاز، وأخفّها من الهيدروجين وهي البروتونات." }
+  ],
+  remember: "رتّب العلماء زمنياً: ديموقريطس ← دالتون ← طومسون ← رذرفورد ← بور ← شرودنغر.",
+  mistake: "أشعة المهبط لا تعتمد على نوع الغاز، بينما أشعة القناة تعتمد عليه. انتبه للفرق!",
+  flash: [["مكتشف الإلكترون","طومسون"],["تجربة صفيحة الذهب","رذرفورد — النواة"],["مكتشف النيوترون","تشادويك (1932)"],["شحنة أشعة المهبط","سالبة"],["الأوربيتال","المنطقة الأرجح لوجود الإلكترون"]],
+  quiz: [
+   { q:"من اكتشف الإلكترون؟", o:["دالتون","طومسون","رذرفورد","تشادويك"], a:1, e:"طومسون اكتشف الإلكترون بأنابيب التفريغ." },
+   { q:"أظهرت تجربة صفيحة الذهب أن الذرة فيها…", o:["إلكترونات فقط","نواة صغيرة كثيفة موجبة","كرة مصمتة تماماً","نيوترونات في المركز"], a:1, e:"ارتداد بعض جسيمات ألفا دلّ على نواة صغيرة كثيفة موجبة." },
+   { q:"شحنة أشعة المهبط…", o:["موجبة","متعادلة","سالبة","تتغير مع الغاز"], a:2, e:"أشعة المهبط سالبة وتنحرف نحو الصفيحة الموجبة." },
+   { q:"أشعة القناة…", o:["سالبة دائماً","موجبة وتتغير بتغيّر الغاز","لا شحنة لها","إلكترونات سريعة"], a:1, e:"أشعة القناة موجبة وتعتمد على نوع الغاز المستخدم." },
+   { q:"من اكتشف النيوترون؟", o:["بور","شرودنغر","تشادويك","ديموقريطس"], a:2, e:"اكتشف تشادويك النيوترون عام 1932." },
+   { q:"صاحب فكرة أن المادة تتكون من ذرات لا تتجزأ هو…", o:["ديموقريطس","دالتون","طومسون","رذرفورد"], a:0, e:"ديموقريطس أول من قال بفكرة الذرات." },
+   { q:"نموذج بور يقول إن الإلكترونات…", o:["منتشرة في كرة موجبة","تدور في مستويات طاقة ثابتة","ساكنة داخل النواة","موجودة في الأوربيتالات فقط"], a:1, e:"بور وضع الإلكترونات في مستويات طاقة محددة." },
+   { q:"الأوربيتال هو…", o:["مسار دائري دقيق","المنطقة الأرجح لوجود الإلكترون فيها","جسيم داخل النواة","مستوى طاقة رئيسي"], a:1, e:"حسب النموذج الحديث، الأوربيتال منطقة احتمال وجود الإلكترون." }
+  ] },
+{ t: "التركيب الذري والتوزيع الإلكتروني",
+  lessons: [
+   { h:"مكوّنات الذرة", p:"البروتونات (+) والنيوترونات (0) داخل <span class='kt'>النواة</span>، والإلكترونات (−) حولها. <span class='kt'>العدد الذري</span> " + F("Z") + " = عدد البروتونات = عدد الإلكترونات في الذرة المتعادلة. <span class='kt'>العدد الكتلي</span> " + F("A") + " = البروتونات + النيوترونات. النيوترونات = " + F("A − Z") + "." },
+   { h:"النظائر", p:"<span class='kt'>النظائر</span> ذرات للعنصر نفسه لها العدد الذري نفسه لكنها تختلف في عدد النيوترونات وبالتالي في العدد الكتلي، مثل كربون-12 وكربون-14." },
+   { h:"مستويات الطاقة والمستويات الفرعية", p:"أقصى عدد إلكترونات في المستوى الرئيسي " + F("n") + " هو " + F("2n²") + ": الأول 2، الثاني 8، الثالث 18. المستويات الفرعية: " + F("s") + " يحمل 2، " + F("p") + " يحمل 6، " + F("d") + " يحمل 10، " + F("f") + " يحمل 14." },
+   { h:"قواعد التوزيع الإلكتروني", p:"<span class='kt'>أوفباو</span>: نملأ الأقل طاقة أولاً، والترتيب: " + F("1s 2s 2p 3s 3p 4s 3d 4p") + ". <span class='kt'>باولي</span>: الأوربيتال الواحد يحمل إلكترونين متعاكسي الدوران. <span class='kt'>هوند</span>: الإلكترونات تشغل أوربيتالات المستوى الفرعي منفردة أولاً ثم تتزاوج." },
+   { h:"العلاقة بالجدول الدوري", p:"رقم <span class='kt'>الدورة</span> = أعلى مستوى رئيسي مشغول. وإلكترونات المستوى الأخير (<span class='kt'>إلكترونات التكافؤ</span>) تحدد المجموعة للعناصر الممثِّلة." }
+  ],
+  remember: "تذكّر: المستوى الفرعي 4s يُملأ قبل 3d رغم أن رقمه أكبر.",
+  mistake: "عدد النيوترونات = A − Z وليس العكس. رتّب الطرح صح!",
+  flash: [["العدد الذري Z","عدد البروتونات"],["النيوترونات","A − Z"],["سعة المستوى n","2n²"],["سعة p","6 إلكترونات"],["بعد 3p يأتي","4s"]],
+  quiz: [
+   { q:"العدد الذري يساوي عدد…", o:["النيوترونات","البروتونات","البروتونات + النيوترونات","الإلكترونات + النيوترونات"], a:1, e:"Z = عدد البروتونات، ويساوي عدد الإلكترونات في الذرة المتعادلة." },
+   { q:"إذا كان Z = 17 و A = 35 فعدد النيوترونات…", o:["17","52","18","35"], a:2, e:"النيوترونات = 35 − 17 = 18." },
+   { q:"أقصى عدد إلكترونات في المستوى الثالث…", o:["8","18","32","2"], a:1, e:"2n² = 2×9 = 18." },
+   { q:"التوزيع الإلكتروني للصوديوم (Z=11) هو…", o:["1s² 2s² 2p⁶ 3s¹","1s² 2s² 2p⁷","1s² 2s² 2p⁶ 3p¹","1s² 2s¹ 2p⁸"], a:0, e:"نملأ حسب أوفباو: 2+2+6+1 = 11." },
+   { q:"بعد المستوى الفرعي 3p يُملأ…", o:["3d","4s","4p","3s"], a:1, e:"ترتيب أوفباو: 4s قبل 3d." },
+   { q:"النظائر تتفق في…", o:["العدد الكتلي","عدد النيوترونات","العدد الذري وتختلف في الكتلي","كل شيء"], a:2, e:"النظائر: Z نفسه و A مختلف." },
+   { q:"أقصى عدد إلكترونات يحمله المستوى الفرعي d…", o:["2","6","10","14"], a:2, e:"سعة d هي 10 إلكترونات." },
+   { q:"قاعدة هوند تعني أن الإلكترونات…", o:["تتزاوج فوراً","تشغل الأوربيتالات منفردة أولاً ثم تتزاوج","تملأ الأعلى طاقة أولاً","لا تزيد عن اثنين في الذرة"], a:1, e:"هوند: الانفراد أولاً ثم التزاوج في أوربيتالات المستوى الفرعي الواحد." }
+  ] },
+{ t: "القانون الدوري وتصنيف العناصر",
+  lessons: [
+   { h:"المحاولات الأولى للتصنيف", p:"دوبراينر: <span class='kt'>الثلاثيات</span>. نيولاندز: قانون <span class='kt'>الثمانيات</span>. <span class='kt'>مندليف</span> رتّب العناصر حسب تزايد الكتلة الذرية وترك فراغات لعناصر لم تُكتشف بعد. أما <span class='kt'>موزلي</span> فرتّبها حسب العدد الذري وهو القانون الدوري الحديث." },
+   { h:"الجدول الحديث", p:"الجدول الحديث: 7 <span class='kt'>دورات</span> (صفوف أفقية) و18 <span class='kt'>مجموعة</span> (أعمدة رأسية). عناصر المجموعة الواحدة لها عدد إلكترونات التكافؤ نفسه وخواص كيميائية متشابهة." },
+   { h:"التدرّج عبر الدورة (من اليسار إلى اليمين)", p:"نصف القطر الذري <span class='kt'>يقل</span>. طاقة التأين <span class='kt'>تزداد</span>. السالبية الكهربية <span class='kt'>تزداد</span>. الصفة الفلزية <span class='kt'>تقل</span>." },
+   { h:"التدرّج أسفل المجموعة", p:"نصف القطر الذري <span class='kt'>يزداد</span>. طاقة التأين <span class='kt'>تقل</span>. السالبية الكهربية <span class='kt'>تقل</span>. الصفة الفلزية <span class='kt'>تزداد</span>." }
+  ],
+  remember: "الفلور أعلى العناصر سالبية كهربية على الإطلاق.",
+  mistake: "مندليف رتّب حسب الكتلة الذرية، أما الجدول الحديث فيرتّب حسب العدد الذري.",
+  flash: [["أساس ترتيب مندليف","الكتلة الذرية"],["أساس الجدول الحديث","العدد الذري (موزلي)"],["عدد المجموعات","18"],["أعلى سالبية كهربية","الفلور"],["نصف القطر عبر الدورة","يقل"]],
+  quiz: [
+   { q:"رتّب مندليف العناصر حسب تزايد…", o:["العدد الذري","الكتلة الذرية","نصف القطر","السالبية الكهربية"], a:1, e:"مندليف اعتمد الكتلة الذرية وترك فراغات لعناصر متوقعة." },
+   { q:"يرتّب الجدول الحديث العناصر حسب…", o:["الكتلة الذرية","الحجم","العدد الذري","الكثافة"], a:2, e:"موزلي جعل العدد الذري أساس الترتيب." },
+   { q:"عدد مجموعات الجدول الدوري الحديث…", o:["7","8","18","20"], a:2, e:"الجدول الحديث فيه 18 مجموعة و7 دورات." },
+   { q:"عبر الدورة من اليسار إلى اليمين، نصف القطر الذري…", o:["يزداد","يقل","يثبت","يتضاعف"], a:1, e:"بزيادة الشحنة النووية الفعّالة يُشدّ الغلاف فيصغر الحجم." },
+   { q:"أسفل المجموعة، طاقة التأين…", o:["تزداد","تقل","تثبت","تصبح صفراً"], a:1, e:"كلما ابتعد الإلكترون عن النواة سهُل نزعه فتقل طاقة التأين." },
+   { q:"التوزيع الخارجي 3s² 3p⁵ يقع في…", o:["الدورة 2، المجموعة 15","الدورة 3، المجموعة 17 (الكلور)","الدورة 3، المجموعة 15","الدورة 4، المجموعة 17"], a:1, e:"أعلى مستوى هو 3 (الدورة 3) وإلكترونات التكافؤ 7 (المجموعة 17)." },
+   { q:"صاحب قانون الثلاثيات هو…", o:["نيولاندز","مندليف","دوبراينر","موزلي"], a:2, e:"دوبراينر لاحظ مجموعات من ثلاثة عناصر متشابهة." },
+   { q:"عبر الدورة، الصفة الفلزية…", o:["تزداد","تقل","تثبت","تختفي ثم تعود"], a:1, e:"نتحرك من الفلزات يساراً إلى اللافلزات يميناً فتقل الصفة الفلزية." }
+  ] }
+];
+
+UNITS.push(
+{ t: "المجموعة IA — الفلزات القلوية",
+  lessons: [
+   { h:"أعضاء المجموعة", p:"الليثيوم والصوديوم والبوتاسيوم والروبيديوم والسيزيوم والفرنسيوم. لكل منها إلكترون تكافؤ واحد " + F("ns¹") + " تفقده بسهولة فتكوّن أيوناً شحنته <span class='kt'>+1</span>." },
+   { h:"الخواص", p:"فلزات <span class='kt'>طرية</span> تُقطع بالسكين، لامعة، كثافتها منخفضة ودرجات انصهارها منخفضة. تُحفظ تحت <span class='kt'>الكيروسين</span> لأنها تتفاعل مع الهواء والرطوبة." },
+   { h:"التفاعل مع الماء", p:"" + F("2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub>") + " — ينتج قاعدة قوية وغاز الهيدروجين. وتزداد النشاطية كلما نزلنا في المجموعة." },
+   { h:"الصوديوم ومركّباته", p:"كلوريد الصوديوم " + F("NaCl") + " هو ملح الطعام. هيدروكسيد الصوديوم " + F("NaOH") + " (الصودا الكاوية) يُستخدم في صناعة الصابون. كربونات الصوديوم " + F("Na<sub>2</sub>CO<sub>3</sub>") + " في صناعة الزجاج. بيكربونات الصوديوم " + F("NaHCO<sub>3</sub>") + " في الخَبز." }
+  ],
+  remember: "فلز قلوي + ماء يعطي دائماً: هيدروكسيد + غاز هيدروجين.",
+  mistake: "الليثيوم أقل نشاطاً من البوتاسيوم؛ النشاطية تزداد كلما نزلنا في المجموعة، لا العكس.",
+  flash: [["إلكترونات تكافؤ IA","1"],["تُحفظ الفلزات القلوية تحت","الكيروسين"],["NaCl","ملح الطعام"],["يُستخدم في الصابون","NaOH"],["شحنة أيون الصوديوم","+1"]],
+  quiz: [
+   { q:"عدد إلكترونات التكافؤ في الفلزات القلوية…", o:["2","1","7","0"], a:1, e:"توزيعها الخارجي ns¹ أي إلكترون واحد." },
+   { q:"تُحفظ الفلزات القلوية تحت…", o:["الماء","الكيروسين","الزيت النباتي","الرمل"], a:1, e:"الكيروسين يعزلها عن الهواء والرطوبة." },
+   { q:"ناتجا تفاعل الصوديوم مع الماء هما…", o:["NaCl و H₂","NaOH و H₂","Na₂O و O₂","NaOH و O₂"], a:1, e:"2Na + 2H₂O → 2NaOH + H₂." },
+   { q:"كلما نزلنا في المجموعة IA فإن النشاطية…", o:["تقل","تثبت","تزداد","تنعدم"], a:2, e:"يفقد الذرّة إلكترونها الأخير بسهولة أكبر أسفل المجموعة." },
+   { q:"NaCl هو…", o:["الصودا الكاوية","ملح الطعام","كربونات الصوديوم","الجير الحي"], a:1, e:"كلوريد الصوديوم هو ملح الطعام." },
+   { q:"المركّب المستخدم في صناعة الصابون هو…", o:["NaCl","NaHCO₃","NaOH","Na₂CO₃"], a:2, e:"هيدروكسيد الصوديوم (الصودا الكاوية) أساس صناعة الصابون." },
+   { q:"شحنة أيون البوتاسيوم…", o:["+2","−1","+1","0"], a:2, e:"يفقد إلكتروناً واحداً فيصبح +1." },
+   { q:"تُستخدم كربونات الصوديوم Na₂CO₃ في صناعة…", o:["الصابون","الزجاج","الخَبز","الأدوية"], a:1, e:"كربونات الصوديوم مكوّن أساسي في صناعة الزجاج." }
+  ] },
+{ t: "المجموعة IIA — فلزات الأتربة القلوية",
+  lessons: [
+   { h:"أعضاء المجموعة", p:"البريليوم والمغنيسيوم والكالسيوم والسترونشيوم والباريوم والراديوم. لها إلكترونا تكافؤ " + F("ns²") + " فتكوّن أيونات شحنتها <span class='kt'>+2</span>." },
+   { h:"مقارنة بالمجموعة IA", p:"هي <span class='kt'>أصلب</span> وأكثف وأعلى انصهاراً، وأقل نشاطاً من فلز المجموعة IA في الدورة نفسها." },
+   { h:"الكالسيوم", p:"فلز فضي، أنشط من المغنيسيوم: " + F("Ca + 2H<sub>2</sub>O → Ca(OH)<sub>2</sub> + H<sub>2</sub>") + ". والكالسيوم ضروري لبناء <span class='kt'>العظام والأسنان</span>." },
+   { h:"مركّبات الكالسيوم", p:"" + F("CaCO<sub>3</sub>") + ": الحجر الجيري والرخام والطباشير. " + F("CaO") + ": الجير الحي. " + F("Ca(OH)<sub>2</sub>") + ": الجير المطفأ. " + F("CaSO<sub>4</sub>") + ": أساس الجبس." },
+   { h:"تفاعلات مهمة", p:"تسخين الحجر الجيري: " + F("CaCO<sub>3</sub> → CaO + CO<sub>2</sub>") + ". إضافة الماء إلى الجير الحي: " + F("CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub>") + "." }
+  ],
+  remember: "تسخين الحجر الجيري يعطي الجير الحي + ثاني أكسيد الكربون.",
+  mistake: "لا تخلط بين الجير الحي CaO والجير المطفأ Ca(OH)₂ — الثاني ناتج إضافة الماء إلى الأول.",
+  flash: [["إلكترونات تكافؤ IIA","2"],["الجير الحي","CaO"],["الجير المطفأ","Ca(OH)₂"],["CaCO₃","كربونات الكالسيوم — الحجر الجيري"],["شحنة أيون الكالسيوم","+2"]],
+  quiz: [
+   { q:"عدد إلكترونات التكافؤ في المجموعة IIA…", o:["1","2","3","7"], a:1, e:"توزيعها الخارجي ns²." },
+   { q:"CaCO₃ هو…", o:["الجير الحي","كربونات الكالسيوم","هيدروكسيد الكالسيوم","كبريتات الكالسيوم"], a:1, e:"CaCO₃ كربونات الكالسيوم: الحجر الجيري والرخام." },
+   { q:"الجير الحي هو…", o:["Ca(OH)₂","CaCO₃","CaO","CaSO₄"], a:2, e:"أكسيد الكالسيوم CaO هو الجير الحي." },
+   { q:"تسخين CaCO₃ يعطي…", o:["CaO + CO₂","Ca + CO₂","Ca(OH)₂","CaO + O₂"], a:0, e:"CaCO₃ → CaO + CO₂ بالتسخين." },
+   { q:"شحنة أيون الكالسيوم…", o:["+1","−2","+2","0"], a:2, e:"يفقد إلكترونين فيصبح Ca²⁺." },
+   { q:"إضافة الماء إلى الجير الحي تعطي…", o:["CaCO₃","Ca(OH)₂","CaSO₄","CaCl₂"], a:1, e:"CaO + H₂O → Ca(OH)₂ وهو الجير المطفأ." },
+   { q:"مقارنة بـ IA في الدورة نفسها، فلزات IIA…", o:["أنشط","أطرى","أصلب وأقل نشاطاً","أقل كثافة"], a:2, e:"IIA أصلب وأكثف وأقل نشاطاً من IA." },
+   { q:"الكالسيوم ضروري في الجسم لبناء…", o:["العضلات فقط","العظام والأسنان","الشعر","الدم فقط"], a:1, e:"الكالسيوم مكوّن أساسي للعظام والأسنان." }
+  ] },
+{ t: "التفاعلات الكيميائية والمول",
+  lessons: [
+   { h:"حفظ الكتلة", p:"كتلة المواد المتفاعلة = كتلة المواد الناتجة. الذرات تُعاد ترتيبها فقط ولا تُخلق ولا تُفنى، لذلك يجب <span class='kt'>موازنة</span> المعادلات." },
+   { h:"كيف نوازن المعادلة؟", p:"اكتب الصيغ الصحيحة، عُدّ الذرات في الطرفين، غيّر <span class='kt'>المعاملات</span> فقط ولا تغيّر الأرقام السفلية أبداً. مثال: " + F("2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O") + "." },
+   { h:"أنواع التفاعلات", p:"الاتحاد: " + F("2Mg + O<sub>2</sub> → 2MgO") + ". الانحلال: " + F("2KClO<sub>3</sub> → 2KCl + 3O<sub>2</sub>") + ". الإحلال الأحادي: " + F("Zn + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub>") + ". الإحلال المزدوج: " + F("NaCl + AgNO<sub>3</sub> → AgCl + NaNO<sub>3</sub>") + "." },
+   { h:"المول", p:"المول الواحد يحتوي " + F("6.022 × 10<sup>23</sup>") + " جسيماً (<span class='kt'>عدد أفوجادرو</span>). الكتلة المولية " + F("M") + " هي كتلة المول الواحد بالجرام. عدد المولات: " + F("n = m / M") + ". مثال: " + F("M(H<sub>2</sub>O) = 18 g/mol") + "." },
+   { h:"حساب الكتلة المولية", p:"اجمع الكتل الذرية: " + F("CO<sub>2</sub> = 12 + 2×16 = 44") + ". و" + F("CaCO<sub>3</sub> = 40 + 12 + 3×16 = 100") + "." }
+  ],
+  remember: "n = m / M، ومنها m = n × M. احفظ العلاقة باتجاهيها.",
+  mistake: "عند الموازنة لا تغيّر الأرقام السفلية في الصيغة أبداً؛ غيّر المعاملات فقط.",
+  flash: [["عدد أفوجادرو","6.022 × 10²³"],["عدد المولات","n = m / M"],["M للماء","18 g/mol"],["M لـ CO₂","44 g/mol"],["قانون حفظ الكتلة","كتلة المتفاعلات = كتلة النواتج"]],
+  quiz: [
+   { q:"قانون حفظ الكتلة يقول إن…", o:["كتلة النواتج أكبر دائماً","كتلة المتفاعلات = كتلة النواتج","الذرات تُخلق أثناء التفاعل","الكتلة تختفي أحياناً"], a:1, e:"الذرات تُعاد ترتيبها فقط، فالكتلة محفوظة." },
+   { q:"معامل H₂O في المعادلة الموزونة H₂ + O₂ → H₂O هو…", o:["1","2","3","4"], a:1, e:"المعادلة الموزونة: 2H₂ + O₂ → 2H₂O." },
+   { q:"الكتلة المولية للماء H₂O تساوي…", o:["16 g/mol","17 g/mol","18 g/mol","20 g/mol"], a:2, e:"2×1 + 16 = 18 g/mol." },
+   { q:"عدد مولات 44 g من CO₂ (كتلته المولية 44)…", o:["0.5","1","2","44"], a:1, e:"n = 44/44 = 1 mol." },
+   { q:"عدد أفوجادرو يساوي…", o:["6.022 × 10²²","6.022 × 10²³","3.011 × 10²³","1.66 × 10⁻²⁴"], a:1, e:"المول الواحد فيه 6.022×10²³ جسيماً." },
+   { q:"التفاعل 2KClO₃ → 2KCl + 3O₂ نوعه…", o:["اتحاد","إحلال أحادي","انحلال","إحلال مزدوج"], a:2, e:"مادة واحدة تتفكك إلى مادتين: انحلال." },
+   { q:"عدد مولات 50 g من CaCO₃ (كتلته المولية 100)…", o:["0.5","1","2","5"], a:0, e:"n = 50/100 = 0.5 mol." },
+   { q:"عند موازنة المعادلة يُمنع تغيير…", o:["المعاملات","الأرقام السفلية في الصيغ","عدد المواد","اتجاه السهم"], a:1, e:"تغيير الرقم السفلي يغيّر هوية المادة نفسها." },
+   { q:"التفاعل Zn + 2HCl → ZnCl₂ + H₂ نوعه…", o:["اتحاد","انحلال","إحلال أحادي","احتراق"], a:2, e:"الزنك حلّ محل الهيدروجين: إحلال أحادي." }
+  ] },
+{ t: "الكيمياء العضوية",
+  lessons: [
+   { h:"ما الكيمياء العضوية؟", p:"هي دراسة مركّبات <span class='kt'>الكربون</span>. تكافؤ الكربون 4 فيكوّن أربع روابط تساهمية ويتصل بذرات كربون أخرى في سلاسل طويلة. عام 1828 حضّر <span class='kt'>فولر</span> اليوريا في المختبر فانتهت فكرة أن المركّبات العضوية لا تأتي إلا من الكائنات الحية." },
+   { h:"العضوية مقابل غير العضوية", p:"المركّبات العضوية غالباً <span class='kt'>تساهمية</span>، درجات انصهارها وغليانها منخفضة، قابلة للاشتعال، تذوب في المذيبات العضوية وتتفاعل ببطء. وكثير من غير العضوية أيونية ودرجات انصهارها عالية." },
+   { h:"الألكانات", p:"هيدروكربونات <span class='kt'>مشبعة</span> روابطها أحادية فقط. الصيغة العامة " + F("C<sub>n</sub>H<sub>2n+2</sub>") + ". ميثان " + F("CH<sub>4</sub>") + "، إيثان " + F("C<sub>2</sub>H<sub>6</sub>") + "، بروبان " + F("C<sub>3</sub>H<sub>8</sub>") + "، بيوتان " + F("C<sub>4</sub>H<sub>10</sub>") + "، بنتان " + F("C<sub>5</sub>H<sub>12</sub>") + "." },
+   { h:"الألكينات والألكاينات", p:"الألكينات فيها رابطة <span class='kt'>ثنائية</span> وصيغتها " + F("C<sub>n</sub>H<sub>2n</sub>") + " مثل الإيثين " + F("C<sub>2</sub>H<sub>4</sub>") + ". الألكاينات فيها رابطة <span class='kt'>ثلاثية</span> وصيغتها " + F("C<sub>n</sub>H<sub>2n−2</sub>") + " مثل الإيثاين " + F("C<sub>2</sub>H<sub>2</sub>") + ". وكلاهما غير مشبع." },
+   { h:"الكحولات", p:"تحتوي مجموعة الهيدروكسيل " + F("−OH") + ". أشهرها: الإيثانول " + F("C<sub>2</sub>H<sub>5</sub>OH") + " والميثانول " + F("CH<sub>3</sub>OH") + "." }
+  ],
+  remember: "البادئات: ميث 1، إيث 2، بروب 3، بيوت 4، بنت 5 ذرات كربون.",
+  mistake: "الإيثان C₂H₆ ألكان، والإيثين C₂H₄ ألكين. حرف واحد يغيّر العائلة كلها!",
+  flash: [["تكافؤ الكربون","4"],["الصيغة العامة للألكانات","CₙH₂ₙ₊₂"],["رابطة الألكينات","ثنائية"],["مجموعة الكحولات","−OH"],["أبسط ألكان","الميثان CH₄"]],
+  quiz: [
+   { q:"تكافؤ الكربون يساوي…", o:["2","3","4","1"], a:2, e:"الكربون يكوّن أربع روابط تساهمية." },
+   { q:"الصيغة العامة للألكانات…", o:["CₙH₂ₙ","CₙH₂ₙ₊₂","CₙH₂ₙ₋₂","CₙHₙ"], a:1, e:"الألكانات مشبعة: CₙH₂ₙ₊₂." },
+   { q:"تحتوي الألكينات على رابطة…", o:["أحادية فقط","ثنائية","ثلاثية","أيونية"], a:1, e:"الألكينات غير مشبعة برابطة ثنائية." },
+   { q:"صيغة الإيثانول…", o:["CH₃OH","C₂H₅OH","C₃H₇OH","C₂H₄"], a:1, e:"الإيثانول فيه ذرتا كربون: C₂H₅OH." },
+   { q:"أبسط ألكان هو…", o:["الإيثان","البروبان","الميثان","البيوتان"], a:2, e:"الميثان CH₄ فيه ذرة كربون واحدة." },
+   { q:"C₄H₁₀ هو…", o:["البنتان","البيوتان","البروبين","الإيثاين"], a:1, e:"أربع ذرات كربون مشبعة: بيوتان." },
+   { q:"من حضّر اليوريا مخبرياً عام 1828؟", o:["دالتون","فولر","لافوازييه","مندليف"], a:1, e:"فولر أنهى فكرة القوة الحيوية بتحضير اليوريا." },
+   { q:"الصيغة العامة للألكاينات…", o:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙH₂ₙ₊₄"], a:2, e:"الألكاينات برابطة ثلاثية: CₙH₂ₙ₋₂." }
+  ] }
+);
+
+/* ================= العناصر العشرون ================= */
+var ELEMENTS = [
+ {z:1,s:"H",ar:"الهيدروجين",en:"Hydrogen",m:"1",g:1,p:1,cat:"nonmetal",cn:"لا فلز"},
+ {z:2,s:"He",ar:"الهيليوم",en:"Helium",m:"4",g:18,p:1,cat:"noble",cn:"غاز نبيل"},
+ {z:3,s:"Li",ar:"الليثيوم",en:"Lithium",m:"7",g:1,p:2,cat:"alkali",cn:"فلز قلوي"},
+ {z:4,s:"Be",ar:"البريليوم",en:"Beryllium",m:"9",g:2,p:2,cat:"alkaline",cn:"فلز قلوي ترابي"},
+ {z:5,s:"B",ar:"البورون",en:"Boron",m:"11",g:13,p:2,cat:"metalloid",cn:"شبه فلز"},
+ {z:6,s:"C",ar:"الكربون",en:"Carbon",m:"12",g:14,p:2,cat:"nonmetal",cn:"لا فلز"},
+ {z:7,s:"N",ar:"النيتروجين",en:"Nitrogen",m:"14",g:15,p:2,cat:"nonmetal",cn:"لا فلز"},
+ {z:8,s:"O",ar:"الأكسجين",en:"Oxygen",m:"16",g:16,p:2,cat:"nonmetal",cn:"لا فلز"},
+ {z:9,s:"F",ar:"الفلور",en:"Fluorine",m:"19",g:17,p:2,cat:"halogen",cn:"هالوجين"},
+ {z:10,s:"Ne",ar:"النيون",en:"Neon",m:"20",g:18,p:2,cat:"noble",cn:"غاز نبيل"},
+ {z:11,s:"Na",ar:"الصوديوم",en:"Sodium",m:"23",g:1,p:3,cat:"alkali",cn:"فلز قلوي"},
+ {z:12,s:"Mg",ar:"المغنيسيوم",en:"Magnesium",m:"24",g:2,p:3,cat:"alkaline",cn:"فلز قلوي ترابي"},
+ {z:13,s:"Al",ar:"الألومنيوم",en:"Aluminium",m:"27",g:13,p:3,cat:"metal",cn:"فلز"},
+ {z:14,s:"Si",ar:"السيليكون",en:"Silicon",m:"28",g:14,p:3,cat:"metalloid",cn:"شبه فلز"},
+ {z:15,s:"P",ar:"الفوسفور",en:"Phosphorus",m:"31",g:15,p:3,cat:"nonmetal",cn:"لا فلز"},
+ {z:16,s:"S",ar:"الكبريت",en:"Sulfur",m:"32",g:16,p:3,cat:"nonmetal",cn:"لا فلز"},
+ {z:17,s:"Cl",ar:"الكلور",en:"Chlorine",m:"35.5",g:17,p:3,cat:"halogen",cn:"هالوجين"},
+ {z:18,s:"Ar",ar:"الأرجون",en:"Argon",m:"40",g:18,p:3,cat:"noble",cn:"غاز نبيل"},
+ {z:19,s:"K",ar:"البوتاسيوم",en:"Potassium",m:"39",g:1,p:4,cat:"alkali",cn:"فلز قلوي"},
+ {z:20,s:"Ca",ar:"الكالسيوم",en:"Calcium",m:"40",g:2,p:4,cat:"alkaline",cn:"فلز قلوي ترابي"}
+];
+var AUFBAU = [["1s",2],["2s",2],["2p",6],["3s",2],["3p",6],["4s",2],["3d",10],["4p",6]];
+var ATOMIC_MASS = {H:1,C:12,N:14,O:16,Na:23,Mg:24,S:32,Cl:35.5,Ca:40};
+var SUBSTANCES = [
+ {f:"H2O", ar:"الماء", comp:[["H",2],["O",1]]},
+ {f:"CO2", ar:"ثاني أكسيد الكربون", comp:[["C",1],["O",2]]},
+ {f:"NaCl", ar:"كلوريد الصوديوم", comp:[["Na",1],["Cl",1]]},
+ {f:"NaOH", ar:"هيدروكسيد الصوديوم", comp:[["Na",1],["O",1],["H",1]]},
+ {f:"CaCO3", ar:"كربونات الكالسيوم", comp:[["Ca",1],["C",1],["O",3]]},
+ {f:"H2SO4", ar:"حمض الكبريتيك", comp:[["H",2],["S",1],["O",4]]},
+ {f:"O2", ar:"الأكسجين", comp:[["O",2]]}
+];
+var EQUATIONS = [
+ { name:"تكوين الماء", species:["H2","O2","H2O"], side:[0,0,1], atoms:[{H:2},{O:2},{H:2,O:1}] },
+ { name:"الصوديوم مع الماء", species:["Na","H2O","NaOH","H2"], side:[0,0,1,1], atoms:[{Na:1},{H:2,O:1},{Na:1,O:1,H:1},{H:2}] },
+ { name:"انحلال الحجر الجيري", species:["CaCO3","CaO","CO2"], side:[0,1,1], atoms:[{Ca:1,C:1,O:3},{Ca:1,O:1},{C:1,O:2}] },
+ { name:"احتراق المغنيسيوم", species:["Mg","O2","MgO"], side:[0,0,1], atoms:[{Mg:1},{O:2},{Mg:1,O:1}] },
+ { name:"انحلال كلورات البوتاسيوم", species:["KClO3","KCl","O2"], side:[0,1,1], atoms:[{K:1,Cl:1,O:3},{K:1,Cl:1},{O:2}] }
+];
+</script>
+<script>
+/* ================= رسوم توضيحية SVG ================= */
+function figWrap(svg, cap){ return "<div class='fig'>" + svg + "<span class='cap'>" + cap + "</span></div>"; }
+var ILLUS = {
+"0-1": "<svg width='300' height='120' viewBox='0 0 300 120'><rect x='10' y='30' width='120' height='70' rx='10' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><circle cx='45' cy='65' r='9' fill='#d97706'/><circle cx='75' cy='55' r='9' fill='#d97706'/><circle cx='100' cy='72' r='9' fill='#d97706'/><text x='70' y='22' text-anchor='middle' font-size='13' fill='#0f766e' font-weight='bold'>جابر بن حيان: التجربة</text><path d='M150 65 h40' stroke='#14232a' stroke-width='2'/><path d='M184 58 l10 7 -10 7z' fill='#14232a'/><rect x='205' y='25' width='26' height='55' rx='6' fill='#bfdbfe' stroke='#2563eb' stroke-width='2'/><path d='M218 80 v18 q0 10 12 10 h28' fill='none' stroke='#2563eb' stroke-width='3'/><circle cx='266' cy='104' r='13' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><text x='252' y='22' text-anchor='middle' font-size='13' fill='#0f766e' font-weight='bold'>التقطير والتبلور</text></svg>",
+"1-0": "<svg width='300' height='130' viewBox='0 0 300 130'><circle cx='70' cy='65' r='42' fill='#94a3b8' stroke='#475569' stroke-width='2'/><text x='70' y='125' text-anchor='middle' font-size='13' font-weight='bold' fill='#475569'>دالتون: كرة مصمتة</text><circle cx='215' cy='65' r='42' fill='#fde68a' stroke='#d97706' stroke-width='2'/><circle cx='195' cy='48' r='6' fill='#2563eb'/><circle cx='228' cy='42' r='6' fill='#2563eb'/><circle cx='240' cy='72' r='6' fill='#2563eb'/><circle cx='205' cy='82' r='6' fill='#2563eb'/><circle cx='222' cy='60' r='6' fill='#2563eb'/><text x='215' y='125' text-anchor='middle' font-size='13' font-weight='bold' fill='#92400e'>طومسون: إلكترونات في كرة موجبة</text></svg>",
+"1-2": "<svg width='300' height='140' viewBox='0 0 300 140'><rect x='245' y='15' width='10' height='110' fill='#fbbf24' stroke='#d97706'/><text x='250' y='138' text-anchor='middle' font-size='12' fill='#92400e'>صفيحة الذهب</text><circle cx='252' cy='70' r='4' fill='#dc2626'/><path d='M15 40 L242 66' stroke='#2563eb' stroke-width='2'/><path d='M15 70 L242 70' stroke='#2563eb' stroke-width='2'/><path d='M15 100 L242 74' stroke='#2563eb' stroke-width='2'/><path d='M15 55 L190 68 L120 20' stroke='#dc2626' stroke-width='2' fill='none'/><text x='60' y='135' font-size='12' fill='#2563eb'>معظم الجسيمات تمر…</text><text x='120' y='14' font-size='12' fill='#dc2626'>…وقليل يرتد: نواة صغيرة كثيفة</text></svg>",
+"1-3": "<svg width='300' height='150' viewBox='0 0 300 150'><circle cx='150' cy='72' r='62' fill='none' stroke='#94a3b8' stroke-width='1.5'/><circle cx='150' cy='72' r='40' fill='none' stroke='#94a3b8' stroke-width='1.5'/><circle cx='150' cy='72' r='19' fill='none' stroke='#94a3b8' stroke-width='1.5'/><circle cx='150' cy='72' r='9' fill='#d97706'/><circle cx='150' cy='10' r='4.5' fill='#0f766e'/><circle cx='212' cy='72' r='4.5' fill='#0f766e'/><circle cx='150' cy='32' r='4.5' fill='#0f766e'/><circle cx='110' cy='72' r='4.5' fill='#0f766e'/><circle cx='150' cy='53' r='4.5' fill='#0f766e'/><text x='150' y='146' text-anchor='middle' font-size='13' font-weight='bold' fill='#0f766e'>بور: إلكترونات في مستويات طاقة ثابتة حول النواة</text></svg>",
+"1-4": "<svg width='300' height='130' viewBox='0 0 300 130'><rect x='25' y='30' width='250' height='56' rx='28' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><rect x='38' y='44' width='10' height='28' fill='#475569'/><rect x='252' y='44' width='10' height='28' fill='#d97706'/><path d='M52 58 L248 50' stroke='#dc2626' stroke-width='3'/><text x='43' y='105' font-size='13' fill='#475569' font-weight='bold'>المهبط (−)</text><text x='225' y='105' font-size='13' fill='#92400e' font-weight='bold'>المصعد (+)</text><text x='150' y='20' text-anchor='middle' font-size='13' font-weight='bold' fill='#dc2626'>أشعة المهبط: سالبة، تسير بخط مستقيم</text></svg>",
+"2-0": "<svg width='300' height='140' viewBox='0 0 300 140'><circle cx='150' cy='66' r='46' fill='none' stroke='#94a3b8' stroke-dasharray='4 4'/><circle cx='140' cy='60' r='11' fill='#dc2626'/><circle cx='162' cy='58' r='11' fill='#64748b'/><circle cx='150' cy='76' r='11' fill='#dc2626'/><circle cx='138' cy='76' r='10' fill='#64748b'/><circle cx='150' cy='20' r='6' fill='#2563eb'/><text x='118' y='52' font-size='14' fill='#fff' font-weight='bold'>+</text><text x='196' y='30' font-size='13' fill='#2563eb' font-weight='bold'>إلكترون −</text><text x='150' y='132' text-anchor='middle' font-size='13' font-weight='bold' fill='#475569'>النواة: بروتونات (+) ونيوترونات (0)، وحولها الإلكترونات</text></svg>",
+"2-2": "<svg width='300' height='130' viewBox='0 0 300 130'><rect x='30' y='88' width='240' height='16' fill='#0f766e'/><rect x='30' y='56' width='240' height='16' fill='#14b8a6'/><rect x='30' y='24' width='240' height='16' fill='#5eead4'/><text x='282' y='100' font-size='13' font-weight='bold'>n=1 ← 2</text><text x='282' y='68' font-size='13' font-weight='bold'>n=2 ← 8</text><text x='282' y='36' font-size='13' font-weight='bold'>n=3 ← 18</text><text x='20' y='122' font-size='12.5' fill='#475569'>أقصى إلكترونات في المستوى n هو 2n² — والفرعية: s=2 ، p=6 ، d=10 ، f=14</text></svg>",
+"3-1": "<svg width='300' height='120' viewBox='0 0 300 120'><g><rect x='15' y='15' width='30' height='26' fill='#fecaca'/><rect x='50' y='15' width='30' height='26' fill='#fed7aa'/><rect x='220' y='15' width='30' height='26' fill='#fef9c3'/><rect x='255' y='15' width='30' height='26' fill='#bfdbfe'/><rect x='15' y='46' width='30' height='26' fill='#fecaca'/><rect x='50' y='46' width='30' height='26' fill='#fed7aa'/><rect x='115' y='46' width='30' height='26' fill='#e2e8f0'/><rect x='185' y='46' width='30' height='26' fill='#fef9c3'/><rect x='220' y='46' width='30' height='26' fill='#bbf7d0'/><rect x='255' y='46' width='30' height='26' fill='#bfdbfe'/><rect x='15' y='77' width='30' height='26' fill='#fecaca'/><rect x='50' y='77' width='30' height='26' fill='#fed7aa'/><rect x='185' y='77' width='30' height='26' fill='#fef9c3'/><rect x='220' y='77' width='30' height='26' fill='#bbf7d0'/><rect x='255' y='77' width='30' height='26' fill='#bfdbfe'/></g><text x='150' y='115' text-anchor='middle' font-size='12.5' fill='#475569'>٧ دورات (صفوف) × ١٨ مجموعة (أعمدة) — ألوان العائلات</text></svg>",
+"4-2": "<svg width='300' height='130' viewBox='0 0 300 130'><path d='M95 25 h110 l-12 80 a10 10 0 0 1 -10 8 h-66 a10 10 0 0 1 -10 -8z' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><path d='M100 60 h100 l-7 45 a8 8 0 0 1 -8 7 h-70 a8 8 0 0 1 -8 -7z' fill='#7dd3fc' opacity='.55'/><rect x='138' y='52' width='24' height='13' rx='4' fill='#cbd5e1' stroke='#64748b'/><circle cx='128' cy='48' r='4' fill='#fff' stroke='#2563eb'/><circle cx='168' cy='42' r='5' fill='#fff' stroke='#2563eb'/><circle cx='150' cy='34' r='3.5' fill='#fff' stroke='#2563eb'/><text x='150' y='16' text-anchor='middle' font-size='13' font-weight='bold' fill='#0f766e'>فقاعات H₂ تتصاعد</text></svg>",
+"5-4": "<svg width='300' height='120' viewBox='0 0 300 120'><rect x='55' y='30' width='80' height='55' rx='8' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><text x='95' y='62' text-anchor='middle' font-size='14' font-weight='bold'>CaCO₃</text><path d='M150 58 h35' stroke='#dc2626' stroke-width='2.5'/><path d='M179 51 l10 7 -10 7z' fill='#dc2626'/><text x='167' y='44' text-anchor='middle' font-size='12' fill='#dc2626' font-weight='bold'>حرارة 🔥</text><rect x='200' y='30' width='55' height='38' rx='8' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='227' y='54' text-anchor='middle' font-size='13' font-weight='bold'>CaO</text><circle cx='245' cy='95' r='11' fill='#e0f2f1' stroke='#0f766e'/><text x='245' y='99' text-anchor='middle' font-size='10' font-weight='bold'>CO₂</text><text x='150' y='115' text-anchor='middle' font-size='12.5' fill='#475569'>تسخين الحجر الجيري: جير حي + ثاني أكسيد الكربون</text></svg>",
+"6-3": "<svg width='300' height='135' viewBox='0 0 300 135'><path d='M60 20 h70 l-8 70 a10 10 0 0 1 -10 9 h-34 a10 10 0 0 1 -10 -9z' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><circle cx='82' cy='45' r='3' fill='#0f766e'/><circle cx='98' cy='58' r='3' fill='#0f766e'/><circle cx='88' cy='72' r='3' fill='#0f766e'/><circle cx='106' cy='40' r='3' fill='#0f766e'/><circle cx='76' cy='62' r='3' fill='#0f766e'/><circle cx='102' cy='80' r='3' fill='#0f766e'/><text x='95' y='118' text-anchor='middle' font-size='12.5' font-weight='bold'>مول واحد</text><path d='M145 60 h30' stroke='#14232a' stroke-width='2'/><path d='M169 53 l10 7 -10 7z' fill='#14232a'/><text x='225' y='52' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f766e'>6.022 × 10²³</text><text x='225' y='74' text-anchor='middle' font-size='13'>جسيماً (عدد أفوجادرو)</text><text x='225' y='95' text-anchor='middle' font-size='12.5' fill='#475569'>n = m / M</text></svg>",
+"6-4": "<svg width='300' height='125' viewBox='0 0 300 125'><circle cx='55' cy='45' r='15' fill='#dc2626'/><text x='55' y='50' text-anchor='middle' font-size='13' fill='#fff' font-weight='bold'>O</text><circle cx='30' cy='72' r='10' fill='#2563eb'/><circle cx='80' cy='72' r='10' fill='#2563eb'/><text x='30' y='76' text-anchor='middle' font-size='11' fill='#fff' font-weight='bold'>H</text><text x='80' y='76' text-anchor='middle' font-size='11' fill='#fff' font-weight='bold'>H</text><text x='55' y='108' text-anchor='middle' font-size='13' font-weight='bold'>H₂O منحني</text><circle cx='160' cy='52' r='10' fill='#2563eb'/><circle cx='200' cy='52' r='15' fill='#475569'/><circle cx='240' cy='52' r='10' fill='#dc2626'/><text x='200' y='57' text-anchor='middle' font-size='13' fill='#fff' font-weight='bold'>C</text><text x='160' y='57' text-anchor='middle' font-size='10' fill='#fff' font-weight='bold'>O</text><text x='240' y='57' text-anchor='middle' font-size='10' fill='#fff' font-weight='bold'>O</text><text x='200' y='108' text-anchor='middle' font-size='13' font-weight='bold'>CO₂ مستقيم</text></svg>",
+"7-2": "<svg width='300' height='125' viewBox='0 0 300 125'><circle cx='45' cy='55' r='14' fill='#475569'/><circle cx='105' cy='55' r='14' fill='#475569'/><circle cx='165' cy='55' r='14' fill='#475569'/><circle cx='225' cy='55' r='14' fill='#475569'/><text x='45' y='60' text-anchor='middle' font-size='12' fill='#fff' font-weight='bold'>C</text><text x='105' y='60' text-anchor='middle' font-size='12' fill='#fff' font-weight='bold'>C</text><text x='165' y='60' text-anchor='middle' font-size='12' fill='#fff' font-weight='bold'>C</text><text x='225' y='60' text-anchor='middle' font-size='12' fill='#fff' font-weight='bold'>C</text><path d='M59 55 h32 M119 55 h32 M179 55 h32' stroke='#14232a' stroke-width='3'/><circle cx='45' cy='22' r='8' fill='#2563eb'/><circle cx='105' cy='22' r='8' fill='#2563eb'/><circle cx='165' cy='88' r='8' fill='#2563eb'/><circle cx='225' cy='88' r='8' fill='#2563eb'/><text x='45' y='26' text-anchor='middle' font-size='9' fill='#fff' font-weight='bold'>H</text><text x='105' y='26' text-anchor='middle' font-size='9' fill='#fff' font-weight='bold'>H</text><text x='165' y='92' text-anchor='middle' font-size='9' fill='#fff' font-weight='bold'>H</text><text x='225' y='92' text-anchor='middle' font-size='9' fill='#fff' font-weight='bold'>H</text><text x='150' y='118' text-anchor='middle' font-size='12.5' fill='#475569'>سلسلة كربون في الألكانات — روابط أحادية فقط (مثال: البيوتان C₄H₁₀)</text></svg>",
+"7-3": "<svg width='300' height='125' viewBox='0 0 300 125'><circle cx='150' cy='58' r='16' fill='#475569'/><text x='150' y='63' text-anchor='middle' font-size='13' fill='#fff' font-weight='bold'>C</text><circle cx='150' cy='16' r='9' fill='#2563eb'/><circle cx='108' cy='82' r='9' fill='#2563eb'/><circle cx='192' cy='82' r='9' fill='#2563eb'/><circle cx='196' cy='28' r='9' fill='#2563eb'/><text x='150' y='20' text-anchor='middle' font-size='10' fill='#fff' font-weight='bold'>H</text><text x='108' y='86' text-anchor='middle' font-size='10' fill='#fff' font-weight='bold'>H</text><text x='192' y='86' text-anchor='middle' font-size='10' fill='#fff' font-weight='bold'>H</text><text x='196' y='32' text-anchor='middle' font-size='10' fill='#fff' font-weight='bold'>H</text><text x='150' y='116' text-anchor='middle' font-size='13' font-weight='bold'>الميثان CH₄ — أبسط ألكان: كربون واحد وأربع ذرات هيدروجين</text></svg>"
+};
+var ILLUS_CAP = {
+"0-1":"من المهارات القديمة إلى مختبر جابر بن حيان","1-0":"نموذجا دالتون وطومسون","1-2":"تجربة صفيحة الذهب لرذرفورد","1-3":"نموذج بور","1-4":"أنبوب أشعة المهبط","2-0":"مكوّنات الذرة","2-2":"سعة مستويات الطاقة","3-1":"شكل الجدول الدوري الحديث","4-2":"تفاعل الصوديوم مع الماء","5-4":"تسخين الحجر الجيري","6-3":"فكرة المول وعدد أفوجادرو","6-4":"شكلا جزيء الماء وثاني أكسيد الكربون","7-2":"سلسلة الألكان","7-3":"جزيء الميثان"
+};
+
+/* ================= ملخصات الدروس واختباراتها القصيرة ================= */
+var LESSON_EXTRA = {
+"0-0":{pts:["الكيمياء تدرس المادة: تركيبها وخواصها وتغيّراتها والطاقة المصاحبة","الماء والهواء والغذاء والدواء كلها مواد تدرسها الكيمياء","الكيمياء تفسّر كيف تتكوّن المواد وكيف تتفاعل"],form:"المادة = كل ما له كتلة ويشغل حيّزاً",
+ quiz:[{q:"الكيمياء علم يدرس…",o:["النجوم فقط","المادة وتغيّراتها","حركة الكواكب"],a:1,e:"الكيمياء تدرس المادة وتركيبها وخواصها وتغيّراتها."},{q:"أي مما يلي مادة؟",o:["الضوء","الحرارة","الماء"],a:2,e:"الماء له كتلة ويشغل حيّزاً فهو مادة."},{q:"من موضوعات الكيمياء…",o:["الطاقة المصاحبة للتغيّرات","مدارات الكواكب","سرعة الصوت فقط"],a:0,e:"تدرس الكيمياء الطاقة المصاحبة لتغيّرات المادة."}]},
+"0-1":{pts:["بدأت الكيمياء مهارات عملية: فخار ومعادن وأصباغ","جابر بن حيان أدخل التجربة والتقطير والتبلور","لافوازييه ربط الكيمياء بالقياس الدقيق فصارت علماً حديثاً"],form:"أسماء تحفظ: جابر بن حيان — لافوازييه",
+ quiz:[{q:"من رائد الكيمياء التجريبية عند العرب؟",o:["لافوازييه","جابر بن حيان","دالتون"],a:1,e:"جابر بن حيان أدخل التجربة والتقطير والتبلور."},{q:"ربط لافوازييه الكيمياء بـ…",o:["الفلسفة","القياس الدقيق","الأحلام"],a:1,e:"لافوازييه جعل القياس الدقيق أساس الكيمياء الحديثة."},{q:"من العمليات التي عرفها جابر بن حيان…",o:["التقطير","التصوير","الطباعة"],a:0,e:"عرف التقطير والتبلور وغيرهما."}]},
+"0-2":{pts:["خطوات التفكير العلمي: ملاحظة، تحديد المشكلة، فرضية، تجربة، تحليل، استنتاج","الفرضية تفسير مقترح يمكن اختباره","إذا تأكدت الفرضية مراراً صارت نظرية"],form:"الفرضية ← تجربة ← نظرية",
+ quiz:[{q:"الخطوة الأولى في التفكير العلمي…",o:["الاستنتاج","الملاحظة وتحديد المشكلة","نشر النتائج"],a:1,e:"نبدأ بالملاحظة وتحديد المشكلة."},{q:"الفرضية هي…",o:["تفسير مقترح يمكن اختباره","قانون نهائي","رأي شخصي"],a:0,e:"الفرضية تُختبر بالتجربة."},{q:"تصبح الفرضية نظرية عندما…",o:["تُكتب في كتاب","تتأكد مراراً بالتجربة","تعجب العلماء"],a:1,e:"تكرار التأكد التجريبي يرقّيها إلى نظرية."}]},
+"0-3":{pts:["وحدات SI: الكتلة kg، الطول m، الزمن s، الحرارة K، كمية المادة mol","الكثافة هي كتلة وحدة الحجوم","الوزن قوة، والكتلة كمية مادة"],form:"K = °C + 273 • d = m / V",
+ quiz:[{q:"وحدة درجة الحرارة في SI…",o:["°C","الكلفن K","الفهرنهايت"],a:1,e:"الوحدة الأساسية هي الكلفن."},{q:"0 °C تساوي…",o:["0 K","273 K","100 K"],a:1,e:"K = 0 + 273 = 273."},{q:"كثافة 10 g في 2 cm³ تساوي…",o:["5 g/cm³","20 g/cm³","12 g/cm³"],a:0,e:"d = 10/2 = 5 g/cm³."}]},
+"1-0":{pts:["ديموقريطس: المادة جسيمات لا تتجزأ سماها ذرات","دالتون (1803): الذرة كرة مصمتة","ذرات العنصر الواحد متماثلة عند دالتون"],form:"ديموقريطس ← دالتون 1803",
+ quiz:[{q:"أول من قال بفكرة الذرات…",o:["دالتون","ديموقريطس","طومسون"],a:1,e:"ديموقريطس صاحب الفكرة الأولى."},{q:"نموذج دالتون يصف الذرة بأنها…",o:["كرة مصمتة","نواة وفراغ","سحابة إلكترونية"],a:0,e:"دالتون: كرة مصمتة."},{q:"عند دالتون، ذرات العنصر الواحد…",o:["مختلفة دائماً","متماثلة","متغيرة الكتلة"],a:1,e:"قال إنها متماثلة."}]},
+"1-1":{pts:["طومسون اكتشف الإلكترون بأنابيب التفريغ","الإلكترون جسيم سالب الشحنة","نموذجه: كرة موجبة فيها إلكترونات كالزبيب في الكعكة"],form:"الإلكترون: شحنة سالبة (−)",
+ quiz:[{q:"اكتشف طومسون…",o:["النيوترون","الإلكترون","البروتون"],a:1,e:"طومسون اكتشف الإلكترون."},{q:"شحنة الإلكترون…",o:["موجبة","سالبة","متعادلة"],a:1,e:"الإلكترون سالب."},{q:"يشبَّه نموذج طومسون بـ…",o:["كعكة فيها زبيب","كرة قدم","قطرة ماء"],a:0,e:"إلكترونات منتشرة في كرة موجبة كالزبيب."}]},
+"1-2":{pts:["رذرفورد أطلق جسيمات ألفا على صفيحة ذهب","معظم الجسيمات مرّت: الذرة أغلبها فراغ","القليل ارتدّ: نواة صغيرة كثيفة موجبة في المركز"],form:"الذرة = فراغ + نواة صغيرة كثيفة (+)",
+ quiz:[{q:"استخدم رذرفورد صفيحة من…",o:["الفضة","الذهب","النحاس"],a:1,e:"صفيحة ذهب رقيقة."},{q:"مرور معظم جسيمات ألفا يعني أن الذرة…",o:["مصمتة","أغلبها فراغ","مليئة بالإلكترونات"],a:1,e:"الفراغ يسمح بالمرور."},{q:"ارتداد بعض الجسيمات دلّ على…",o:["إلكترونات ثقيلة","نواة كثيفة موجبة","نيوترونات"],a:1,e:"الارتداد سببه النواة الصغيرة الكثيفة الموجبة."}]},
+"1-3":{pts:["بور: الإلكترونات في مستويات طاقة ثابتة","شرودنغر: الأوربيتال منطقة أرجح لوجود الإلكترون","تشادويك اكتشف النيوترون عام 1932"],form:"بور: مستويات • شرودنغر: أوربيتال • تشادويك: نيوترون 1932",
+ quiz:[{q:"صاحب فكرة مستويات الطاقة الثابتة…",o:["بور","دالتون","موزلي"],a:0,e:"بور وضع مستويات طاقة محددة."},{q:"الأوربيتال هو…",o:["مسار دقيق","منطقة أرجح لوجود الإلكترون","جسيم نووي"],a:1,e:"لا نعرف الموضع الدقيق، بل منطقة الاحتمال."},{q:"اكتُشف النيوترون عام…",o:["1803","1932","1900"],a:1,e:"تشادويك اكتشفه عام 1932."}]},
+"1-4":{pts:["أشعة المهبط: سالبة، مستقيمة، لا تعتمد على الغاز","تنحرف أشعة المهبط نحو الصفيحة الموجبة","أشعة القناة: موجبة وتعتمد على الغاز، وأخفها بروتونات الهيدروجين"],form:"مهبط (−) ثابتة • قناة (+) تتغير مع الغاز",
+ quiz:[{q:"أشعة المهبط تنحرف نحو الصفيحة…",o:["السالبة","الموجبة","المتعادلة"],a:1,e:"السالب ينجذب للموجب."},{q:"أي الأشعة تعتمد على نوع الغاز؟",o:["المهبط","القناة","كلاهما"],a:1,e:"أشعة القناة فقط تعتمد على الغاز."},{q:"أخف أشعة القناة من غاز…",o:["الأكسجين","الهيدروجين وهي بروتونات","الهيليوم"],a:1,e:"من الهيدروجين وتسمى بروتونات."}]},
+"2-0":{pts:["النواة فيها بروتونات (+) ونيوترونات (0)","الإلكترونات (−) تدور حول النواة","Z = عدد البروتونات، وA = بروتونات + نيوترونات"],form:"Z = p • A = p + n • n = A − Z",
+ quiz:[{q:"توجد النيوترونات في…",o:["خارج الذرة","النواة","الأوربيتالات"],a:1,e:"البروتونات والنيوترونات داخل النواة."},{q:"إذا كان Z=6 وA=14 فالنيوترونات…",o:["6","20","8"],a:2,e:"n = 14 − 6 = 8."},{q:"في الذرة المتعادلة، عدد الإلكترونات يساوي…",o:["النيوترونات","البروتونات","العدد الكتلي"],a:1,e:"يساوي عدد البروتونات (Z)."}]},
+"2-1":{pts:["النظائر: Z نفسه وعدد نيوترونات مختلف","تختلف النظائر في العدد الكتلي A","مثال: كربون-12 وكربون-14"],form:"نظائر: Z ثابت، A مختلف",
+ quiz:[{q:"تتفق النظائر في…",o:["العدد الكتلي","العدد الذري","عدد النيوترونات"],a:1,e:"تتفق في Z وتختلف في A."},{q:"كربون-12 وكربون-14 يختلفان في…",o:["البروتونات","النيوترونات","الشحنة"],a:1,e:"يختلفان في عدد النيوترونات."},{q:"عدد بروتونات كربون-14…",o:["14","8","6"],a:2,e:"الكربون Z=6 دائماً."}]},
+"2-2":{pts:["أقصى إلكترونات في المستوى n هو 2n²","المستويات: الأول 2، الثاني 8، الثالث 18","سعة الفرعية: s=2، p=6، d=10، f=14"],form:"2n² • s2 p6 d10 f14",
+ quiz:[{q:"أقصى إلكترونات في المستوى الثاني…",o:["2","8","18"],a:1,e:"2×2² = 8."},{q:"سعة المستوى الفرعي f…",o:["10","6","14"],a:2,e:"سعة f هي 14."},{q:"سعة المستوى الفرعي s…",o:["2","6","10"],a:0,e:"s يحمل إلكترونين فقط."}]},
+"2-3":{pts:["أوفباو: املأ الأقل طاقة أولاً","باولي: إلكترونان متعاكسا الدوران في الأوربيتال","هوند: الانفراد أولاً ثم التزاوج"],form:"1s 2s 2p 3s 3p 4s 3d 4p",
+ quiz:[{q:"بعد 2p يُملأ…",o:["2d","3s","3p"],a:1,e:"الترتيب: 1s 2s 2p 3s…"},{"q":"قاعدة باولي تخص…","o":["اتجاه دوران إلكتروني الأوربيتال","عدد النيوترونات","كتلة الذرة"],a:0,e:"إلكترونان متعاكسا الدوران في الأوربيتال الواحد."},{q:"حسب هوند، الإلكترونات في p…",o:["تتزاوج فوراً","تنفرد أولاً ثم تتزاوج","تترك أوربيتالاً فارغاً"],a:1,e:"الانفراد أولاً ثم التزاوج."}]},
+"2-4":{pts:["رقم الدورة = أعلى مستوى رئيسي مشغول","إلكترونات التكافؤ تحدد المجموعة للعناصر الممثلة","التوزيع يربط الذرة بموقعها في الجدول"],form:"الدورة = أعلى n • المجموعة من إلكترونات التكافؤ",
+ quiz:[{q:"عنصر توزيعه ينتهي بـ 3s¹ يقع في الدورة…",o:["1","3","7"],a:1,e:"أعلى مستوى هو 3."},{q:"إلكترونات التكافؤ هي إلكترونات…",o:["المستوى الأول","المستوى الأخير","النواة"],a:1,e:"إلكترونات المستوى الخارجي الأخير."},{q:"الصوديوم 3s¹ في المجموعة…",o:["الأولى (IA)","الثانية","السابعة"],a:0,e:"إلكترون تكافؤ واحد: المجموعة الأولى."}]},
+"3-0":{pts:["دوبراينر: الثلاثيات، ونيولاندز: الثمانيات","مندليف رتّب بالكتلة الذرية وترك فراغات","موزلي رتّب بالعدد الذري — وهو الأساس الحديث"],form:"مندليف: كتلة ذرية • موزلي: عدد ذري",
+ quiz:[{q:"ترك مندليف فراغات في جدوله لـ…",o:["عناصر معروفة","عناصر لم تُكتشف بعد","الغازات فقط"],a:1,e:"توقع عناصر مستقبلية وترك أماكنها."},{q:"قانون الثمانيات لصاحبه…",o:["نيولاندز","دوبراينر","موزلي"],a:0,e:"نيولاندز صاحب الثمانيات."},{q:"أساس الجدول الحديث…",o:["الكتلة الذرية","العدد الذري","الحجم"],a:1,e:"موزلي اعتمد العدد الذري."}]},
+"3-1":{pts:["الجدول: 7 دورات و18 مجموعة","المجموعة الواحدة: إلكترونات تكافؤ متساوية وخواص متشابهة","الدورة صف أفقي والمجموعة عمود رأسي"],form:"7 دورات × 18 مجموعة",
+ quiz:[{q:"عدد دورات الجدول الحديث…",o:["18","7","10"],a:1,e:"سبع دورات أفقية."},{q:"عناصر المجموعة الواحدة تتشابه لأن لها…",o:["الكتلة نفسها","عدد إلكترونات التكافؤ نفسه","الحجم نفسه"],a:1,e:"التشابه سببه تساوي إلكترونات التكافؤ."},{q:"الدورة في الجدول هي…",o:["عمود رأسي","صف أفقي","مجموعة غازات"],a:1,e:"الدورة صف أفقي."}]},
+"3-2":{pts:["عبر الدورة: نصف القطر يقل","طاقة التأين والسالبية الكهربية تزدادان","الصفة الفلزية تقل عبر الدورة"],form:"عبر الدورة ←: الحجم ↓، التأين ↑، السالبية ↑، الفلزية ↓",
+ quiz:[{q:"عبر الدورة، السالبية الكهربية…",o:["تقل","تزداد","تثبت"],a:1,e:"تزداد باتجاه اليمين."},{q:"أعلى سالبية في الدورة تكون عند…",o:["اليسار","اليمين","الوسط"],a:1,e:"عند اليمين (الهالوجينات)."},{q:"عبر الدورة، طاقة التأين…",o:["تزداد","تقل","تصبح صفراً"],a:0,e:"تزداد لصعوبة نزع الإلكترون."}]},
+"3-3":{pts:["أسفل المجموعة: نصف القطر يزداد","طاقة التأين والسالبية تقلان","الصفة الفلزية تزداد أسفل المجموعة"],form:"أسفل المجموعة ↓: الحجم ↑، التأين ↓، السالبية ↓، الفلزية ↑",
+ quiz:[{q:"أسفل المجموعة، نصف القطر…",o:["يقل","يزداد","يثبت"],a:1,e:"تضاف مستويات جديدة فيكبر الحجم."},{q:"أسفل المجموعة، الصفة الفلزية…",o:["تقل","تزداد","تختفي"],a:1,e:"تزداد الصفة الفلزية نزولاً."},{q:"أسهل عنصر يفقد إلكترونه في المجموعة هو…",o:["الأعلى","الأوسط","الأسفل"],a:2,e:"أسفل المجموعة تقل طاقة التأين فيسهل الفقد."}]},
+"4-0":{pts:["أعضاء IA: Li، Na، K، Rb، Cs، Fr","لكل عنصر إلكترون تكافؤ واحد ns¹","يفقد الإلكترون بسهولة ويكوّن أيون +1"],form:"IA: ns¹ ← أيون +1",
+ quiz:[{q:"أول عناصر المجموعة IA…",o:["الصوديوم","الليثيوم","البوتاسيوم"],a:1,e:"الليثيوم أولها."},{q:"شحنة أيونات IA…",o:["+2","+1","−1"],a:1,e:"تفقد إلكتروناً واحداً: +1."},{q:"التوزيع الخارجي لعناصر IA…",o:["ns²","ns¹","ns²np⁵"],a:1,e:"إلكترون واحد في s الأخير."}]},
+"4-1":{pts:["فلزات طرية تُقطع بالسكين ولامعة","كثافتها ودرجات انصهارها منخفضة","تُحفظ تحت الكيروسين بعيداً عن الهواء والرطوبة"],form:"طرية + خفيفة + تُحفظ تحت الكيروسين",
+ quiz:[{q:"تُقطع الفلزات القلوية بـ…",o:["المنشار فقط","السكين لطريانها","لا تُقطع"],a:1,e:"هي طرية جداً."},{q:"سبب حفظها تحت الكيروسين…",o:["لتبريدها","لأنها تتفاعل مع الهواء والرطوبة","لتلوينها"],a:1,e:"الكيروسين يعزلها عن الهواء والماء."},{q:"درجات انصهار IA…",o:["عالية جداً","منخفضة","مثل الحديد"],a:1,e:"درجات انصهارها منخفضة."}]},
+"4-2":{pts:["الفلز القلوي + الماء ← هيدروكسيد + هيدروجين","المحلول الناتج قاعدي قوي","النشاطية تزداد نزولاً في المجموعة"],form:"2Na + 2H₂O → 2NaOH + H₂",
+ quiz:[{q:"الغاز الناتج من Na مع الماء…",o:["O₂","H₂","CO₂"],a:1,e:"يتصاعد الهيدروجين."},{q:"المحلول الناتج من التفاعل…",o:["حمضي","قاعدي","متعادل"],a:1,e:"NaOH قاعدة قوية."},{q:"أنشط ما يكون الفلز القلوي…",o:["أعلى المجموعة","أسفل المجموعة","وسطها"],a:1,e:"النشاطية تزداد نزولاً."}]},
+"4-3":{pts:["NaCl ملح الطعام","NaOH صودا كاوية لصناعة الصابون","Na₂CO₃ لصناعة الزجاج، وNaHCO₃ للخَبز"],form:"NaCl طعام • NaOH صابون • Na₂CO₃ زجاج",
+ quiz:[{q:"يُستخدم في الخَبز…",o:["NaOH","NaHCO₃","NaCl"],a:1,e:"بيكربونات الصوديوم للخَبز."},{q:"الصودا الكاوية هي…",o:["Na₂CO₃","NaHCO₃","NaOH"],a:2,e:"NaOH هو الصودا الكاوية."},{q:"في صناعة الزجاج يُستخدم…",o:["كربونات الصوديوم","كلوريد الصوديوم","هيدروكسيد الصوديوم"],a:0,e:"Na₂CO₃ مكوّن في صناعة الزجاج."}]},
+"5-0":{pts:["أعضاء IIA: Be، Mg، Ca، Sr، Ba، Ra","إلكترونا تكافؤ ns²","تكوّن أيونات +2"],form:"IIA: ns² ← أيون +2",
+ quiz:[{q:"عدد إلكترونات تكافؤ IIA…",o:["1","2","3"],a:1,e:"توزيعها ns²."},{q:"شحنة أيون المغنيسيوم…",o:["+1","+2","−2"],a:1,e:"يفقد إلكترونين: +2."},{q:"من عناصر IIA…",o:["الصوديوم","الكالسيوم","الكلور"],a:1,e:"الكالسيوم من الأتربة القلوية."}]},
+"5-1":{pts:["IIA أصلب وأكثف من IA","درجات انصهارها أعلى","وهي أقل نشاطاً من IA في الدورة نفسها"],form:"IIA: أصلب + أكثف + أقل نشاطاً من IA",
+ quiz:[{q:"مقارنة بـ IA، فلزات IIA…",o:["أطرى","أصلب","أقل كثافة"],a:1,e:"IIA أصلب وأكثف."},{q:"نشاط IIA مقارنة بـ IA في الدورة نفسها…",o:["أعلى","أقل","متساوٍ"],a:1,e:"IIA أقل نشاطاً."},{q:"درجات انصهار IIA…",o:["أعلى من IA","أدنى من IA","صفر"],a:0,e:"أعلى من فلزات IA."}]},
+"5-2":{pts:["الكالسيوم فلز فضي أنشط من المغنيسيوم","يتفاعل مع الماء معطياً Ca(OH)₂ وH₂","ضروري للعظام والأسنان"],form:"Ca + 2H₂O → Ca(OH)₂ + H₂",
+ quiz:[{q:"ناتجا Ca مع الماء…",o:["CaO وO₂","Ca(OH)₂ وH₂","CaCl₂ وH₂"],a:1,e:"ينتج هيدروكسيد الكالسيوم والهيدروجين."},{q:"الكالسيوم أنشط من…",o:["المغنيسيوم","الصوديوم","البوتاسيوم"],a:0,e:"Ca أنشط من Mg في مجموعته."},{q:"يحتاج الجسم الكالسيوم لـ…",o:["العظام والأسنان","الشعر فقط","الأظافر فقط"],a:0,e:"مكوّن أساسي للعظام والأسنان."}]},
+"5-3":{pts:["CaCO₃: حجر جيري ورخام وطباشير","CaO: الجير الحي","Ca(OH)₂: الجير المطفأ، وCaSO₄: أساس الجبس"],form:"CaCO₃ جيري • CaO حي • Ca(OH)₂ مطفأ",
+ quiz:[{q:"الرخام والطباشير من صور…",o:["CaO","CaCO₃","CaSO₄"],a:1,e:"كلها كربونات كالسيوم."},{q:"أساس الجبس…",o:["CaSO₄","CaO","CaCl₂"],a:0,e:"كبريتات الكالسيوم أساس الجبس."},{q:"الجير المطفأ صيغته…",o:["CaO","CaCO₃","Ca(OH)₂"],a:2,e:"هيدروكسيد الكالسيوم."}]},
+"5-4":{pts:["تسخين CaCO₃ يعطي CaO + CO₂","إضافة الماء إلى CaO تعطي Ca(OH)₂","الأول انحلال حراري والثاني تفاعل مع الماء"],form:"CaCO₃ → CaO + CO₂ • CaO + H₂O → Ca(OH)₂",
+ quiz:[{q:"غاز تسخين الحجر الجيري…",o:["H₂","CO₂","O₂"],a:1,e:"يتصاعد ثاني أكسيد الكربون."},{q:"إطفاء الجير الحي يعني إضافة…",o:["حمض","ماء","رمل"],a:1,e:"CaO + ماء ← الجير المطفأ."},{q:"تسخين CaCO₃ نوعه…",o:["اتحاد","انحلال","إحلال"],a:1,e:"تفكك مادة واحدة: انحلال."}]},
+"6-0":{pts:["كتلة المتفاعلات = كتلة النواتج دائماً","الذرات تُعاد ترتيبها ولا تُخلق ولا تُفنى","لذلك يجب موازنة كل معادلة"],form:"Σ كتل المتفاعلات = Σ كتل النواتج",
+ quiz:[{q:"في التفاعل الكيميائي، الذرات…",o:["تُخلق جديدة","تُعاد ترتيبها","تُفنى"],a:1,e:"الذرات محفوظة وتُعاد ترتيبها."},{q:"إذا كانت كتلة المتفاعلات 10 g فكتلة النواتج…",o:["5 g","20 g","10 g"],a:2,e:"الكتلة محفوظة: 10 g."},{q:"موازنة المعادلة تطبيق لقانون…",o:["حفظ الكتلة","أفوجادرو","باولي"],a:0,e:"الموازنة تحقق حفظ الكتلة."}]},
+"6-1":{pts:["اكتب الصيغ الصحيحة أولاً","عُدّ الذرات في الطرفين","غيّر المعاملات فقط ولا تلمس الأرقام السفلية"],form:"2H₂ + O₂ → 2H₂O",
+ quiz:[{q:"عند الموازنة نغيّر…",o:["الأرقام السفلية","المعاملات","الصيغ"],a:1,e:"المعاملات فقط."},{q:"معامل O₂ في معادلة تكوين الماء الموزونة…",o:["2","1","3"],a:1,e:"2H₂ + O₂ → 2H₂O."},{q:"تغيير الرقم السفلي يؤدي إلى…",o:["موازنة أسرع","تغيّر هوية المادة","لا شيء"],a:1,e:"يغيّر المادة نفسها، وهذا ممنوع."}]},
+"6-2":{pts:["الاتحاد: مادتان ← مادة واحدة","الانحلال: مادة ← مادتين أو أكثر","الإحلال الأحادي والمزدوج: تبادل بين العناصر أو المركّبات"],form:"اتحاد • انحلال • إحلال أحادي • إحلال مزدوج",
+ quiz:[{q:"2Mg + O₂ → 2MgO نوعه…",o:["انحلال","اتحاد","إحلال مزدوج"],a:1,e:"مادتان اتحدتا في مادة واحدة."},{q:"NaCl + AgNO₃ → AgCl + NaNO₃ نوعه…",o:["إحلال مزدوج","اتحاد","انحلال"],a:0,e:"تبادل الشركاء: إحلال مزدوج."},{q:"Zn + 2HCl → ZnCl₂ + H₂ نوعه…",o:["اتحاد","إحلال أحادي","انحلال"],a:1,e:"عنصر حلّ محل عنصر آخر."}]},
+"6-3":{pts:["المول وحدة كمية المادة","المول الواحد فيه 6.022×10²³ جسيماً","الكتلة المولية M هي كتلة المول بالجرام"],form:"n = m / M • عدد أفوجادرو 6.022×10²³",
+ quiz:[{q:"عدد الجسيمات في 2 مول…",o:["6.022×10²³","1.2044×10²⁴","3.011×10²³"],a:1,e:"2 × 6.022×10²³ = 1.2044×10²⁴."},{q:"إذا كان m=36 وM=18 فإن n…",o:["2 mol","0.5 mol","1 mol"],a:0,e:"n = 36/18 = 2."},{q:"الكتلة المولية وحدتها…",o:["g/mol","mol/g","g فقط"],a:0,e:"جرام لكل مول."}]},
+"6-4":{pts:["اجمع الكتل الذرية لكل العناصر في الصيغة","اضرب كتلة كل عنصر في عدده","أمثلة: CO₂=44، CaCO₃=100، H₂O=18"],form:"M(CO₂)=12+2×16=44 • M(CaCO₃)=40+12+3×16=100",
+ quiz:[{q:"الكتلة المولية لـ NaCl (Na=23، Cl=35.5)…",o:["58.5","60","57"],a:0,e:"23 + 35.5 = 58.5 g/mol."},{q:"الكتلة المولية لـ O₂…",o:["16","32","8"],a:1,e:"2×16 = 32 g/mol."},{q:"الكتلة المولية لـ H₂SO₄ (H=1، S=32، O=16)…",o:["98","82","100"],a:0,e:"2 + 32 + 64 = 98 g/mol."}]},
+"7-0":{pts:["الكيمياء العضوية تدرس مركّبات الكربون","تكافؤ الكربون 4 وروابطه تساهمية","الكربون يكوّن سلاسل طويلة مع نفسه","فولر حضّر اليوريا عام 1828"],form:"الكربون: تكافؤ 4 • فولر 1828",
+ quiz:[{q:"تدرس الكيمياء العضوية مركّبات…",o:["الكربون","الحديد فقط","الماء"],a:0,e:"أساسها مركّبات الكربون."},{q:"حضّر فولر في المختبر…",o:["البلاستيك","اليوريا","النايلون"],a:1,e:"حضّر اليوريا عام 1828."},{q:"يكوّن الكربون مع نفسه…",o:["سلاسل طويلة","لا روابط","رابطة واحدة فقط"],a:0,e:"يتصل الكربون بنفسه في سلاسل."}]},
+"7-1":{pts:["العضوية: تساهمية، انصهار منخفض، قابلة للاشتعال","تذوب العضوية في المذيبات العضوية وتتفاعل ببطء","كثير من غير العضوية أيونية وعالية الانصهار"],form:"عضوي: تساهمي • غير عضوي: غالباً أيوني",
+ quiz:[{q:"معظم المركّبات العضوية روابطها…",o:["أيونية","تساهمية","فلزية"],a:1,e:"العضوية غالباً تساهمية."},{q:"درجات انصهار العضوية عموماً…",o:["عالية جداً","منخفضة","مثل الأيونية"],a:1,e:"منخفضة مقارنة بالأيونية."},{q:"تتفاعل المركّبات العضوية عادة…",o:["بسرعة كبيرة","ببطء نسبياً","لا تتفاعل"],a:1,e:"تفاعلاتها أبطأ غالباً."}]},
+"7-2":{pts:["الألكانات مشبعة: روابط أحادية فقط","صيغتها العامة CₙH₂ₙ₊₂","أمثلتها: ميثان، إيثان، بروبان، بيوتان، بنتان"],form:"CₙH₂ₙ₊₂ • CH₄ ، C₂H₆ ، C₃H₈ ، C₄H₁₀ ، C₅H₁₂",
+ quiz:[{q:"ألكان فيه 3 ذرات كربون صيغته…",o:["C₃H₆","C₃H₈","C₃H₄"],a:1,e:"2×3+2 = 8 هيدروجين."},{q:"روابط الألكانات…",o:["ثنائية","أحادية فقط","ثلاثية"],a:1,e:"الألكانات مشبعة بأحادية."},{q:"C₅H₁₂ هو…",o:["البنتان","البيوتان","البروبان"],a:0,e:"خمس ذرات كربون: بنتان."}]},
+"7-3":{pts:["الألكينات: رابطة ثنائية، CₙH₂ₙ","الألكاينات: رابطة ثلاثية، CₙH₂ₙ₋₂","كلاهما غير مشبع"],form:"ألكين CₙH₂ₙ (=) • ألكاين CₙH₂ₙ₋₂ (≡)",
+ quiz:[{q:"الإيثين C₂H₄ من عائلة…",o:["الألكانات","الألكينات","الألكاينات"],a:1,e:"فيه رابطة ثنائية."},{q:"الإيثاين C₂H₂ صيغته العامة…",o:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂"],a:2,e:"الألكاينات: CₙH₂ₙ₋₂."},{q:"الألكينات والألكاينات توصف بأنها…",o:["مشبعة","غير مشبعة","أيونية"],a:1,e:"فيها روابط متعددة: غير مشبعة."}]},
+"7-4":{pts:["الكحولات تحتوي مجموعة الهيدروكسيل −OH","الميثانول CH₃OH والإيثانول C₂H₅OH","المجموعة الوظيفية هي سر خواص العائلة"],form:"الكحول: −OH • CH₃OH • C₂H₅OH",
+ quiz:[{q:"مجموعة الكحولات الوظيفية…",o:["−COOH","−OH","−NH₂"],a:1,e:"الهيدروكسيل −OH."},{q:"صيغة الميثانول…",o:["C₂H₅OH","CH₃OH","C₃H₇OH"],a:1,e:"كربون واحد: CH₃OH."},{q:"الإيثانول فيه ذرات كربون…",o:["1","3","2"],a:2,e:"إيث = ذرتان."}]}
+};
+
+/* ================= التجارب ================= */
+var EXPERIMENTS = [
+{ t:"الصوديوم مع الماء", icon:"💧", goal:"ملاحظة تفاعل فلز قلوي مع الماء وتعرّف النواتج.",
+  mats:["قطعة صغيرة من الصوديوم","حوض ماء","ملقط","ورقة عباد شمس"],
+  steps:["املأ الحوض بالماء حتى منتصفه.","أمسك قطعة الصوديوم بالملقط وأسقطها في الماء.","لاحظ: تتحرك القطعة وتصدر فوراناً وتتصاعد فقاعات غاز.","قرّب ورقة عباد شمس: تتحول إلى الأزرق لأن المحلول صار قاعدياً."],
+  eq:"2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub>",
+  why:"الصوديوم يفقد إلكترونه الوحيد بسهولة. يتفاعل مع الماء فينتج هيدروكسيد الصوديوم (قاعدة قوية تزرقّ عباد الشمس) وغاز الهيدروجين الذي تراه فقاعات.",
+  safety:"تجربة للمعلم فقط: الصوديوم خطير، تُستخدم قطعة صغيرة جداً، ولا تلمسه بيدك أبداً.",
+  quiz:[{q:"الغاز المتصاعد في التجربة هو…",o:["الأكسجين","الهيدروجين","ثاني أكسيد الكربون"],a:1,e:"يتصاعد غاز الهيدروجين H₂."},
+        {q:"تحوّل عباد الشمس إلى الأزرق يدل على أن المحلول…",o:["حمضي","متعادل","قاعدي"],a:2,e:"تكوّن NaOH وهو قاعدة قوية."},
+        {q:"يحفظ الصوديوم تحت…",o:["الماء","الكيروسين","الهواء"],a:1,e:"الكيروسين يعزله عن الهواء والرطوبة."}] },
+{ t:"تسخين الحجر الجيري", icon:"🔥", goal:"إثبات أن تسخين كربونات الكالسيوم يعطي الجير الحي وثاني أكسيد الكربون.",
+  mats:["مسحوق حجر جيري CaCO₃","أنبوب اختبار","موقد","ماء جير صافٍ"],
+  steps:["ضع قليلاً من مسحوق الحجر الجيري في أنبوب الاختبار.","سخّن الأنبوب بقوة على الموقد.","مرّر الغاز المتصاعد في ماء الجير الصافي.","لاحظ: يتعكّر ماء الجير — دليل وجود CO₂، ويتبقى مسحوق أبيض هو الجير الحي CaO."],
+  eq:"CaCO<sub>3</sub> → CaO + CO<sub>2</sub>",
+  why:"هذا تفاعل انحلال بالحرارة: تتفكك كربونات الكالسيوم إلى أكسيد الكالسيوم وغاز ثاني أكسيد الكربون، وCO₂ يعكّر ماء الجير دائماً.",
+  safety:"استخدم واقي العينين، ولا توجّه فوهة الأنبوب نحو أي شخص أثناء التسخين.",
+  quiz:[{q:"تعكّر ماء الجير يدل على غاز…",o:["O₂","H₂","CO₂"],a:2,e:"ثاني أكسيد الكربون يعكّر ماء الجير."},
+        {q:"المسحوق المتبقي بعد التسخين هو…",o:["Ca(OH)₂","CaO","CaSO₄"],a:1,e:"يتبقى الجير الحي CaO."},
+        {q:"نوع هذا التفاعل…",o:["اتحاد","انحلال","إحلال مزدوج"],a:1,e:"مادة واحدة تتفكك إلى مادتين: انحلال."}] },
+{ t:"الماء على الجير الحي", icon:"♨️", goal:"ملاحظة تفاعل أكسيد الكالسيوم مع الماء وتكوّن الجير المطفأ.",
+  mats:["قطع جير حي CaO","ماء","كوب مقاوم للحرارة","ورقة عباد شمس"],
+  steps:["ضع قطع الجير الحي في الكوب.","أضف الماء ببطء قطرة قطرة.","لاحظ: يتصاعد بخار ويسخن الكوب بشدة ويتفتت الجير إلى مسحوق.","المسحوق الناتج هو الجير المطفأ Ca(OH)₂، ومحلوله قاعدي يزرقّ عباد الشمس."],
+  eq:"CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub>",
+  why:"يتفاعل أكسيد الكالسيوم مع الماء بشدة وتنطلق حرارة كبيرة (تفاعل طارد للحرارة)، وينتج هيدروكسيد الكالسيوم المعروف بالجير المطفأ.",
+  safety:"لا تلمس الكوب أثناء التفاعل لأنه يسخن جداً، وأضف الماء ببطء حتى لا يتناثر.",
+  quiz:[{q:"ناتج إضافة الماء إلى CaO هو…",o:["CaCO₃","Ca(OH)₂","CaCl₂"],a:1,e:"ينتج الجير المطفأ Ca(OH)₂."},
+        {q:"تصاعد البخار والحرارة يدل على أن التفاعل…",o:["ماص للحرارة","طارد للحرارة","لا يحدث"],a:1,e:"انطلاق الحرارة علامة التفاعل الطارد."},
+        {q:"اسم Ca(OH)₂ الشائع…",o:["الجير الحي","الجبس","الجير المطفأ"],a:2,e:"Ca(OH)₂ هو الجير المطفأ."}] },
+{ t:"ألوان اللهب للفلزات القلوية", icon:"🌈", goal:"تمييز الفلزات القلوية من لون لهبها المميز.",
+  mats:["سلك بلاتين أو نيكروم","حمض هيدروكلوريك مخفف للتنظيف","أملاح: LiCl و NaCl و KCl","موقد بنزن"],
+  steps:["نظّف السلك بالحمض ثم بالماء.","اغمس السلك في محلول ملح الليثيوم وضعه في اللهب: لون أحمر قرمزي.","كرر مع ملح الصوديوم: لون أصفر ذهبي.","كرر مع ملح البوتاسيوم: لون بنفسجي (ليلكي)."],
+  eq:"اختبار اللهب: كل فلز يعطي لوناً مميزاً",
+  why:"حرارة اللهب تثير إلكترونات الفلز فتقفز لمستويات أعلى، وعند عودتها تطلق طاقة على شكل ضوء ملوّن يختلف من عنصر لآخر — لذلك نميّز العنصر من لون لهبه.",
+  safety:"أبعد المواد القابلة للاشتعال عن الموقد، واربط الشعر الطويل، ولا تنظر مباشرة لمدة طويلة.",
+  quiz:[{q:"لون لهب الصوديوم…",o:["أحمر قرمزي","أصفر ذهبي","أخضر"],a:1,e:"الصوديوم يعطي لهباً أصفر ذهبياً."},
+        {q:"لون لهب البوتاسيوم…",o:["بنفسجي","أزرق","برتقالي"],a:0,e:"البوتاسيوم يعطي لوناً بنفسجياً (ليلكياً)."},
+        {q:"سبب ظهور اللون هو عودة…",o:["البروتونات","الإلكترونات المثارة لمستوياتها وإطلاق ضوء","النيوترونات"],a:1,e:"الإلكترونات المثارة تعود فتطلق طاقة ضوئية ملوّنة."}] },
+{ t:"قياس الكثافة: يطفو أم يغوص؟", icon:"⚖️", goal:"حساب كثافة جسم من كتلته وحجمه والتنبؤ بطفوه على الماء.",
+  mats:["ميزان","مخبار مدرّج وماء","قطعة معدن","قطعة خشب","قطعة بلاستيك"],
+  steps:["زِن الجسم بالميزان وسجّل كتلته m.","املأ المخبار بالماء وسجّل الحجم، ثم اغمر الجسم وسجّل الحجم الجديد؛ الفرق هو حجم الجسم V.","احسب الكثافة d = m / V.","قارن بكثافة الماء 1 g/cm³: الأقل كثافة يطفو، والأكبر يغوص."],
+  eq:"d = m / V",
+  why:"الكثافة هي كتلة وحدة الحجوم. الجسم الأقل كثافة من الماء يطفو عليه (مثل الخشب)، والأكبر كثافة يغوص (مثل المعدن). مثال: 20 g في 4 cm³ كثافتها 5 g/cm³ فتغوص.",
+  safety:"تعامل مع المخبار الزجاجي بحذر، وجفّف أي ماء ينسكب حتى لا ينزلق أحد.",
+  quiz:[{q:"جسم كتلته 30 g وحجمه 10 cm³، كثافته…",o:["3 g/cm³","0.33 g/cm³","300 g/cm³"],a:0,e:"d = 30/10 = 3 g/cm³."},
+        {q:"جسم كثافته 0.8 g/cm³ في الماء…",o:["يغوص","يطفو","يذوب"],a:1,e:"كثافته أقل من الماء (1) فيطفو."},
+        {q:"وحدة قياس الكثافة هنا…",o:["g/cm³","kg فقط","cm³/g"],a:0,e:"الكثافة = جرام لكل سنتيمتر مكعب."}] },
+{ t:"خلط المواد: راسب أبيض", icon:"🧫", goal:"ملاحظة تفاعل إحلال مزدوج يكوّن راسباً لا يذوب.",
+  mats:["محلول كلوريد الصوديوم NaCl","محلول نترات الفضة AgNO₃","كوبان زجاجيان"],
+  steps:["ضع محلول NaCl الشفاف في الكوب الأول.","أضف إليه محلول AgNO₃ الشفاف ببطء.","لاحظ فوراً: يتكوّن راسب أبيض حليبي ويتعكّر المحلول.","الراسب هو كلوريد الفضة AgCl الذي لا يذوب في الماء."],
+  eq:"NaCl + AgNO<sub>3</sub> → AgCl↓ + NaNO<sub>3</sub>",
+  why:"هذا إحلال مزدوج: تبادلت الأيونات شركاءها، فاتحدت أيونات الفضة مع الكلوريد مكوّنة AgCl الصلب غير الذائب الذي تراه راسباً أبيض.",
+  safety:"نترات الفضة تلوّن الجلد والملابس؛ ارتدِ قفازين ولا تلمس المحاليل بيدك.",
+  quiz:[{q:"الراسب الأبيض المتكوّن هو…",o:["NaNO₃","AgCl","NaCl"],a:1,e:"كلوريد الفضة AgCl راسب أبيض لا يذوب."},
+        {q:"نوع هذا التفاعل…",o:["انحلال","إحلال أحادي","إحلال مزدوج"],a:2,e:"تبادل الشركاء بين مركبين: إحلال مزدوج."},
+        {q:"علامة حدوث التفاعل هنا…",o:["تصاعد غاز","تكوّن راسب أبيض","تغيّر اللون إلى أزرق"],a:1,e:"ظهور الراسب الأبيض هو العلامة الظاهرة."}] }
+];
+</script>
+<script>
+/* ================= التخزين والحالة ================= */
+var SKEY = "chem10book_v1";
+var S = { stars:{}, read:{}, bm:[], last:{u:0,p:0}, dark:false, daily:{}, examBest:-1, lessons:{}, gbest:{}, gstars:{} };
+function loadS(){ try { var raw = localStorage.getItem(SKEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch(e){} }
+function saveS(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s; }
+function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function toast(msg){ var t=$("toast"); t.innerHTML=msg; t.className="toast on"; setTimeout(function(){ t.className="toast"; }, 2200); }
+var ARNUM = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function arNum(n){ return (""+n); }
+
+/* ================= التنقّل ================= */
+var NAVMAP = { home:"scr-home", units:"scr-units", book:"scr-book", quiz:"scr-quiz", table:"scr-table", tools:"scr-tools", exam:"scr-exam", summary:"scr-summary", search:"scr-search", cover:"scr-cover", lab:"scr-lab", games:"scr-games" };
+var TITLES = { home:"كيمياء أول ثانوي", units:"فهرس المحتويات", book:"الكتاب", quiz:"الاختبار", table:"الجدول الدوري", tools:"الأدوات", exam:"الامتحان النهائي", summary:"ملخص ليلة الامتحان", search:"البحث", cover:"كيمياء أول ثانوي", lab:"المختبر الافتراضي", games:"ألعاب الكيمياء" };
+function show(name){
+  if (name !== "lab" && typeof EXP !== "undefined" && EXP.timer){ clearInterval(EXP.timer); EXP.timer = null; }
+  if (name !== "quiz") stopTimer();
+  if (name !== "games" && typeof GM !== "undefined") stopGameTimer();
+  for (var k in NAVMAP) { $(NAVMAP[k]).className = "screen" + (k===name ? " on" : ""); }
+  $("tbTitle").innerHTML = TITLES[name] || "الكيمياء";
+  var btns = $("bottomNav").getElementsByTagName("button");
+  for (var i=0;i<btns.length;i++){ btns[i].className = (btns[i].getAttribute("data-nav")===name) ? "on" : ""; }
+  window.scrollTo(0,0);
+  if (name==="home") renderHome();
+  if (name==="units") renderTOC();
+  if (name==="exam") renderExamHome();
+  if (name==="lab") renderLabList();
+  if (name==="games") renderGamesHome();
+}
+function openDrawer(){ $("drawerWrap").className = "drawerWrap on"; }
+function closeDrawer(){ $("drawerWrap").className = "drawerWrap"; }
+function buildDrawer(){
+  var h = "<h3>📚 أقسام التطبيق</h3>";
+  h += '<button class="ditem" data-dgo="cover">📕 غلاف الكتاب</button>';
+  h += '<button class="ditem" data-dgo="home">🏠 الرئيسية</button>';
+  h += '<button class="ditem" data-dgo="units">📑 الفهرس والمحفوظة</button>';
+  h += '<button class="ditem" data-dgo="table">🧪 الجدول الدوري</button>';
+  h += '<button class="ditem" data-dgo="tools">🛠️ الأدوات (المول والموازنة)</button>';
+  h += '<button class="ditem" data-dgo="lab">🔬 المختبر الافتراضي — التجارب</button>';
+  h += '<button class="ditem" data-dgo="games">🎮 ألعاب الكيمياء</button>';
+  h += '<button class="ditem" data-dgo="exam">📝 الامتحان النهائي</button>';
+  h += '<button class="ditem" data-dgo="search">🔍 البحث في الدروس</button>';
+  h += "<h3>📖 الفصول</h3>";
+  for (var i=0;i<UNITS.length;i++){ h += '<button class="ditem dunit" data-dunit="'+i+'">الفصل '+(i+1)+": "+UNITS[i].t+"</button>"; }
+  h += "<h3>⚙️ إعدادات</h3>";
+  h += '<button class="ditem" id="drawerDark">🌙 تبديل الوضع الليلي</button>';
+  $("drawer").innerHTML = h;
+  var items = $("drawer").getElementsByTagName("button");
+  for (var j=0;j<items.length;j++){
+    items[j].onclick = function(){
+      var g = this.getAttribute("data-dgo"), u = this.getAttribute("data-dunit");
+      closeDrawer();
+      if (g) show(g);
+      else if (u !== null && u !== undefined && u !== "") openBook(parseInt(u,10), 0);
+      else if (this.id === "drawerDark") toggleDark();
+    };
+  }
+}
+
+/* ================= الرئيسية ================= */
+function unitPct(ui){
+  var total = UNITS[ui].lessons.length, done = 0;
+  for (var j=0;j<total;j++) if (S.lessons && S.lessons[ui + "-" + j]) done++;
+  var pct = Math.round(done/total*60) + Math.round((S.stars[ui]||0)/3*40);
+  return pct;
+}
+function lessonDone(ui, li){ return !!(S.lessons && S.lessons[ui + "-" + li]); }
+function starStr(st){
+  var h = '<span class="stars">';
+  for (var i=0;i<3;i++) h += (i<st) ? "★" : '<span class="off">★</span>';
+  return h + "</span>";
+}
+function renderHome(){
+  var total = 0, i;
+  for (i=0;i<UNITS.length;i++) total += unitPct(i);
+  var overall = Math.round(total/UNITS.length);
+  $("overallBar").style.width = overall + "%";
+  $("overallTxt").innerHTML = "أنجزت " + overall + "٪ من الكتاب — واصل التقدّم!";
+  var h = "";
+  for (i=0;i<UNITS.length;i++){
+    h += '<button class="unitrow" data-hunit="'+i+'"><span class="unitnum">'+(i+1)+'</span><span class="umain"><span class="utitle">'+UNITS[i].t+'</span>'
+       + '<span class="ubar pbar" style="display:block"><div style="width:'+unitPct(i)+'%"></div></span></span>'
+       + starStr(S.stars[i]||0) + '<span style="margin-right:8px;color:#0f766e;font-weight:bold">' + unitPct(i) + '٪</span></button>';
+  }
+  $("homeUnits").innerHTML = h;
+  var rows = $("homeUnits").getElementsByTagName("button");
+  for (i=0;i<rows.length;i++){ rows[i].onclick = function(){ openBook(parseInt(this.getAttribute("data-hunit"),10), 0); }; }
+  renderDailyCard();
+}
+function todayKey(d){ d = d || new Date(); var m = d.getMonth()+1, day = d.getDate(); return d.getFullYear()+"-"+(m<10?"0"+m:m)+"-"+(day<10?"0"+day:day); }
+function renderDailyCard(){
+  var done = (S.daily.doneDate === todayKey());
+  var streak = S.daily.streak || 0;
+  $("dailyCard").innerHTML =
+    '<h2 style="margin:0 0 2px;font-size:19px">🔥 تحدي اليوم</h2>'
+    + '<p style="margin:2px 0">٣ أسئلة سريعة كل يوم. سلسلة أيامك المتتالية: <b>' + streak + ' يوم</b></p>'
+    + (done ? '<p style="color:#16a34a;font-weight:bold;margin:4px 0">✔ أنجزت تحدي اليوم — عد غداً!</p>'
+            : '<button class="btn warn block" id="dailyBtn">ابدأ تحدي اليوم</button>');
+  var b = $("dailyBtn");
+  if (b) b.onclick = startDaily;
+}
+
+/* ================= الفهرس ================= */
+function renderTOC(){
+  var q = ($("tocFilter").value || "").toLowerCase();
+  var h = "";
+  for (var i=0;i<UNITS.length;i++){
+    var u = UNITS[i];
+    var matchU = !q || u.t.toLowerCase().indexOf(q) >= 0;
+    var lessonsH = "", anyL = false;
+    for (var j=0;j<u.lessons.length;j++){
+      if (!q || matchU || u.lessons[j].h.toLowerCase().indexOf(q) >= 0){
+        anyL = true;
+        lessonsH += '<button class="lrow" data-lesson="'+i+':'+(j*2+1)+'">' + (lessonDone(i, j) ? "✔ " : "📄 ") + u.lessons[j].h + (lessonDone(i, j) ? ' <span class="small">(مكتمل)</span>' : "") + '</button>';
+      }
+    }
+    if (q && !matchU && !anyL) continue;
+    h += '<div class="acc' + (q ? " open" : "") + '"><button class="accHead">الفصل '+(i+1)+": "+u.t+' <span style="margin-right:6px">'+starStr(S.stars[i]||0)+'</span><span class="chev">▾</span></button>'
+       + '<div class="accBody">' + lessonsH
+       + '<button class="btn block" data-read="'+i+'">📖 قراءة الفصل</button>'
+       + '<button class="btn alt block" data-sum="'+i+'">🗒️ ملخص ليلة الامتحان</button>'
+       + '<button class="btn alt block" data-tquiz="'+i+'">✏️ اختبار الفصل</button>'
+       + "</div></div>";
+  }
+  if (!h) h = '<div class="card center">لا توجد نتائج مطابقة للترشيح.</div>';
+  $("tocList").innerHTML = h;
+  wireAccordions($("tocList"));
+  wireTOCButtons();
+  renderBookmarks();
+}
+function wireTOCButtons(){
+  var root = $("tocList"), i, els;
+  els = root.querySelectorAll("[data-read]"); for (i=0;i<els.length;i++) els[i].onclick = function(){ openBook(parseInt(this.getAttribute("data-read"),10),0); };
+  els = root.querySelectorAll("[data-sum]"); for (i=0;i<els.length;i++) els[i].onclick = function(){ openSummary(parseInt(this.getAttribute("data-sum"),10)); };
+  els = root.querySelectorAll("[data-tquiz]"); for (i=0;i<els.length;i++) els[i].onclick = function(){ startUnitQuiz(parseInt(this.getAttribute("data-tquiz"),10)); };
+  els = root.querySelectorAll("[data-lesson]"); for (i=0;i<els.length;i++) els[i].onclick = function(){ var p=this.getAttribute("data-lesson").split(":"); openBook(parseInt(p[0],10), parseInt(p[1],10)); };
+}
+function renderBookmarks(){
+  if (!S.bm || !S.bm.length){ $("bookmarkList").innerHTML = '<div class="card center">لا توجد دروس محفوظة بعد. افتح أي صفحة واضغط زر 🔖 لحفظها.</div>'; return; }
+  var h = "";
+  for (var i=0;i<S.bm.length;i++){
+    var b = S.bm[i];
+    h += '<button class="unitrow" data-bm="'+i+'"><span class="unitnum">🔖</span><span class="umain"><span class="utitle">'+b.label+'</span><span class="small">الفصل '+(b.u+1)+" — صفحة "+(b.p+1)+'</span></span></button>';
+  }
+  $("bookmarkList").innerHTML = h;
+  var rows = $("bookmarkList").getElementsByTagName("button");
+  for (i=0;i<rows.length;i++) rows[i].onclick = function(){ var b = S.bm[parseInt(this.getAttribute("data-bm"),10)]; openBook(b.u, b.p); };
+}
+function wireAccordions(root){
+  var heads = root.querySelectorAll(".accHead");
+  for (var i=0;i<heads.length;i++){
+    heads[i].onclick = function(){
+      var acc = this.parentNode;
+      acc.className = (acc.className.indexOf("open") >= 0) ? "acc" : "acc open";
+    };
+  }
+}
+
+/* ================= قارئ الكتاب ================= */
+var BK = { u:0, p:0, pages:[] };
+function buildPages(ui){
+  var u = UNITS[ui], pages = [];
+  pages.push({ type:"cover", title:"الفصل " + (ui+1), sub:u.t, extra:"عدد الدروس: " + u.lessons.length + " • بطاقات: " + u.flash.length + " • أسئلة تدريبية: " + u.quiz.length });
+  for (var i=0;i<u.lessons.length;i++){ pages.push({ type:"lesson", idx:i, title:u.lessons[i].h, body:u.lessons[i].p }); pages.push({ type:"lquiz", idx:i, title:"ملخص واختبار: " + u.lessons[i].h }); }
+  pages.push({ type:"remember", title:"💡 تذكّر", body:u.remember });
+  pages.push({ type:"mistake", title:"⚠️ خطأ شائع", body:u.mistake });
+  pages.push({ type:"flash", title:"🃏 بطاقات سريعة", sub:"اضغط البطاقة لقلبها ورؤية الإجابة" });
+  pages.push({ type:"end", title:"🎉 نهاية الفصل", sub:u.t });
+  return pages;
+}
+function openBook(ui, page){
+  BK.u = ui; BK.pages = buildPages(ui); BK.p = page || 0;
+  if (BK.p >= BK.pages.length) BK.p = 0;
+  S.last = { u:ui, p:BK.p }; saveS();
+  show("book");
+  renderPage(false);
+}
+function renderPage(anim){
+  var pg = BK.pages[BK.p], u = UNITS[BK.u], h = "";
+  $("bookUnitName").innerHTML = "الفصل " + (BK.u+1) + ": " + u.t;
+  $("bookProg").style.width = Math.round((BK.p+1)/BK.pages.length*100) + "%";
+  if (pg.type === "cover"){
+    h = '<div class="center" style="padding-top:26px"><div style="font-size:52px">📖</div><h2>' + pg.title + "</h2><h3 style='color:inherit;font-size:22px'>" + pg.sub + '</h3><p class="small">' + pg.extra + '</p><p>اقلب الصفحة لتبدأ الدرس الأول.</p></div>';
+  } else if (pg.type === "lesson"){
+    h = "<h2>" + pg.title + "</h2><p>" + pg.body + "</p>";
+    var ikey = BK.u + "-" + pg.idx;
+    if (ILLUS[ikey]) h += figWrap(ILLUS[ikey], ILLUS_CAP[ikey] || "");
+  } else if (pg.type === "lquiz"){
+    var ex = LESSON_EXTRA[BK.u + "-" + pg.idx];
+    h = "<h2>🗒️ ملخص الدرس</h2>";
+    if (ex){
+      h += '<div class="note remember"><span class="ntitle">النقاط الأساسية</span>';
+      for (var pi=0;pi<ex.pts.length;pi++) h += "<p style='margin:3px 0'>• " + ex.pts[pi] + "</p>";
+      h += '<p style="margin:8px 0 2px"><b>الصيغ والمعادلات:</b><br><span class="ltr" dir="ltr" style="font-weight:bold">' + ex.form + "</span></p></div>";
+    }
+    h += '<h3>✏️ اختبار قصير — ' + UNITS[BK.u].lessons[pg.idx].h + '</h3><div id="lqZone"></div>'
+       + '<p class="center" id="lqStatus">' + (lessonDone(BK.u, pg.idx) ? "✔ أكملت هذا الدرس من قبل — أعد الحل للمراجعة" : "أجب عن كل الأسئلة لإكمال الدرس") + "</p>";
+  } else if (pg.type === "remember"){
+    h = '<h2>صفحة التذكير</h2><div class="note remember"><span class="ntitle">💡 تذكّر</span>' + pg.body + "</div><p>هذه الخلاصة الذهبية للفصل — راجعها قبل الاختبار.</p>";
+  } else if (pg.type === "mistake"){
+    h = '<h2>انتبه هنا!</h2><div class="note mistake"><span class="ntitle">⚠️ خطأ شائع</span>' + pg.body + "</div><p>كثير من الطلاب يقعون في هذا الخطأ في الامتحان، فاحفظ الفرق جيداً.</p>";
+  } else if (pg.type === "flash"){
+    h = "<h2>" + pg.title + '</h2><p class="small">' + pg.sub + '</p><div id="flashZone"></div>'
+      + '<div class="pagenav"><button class="btn alt" id="flashPrev">→ بطاقة سابقة</button><div class="sp"></div><button class="btn alt" id="flashNext">بطاقة تالية ←</button></div>'
+      + '<p class="center small" id="flashCount"></p>';
+  } else if (pg.type === "end"){
+    h = '<div class="center" style="padding-top:16px"><div style="font-size:48px">🎉</div><h2>' + pg.title + '</h2><p>أنهيت قراءة فصل: <b>' + pg.sub + '</b></p>'
+      + '<button class="btn block" id="endQuiz">✏️ ابدأ اختبار الفصل</button>'
+      + '<button class="btn alt block" id="endSum">🗒️ ملخص ليلة الامتحان</button>'
+      + '<button class="btn alt block" id="endNext">📖 الفصل التالي</button></div>';
+  }
+  h += '<div class="pagenum">صفحة ' + (BK.p+1) + " من " + BK.pages.length + "</div>";
+  var card = $("pageCard");
+  if (anim){
+    BK.anim = true;
+    card.className = "pagecard " + anim;
+    setTimeout(function(){ card.innerHTML = h; card.className = "pagecard"; BK.anim = false; afterPageRender(pg); }, 230);
+  } else {
+    card.innerHTML = h; afterPageRender(pg);
+  }
+  $("prevPageBtn").disabled = (BK.p === 0);
+  $("nextPageBtn").disabled = (BK.p === BK.pages.length - 1);
+  updateBmBtn();
+  S.last = { u:BK.u, p:BK.p }; saveS();
+}
+var FL = { i:0, flipped:false };
+var LQ = { key:"", answered:0, total:0 };
+function renderLessonQuiz(idx){
+  var key = BK.u + "-" + idx, ex = LESSON_EXTRA[key], zone = $("lqZone");
+  if (!zone || !ex) return;
+  LQ = { key:key, answered:0, total:ex.quiz.length };
+  var h = "";
+  for (var i=0;i<ex.quiz.length;i++){
+    var q = ex.quiz[i];
+    h += '<div class="card" style="margin:8px 0"><p style="margin:0 0 4px"><b>' + (i+1) + ". " + q.q + "</b></p>";
+    for (var k=0;k<q.o.length;k++) h += '<button class="qopt" data-lq="' + i + '" data-lo="' + k + '">' + q.o[k] + "</button>";
+    h += '<div class="feedback" id="lqFeed' + i + '"></div></div>';
+  }
+  zone.innerHTML = h;
+  var opts = zone.querySelectorAll(".qopt");
+  for (var j=0;j<opts.length;j++) opts[j].onclick = function(){
+    var qi = parseInt(this.getAttribute("data-lq"),10), oi = parseInt(this.getAttribute("data-lo"),10);
+    var q = LESSON_EXTRA[LQ.key].quiz[qi], feed = $("lqFeed" + qi);
+    if (this.disabled) return;
+    var sib = this.parentNode.querySelectorAll(".qopt");
+    for (var s=0;s<sib.length;s++){ sib[s].disabled = true; if (parseInt(sib[s].getAttribute("data-lo"),10) === q.a) sib[s].className = "qopt right"; }
+    if (oi === q.a){ feed.className = "feedback ok"; feed.innerHTML = "✔ صحيح! " + q.e; }
+    else { this.className = "qopt wrong"; feed.className = "feedback no"; feed.innerHTML = "✖ الصواب: " + q.o[q.a] + ". " + q.e; }
+    LQ.answered++;
+    if (LQ.answered >= LQ.total){
+      var st = $("lqStatus");
+      if (!lessonDone(BK.u, idx)){
+        if (!S.lessons) S.lessons = {};
+        S.lessons[LQ.key] = 1; saveS();
+        if (st) st.innerHTML = "🎉 أحسنت! أكملت هذا الدرس — سُجّل تقدّمك.";
+        toast("✔ اكتمل الدرس وسُجّل في تقدّمك");
+      } else if (st) st.innerHTML = "✔ أنهيت إعادة حل اختبار الدرس.";
+    }
+  };
+}
+function afterPageRender(pg){
+  if (pg.type === "lquiz"){ renderLessonQuiz(pg.idx); }
+  if (pg.type === "flash"){ FL.i = 0; FL.flipped = false; renderFlash(); }
+  if (pg.type === "end"){
+    S.read[BK.u] = true; saveS();
+    $("endQuiz").onclick = function(){ startUnitQuiz(BK.u); };
+    $("endSum").onclick = function(){ openSummary(BK.u); };
+    $("endNext").onclick = function(){ if (BK.u < UNITS.length-1) openBook(BK.u+1, 0); else { toast("هذا آخر فصل — أحسنت! 🎉"); show("home"); } };
+  }
+}
+function renderFlash(){
+  var u = UNITS[BK.u], f = u.flash[FL.i];
+  var zone = $("flashZone"); if (!zone) return;
+  if (!FL.flipped){
+    zone.innerHTML = '<button class="flash" id="flashCard">' + f[0] + '<span class="fhint">اضغط لعرض الإجابة</span></button>';
+  } else {
+    zone.innerHTML = '<button class="flash back" id="flashCard"><span class="fback-in">' + f[1] + '<span class="fhint" style="display:block">اضغط للعودة إلى السؤال</span></span></button>';
+  }
+  $("flashCount").innerHTML = "بطاقة " + (FL.i+1) + " من " + u.flash.length;
+  $("flashCard").onclick = function(){ FL.flipped = !FL.flipped; renderFlash(); };
+  $("flashPrev").onclick = function(){ if (FL.i > 0){ FL.i--; FL.flipped=false; renderFlash(); } };
+  $("flashNext").onclick = function(){ if (FL.i < u.flash.length-1){ FL.i++; FL.flipped=false; renderFlash(); } };
+}
+function goPage(d){
+  if (BK.anim){ setTimeout(function(){ goPage(d); }, 250); return; }
+  var np = BK.p + d;
+  if (np < 0 || np >= BK.pages.length) return;
+  BK.p = np;
+  renderPage(d > 0 ? "slideL" : "slideR");
+}
+function updateBmBtn(){
+  var on = isBookmarked(BK.u, BK.p);
+  $("bmBtn").style.opacity = on ? "1" : ".55";
+  $("bmBtn").innerHTML = on ? "📌" : "🔖";
+}
+function isBookmarked(u, p){ for (var i=0;i<S.bm.length;i++) if (S.bm[i].u===u && S.bm[i].p===p) return true; return false; }
+function toggleBookmark(){
+  if (isBookmarked(BK.u, BK.p)){
+    var nb = []; for (var i=0;i<S.bm.length;i++) if (!(S.bm[i].u===BK.u && S.bm[i].p===BK.p)) nb.push(S.bm[i]);
+    S.bm = nb; toast("أُزيلت من المحفوظة");
+  } else {
+    var pg = BK.pages[BK.p];
+    S.bm.push({ u:BK.u, p:BK.p, label:(pg.title || UNITS[BK.u].t) });
+    toast("حُفظت الصفحة 🔖");
+  }
+  saveS(); updateBmBtn();
+}
+
+/* ================= ملخص ليلة الامتحان ================= */
+function openSummary(ui){
+  var u = UNITS[ui], h = '<div class="card"><h2 style="margin-top:0;color:#0f766e">🗒️ ملخص ليلة الامتحان — الفصل ' + (ui+1) + ": " + u.t + "</h2>";
+  h += '<div class="note remember"><span class="ntitle">💡 تذكّر</span>' + u.remember + "</div>";
+  h += '<div class="note mistake"><span class="ntitle">⚠️ خطأ شائع</span>' + u.mistake + "</div>";
+  h += "<h3>النقاط الأساسية</h3>";
+  for (var i=0;i<u.lessons.length;i++) h += "<p><b>" + u.lessons[i].h + ":</b> " + u.lessons[i].p + "</p>";
+  h += "<h3>📚 ملخصات الدروس — نقطة نقطة</h3>";
+  for (i=0;i<u.lessons.length;i++){
+    var ex = LESSON_EXTRA[ui + "-" + i];
+    h += "<p style='margin-bottom:2px'><b>" + (lessonDone(ui, i) ? "✔ " : "") + u.lessons[i].h + ":</b></p>";
+    if (ex){
+      for (var pi=0;pi<ex.pts.length;pi++) h += "<p style='margin:2px 0'>• " + ex.pts[pi] + "</p>";
+      h += '<p style="margin:2px 0"><span class="ltr" dir="ltr" style="font-weight:bold">' + ex.form + "</span></p>";
+    }
+  }
+  h += "<h3>بطاقات سريعة</h3>";
+  for (i=0;i<u.flash.length;i++) h += "<p>• <b>" + u.flash[i][0] + ":</b> " + u.flash[i][1] + "</p>";
+  h += '<button class="btn block" onclick="window.__sumQuiz(' + ui + ')">✏️ اختبر نفسك في هذا الفصل</button></div>';
+  $("sumBody").innerHTML = h;
+  show("summary");
+}
+window.__sumQuiz = function(ui){ startUnitQuiz(ui); };
+
+/* ================= محرك الاختبارات ================= */
+var QZ = null, examTimer = null;
+function stopTimer(){ if (examTimer){ clearInterval(examTimer); examTimer = null; } }
+function startQuiz(list, opts){
+  stopTimer();
+  QZ = { list:list, i:0, score:0, wrong:[], mode:opts.mode, ui:(opts.ui!==undefined?opts.ui:-1), answered:false, secs:opts.secs||0, retry:!!opts.retry, finished:false };
+  show("quiz");
+  if (opts.secs){
+    renderQHead();
+    examTimer = setInterval(function(){
+      QZ.secs--;
+      var el = $("examTimerEl");
+      if (el){ el.innerHTML = "⏱️ " + Math.floor(QZ.secs/60) + ":" + ("0" + (QZ.secs%60)).slice(-2); if (QZ.secs<=60) el.className = "timer low"; }
+      if (QZ.secs <= 0){ stopTimer(); finishQuiz(true); }
+    }, 1000);
+  }
+  renderQ();
+}
+function renderQHead(){}
+function allPool(){
+  var pool = [];
+  for (var i=0;i<UNITS.length;i++) for (var j=0;j<UNITS[i].quiz.length;j++){ var q = UNITS[i].quiz[j]; pool.push({ q:q.q, o:q.o, a:q.a, e:q.e, u:i }); }
+  return pool;
+}
+function startUnitQuiz(ui){
+  var list = [];
+  for (var j=0;j<UNITS[ui].quiz.length;j++){ var q = UNITS[ui].quiz[j]; list.push({ q:q.q, o:q.o.slice(), a:q.a, e:q.e, u:ui }); }
+  startQuiz(shuffle(list), { mode:"unit", ui:ui });
+}
+function startDaily(){
+  var seed = 0, key = todayKey(), i;
+  for (i=0;i<key.length;i++) seed = (seed*31 + key.charCodeAt(i)) % 100000;
+  var pool = allPool(), picked = [], used = {};
+  var x = seed + 7;
+  while (picked.length < 3){
+    x = (x*9301 + 49297) % 233280;
+    var idx = Math.floor((x/233280) * pool.length);
+    if (!used[idx]){ used[idx] = 1; var q = pool[idx]; picked.push({ q:q.q, o:q.o.slice(), a:q.a, e:q.e, u:q.u }); }
+  }
+  startQuiz(picked, { mode:"daily" });
+}
+function renderQ(){
+  var q = QZ.list[QZ.i];
+  var order = shuffle([0,1,2,3]);
+  QZ.order = order; QZ.answered = false;
+  var h = '<div class="card">';
+  if (QZ.mode === "exam") h += '<div class="center" style="margin-bottom:8px"><span class="timer' + (QZ.secs<=60 ? " low" : "") + '" id="examTimerEl">⏱️ ' + Math.floor(QZ.secs/60) + ":" + ("0" + (QZ.secs%60)).slice(-2) + "</span></div>";
+  h += '<p class="small" style="margin:0">سؤال ' + (QZ.i+1) + " من " + QZ.list.length + (QZ.mode==="unit" ? " — " + UNITS[QZ.ui].t : (QZ.mode==="exam" ? " — الامتحان النهائي" : " — تحدي اليوم")) + "</p>";
+  h += '<div class="pbar" style="margin:6px 0 10px"><div style="width:' + Math.round(QZ.i/QZ.list.length*100) + '%"></div></div>';
+  h += '<h3 style="margin:4px 0 10px;font-size:18.5px">' + q.q + "</h3>";
+  for (var k=0;k<4;k++){
+    var oi = order[k];
+    h += '<button class="qopt" data-oi="' + oi + '">' + q.o[oi] + "</button>";
+  }
+  h += '<div class="feedback" id="qFeed"></div>';
+  h += '<button class="btn block hidden" id="qNext">' + (QZ.i === QZ.list.length-1 ? "عرض النتيجة" : "السؤال التالي ←") + "</button>";
+  h += "</div>";
+  $("quizBody").innerHTML = h;
+  var opts = $("quizBody").querySelectorAll(".qopt");
+  for (var i=0;i<opts.length;i++) opts[i].onclick = function(){ answerQ(this); };
+  $("qNext").onclick = function(){ QZ.i++; if (QZ.i >= QZ.list.length) finishQuiz(false); else renderQ(); };
+}
+function answerQ(btn){
+  if (QZ.answered) return;
+  QZ.answered = true;
+  var q = QZ.list[QZ.i], oi = parseInt(btn.getAttribute("data-oi"),10);
+  var opts = $("quizBody").querySelectorAll(".qopt");
+  for (var i=0;i<opts.length;i++){
+    var o = parseInt(opts[i].getAttribute("data-oi"),10);
+    if (o === q.a) opts[i].className = "qopt right";
+    else if (opts[i] === btn) opts[i].className = "qopt wrong";
+    opts[i].disabled = true;
+  }
+  var feed = $("qFeed");
+  if (oi === q.a){ QZ.score++; feed.className = "feedback ok"; feed.innerHTML = "✔ إجابة صحيحة! " + q.e; }
+  else { QZ.wrong.push(q); feed.className = "feedback no"; feed.innerHTML = "✖ إجابة غير صحيحة. الصواب: <b>" + q.o[q.a] + "</b>. " + q.e; }
+  $("qNext").className = "btn block";
+}
+function finishQuiz(timeUp){
+  if (!QZ || QZ.finished) return;
+  QZ.finished = true;
+  stopTimer();
+  var total = QZ.list.length, sc = QZ.score, pct = Math.round(sc/total*100);
+  var h = '<div class="card center"><div style="font-size:46px">' + (pct>=80 ? "🏆" : (pct>=50 ? "👏" : "💪")) + "</div>";
+  h += "<h2>" + (QZ.mode==="exam" ? "نتيجة الامتحان النهائي" : (QZ.mode==="daily" ? "نتيجة تحدي اليوم" : "نتيجة اختبار الفصل")) + "</h2>";
+  if (timeUp) h += '<p style="color:#dc2626;font-weight:bold">⏰ انتهى الوقت!</p>';
+  h += '<div class="bigscore">' + sc + " / " + total + "</div><p>" + pct + "٪</p>";
+  if (QZ.mode === "unit"){
+    var stars = pct >= 85 ? 3 : (pct >= 60 ? 2 : (pct >= 35 ? 1 : 0));
+    if (!QZ.retry && stars > (S.stars[QZ.ui]||0)){ S.stars[QZ.ui] = stars; }
+    if (QZ.retry) h += '<p class="small">هذه جولة إعادة للأسئلة الخاطئة — النجوم تُحسب من الاختبار الكامل فقط.</p>';
+    h += "<p>" + starStr(S.stars[QZ.ui]||0) + "</p>";
+    if (stars === 3) h += "<p>ممتاز! أتقنت هذا الفصل.</p>"; else if (stars > 0) h += "<p>جيد! راجع البطاقات وستصل إلى ٣ نجوم.</p>"; else h += "<p>لا بأس، أعد قراءة الفصل ثم حاول مجدداً.</p>";
+  }
+  if (QZ.mode === "daily"){
+    var y = new Date(); y.setDate(y.getDate()-1);
+    if (S.daily.doneDate !== todayKey()){
+      S.daily.streak = (S.daily.doneDate === todayKey(y)) ? (S.daily.streak||0) + 1 : 1;
+      S.daily.doneDate = todayKey();
+    }
+    h += "<p>🔥 سلسلة أيامك: <b>" + S.daily.streak + " يوم</b></p>";
+  }
+  if (QZ.mode === "exam"){
+    if (sc > S.examBest) S.examBest = sc;
+    var cnt = {};
+    for (var i=0;i<QZ.wrong.length;i++) cnt[QZ.wrong[i].u] = (cnt[QZ.wrong[i].u]||0) + 1;
+    var keys = []; for (var k in cnt) keys.push(k);
+    if (keys.length){
+      h += '<div style="text-align:right"><h3>📚 فصول تحتاج مراجعة:</h3>';
+      keys.sort(function(a,b){ return cnt[b]-cnt[a]; });
+      for (i=0;i<keys.length;i++) h += '<button class="lrow qopt" style="text-align:right" onclick="window.__rev(' + keys[i] + ')">الفصل ' + (parseInt(keys[i],10)+1) + ": " + UNITS[keys[i]].t + " — أخطاء: " + cnt[keys[i]] + "</button>";
+      h += "</div>";
+    } else h += "<p>🎉 لا توجد أخطاء — جاهز للامتحان الحقيقي!</p>";
+  }
+  saveS();
+  if (QZ.wrong.length && QZ.mode !== "exam") h += '<button class="btn warn block" id="retryWrong">🔁 إعادة الأسئلة الخاطئة (' + QZ.wrong.length + ")</button>";
+  if (QZ.mode === "unit") h += '<button class="btn alt block" id="againBtn">↻ إعادة الاختبار كاملاً</button>';
+  h += '<button class="btn block" id="qHome">🏠 العودة إلى الرئيسية</button></div>';
+  $("quizBody").innerHTML = h;
+  var rw = $("retryWrong"); if (rw) rw.onclick = function(){ var m = QZ.mode, ui = QZ.ui; startQuiz(QZ.wrong.slice(), { mode:(m==="daily"?"daily":"unit"), ui:ui, retry:true }); };
+  var ag = $("againBtn"); if (ag) ag.onclick = function(){ startUnitQuiz(QZ.ui); };
+  $("qHome").onclick = function(){ show("home"); };
+}
+window.__rev = function(ui){ openBook(parseInt(ui,10), 0); };
+
+/* ================= الامتحان ================= */
+function renderExamHome(){
+  var h = '<div class="card center"><div style="font-size:44px">📝</div><h2 style="margin:4px 0">امتحان شامل</h2>'
+    + "<p>١٠ أسئلة عشوائية من جميع الفصول، والوقت ١٠ دقائق. في النهاية تعرف درجتك والفصول التي تحتاج مراجعتها.</p>"
+    + (S.examBest >= 0 ? "<p>أفضل نتيجة سابقة: <b>" + S.examBest + " / 10</b></p>" : "")
+    + '<button class="btn block" id="examStart" style="font-size:18px">ابدأ الامتحان</button></div>';
+  $("examBody").innerHTML = h;
+  $("examStart").onclick = function(){
+    var pool = shuffle(allPool().slice()), list = pool.slice(0,10);
+    for (var i=0;i<list.length;i++) list[i] = { q:list[i].q, o:list[i].o.slice(), a:list[i].a, e:list[i].e, u:list[i].u };
+    startQuiz(list, { mode:"exam", secs:600 });
+  };
+}
+
+/* ================= الجدول الدوري ================= */
+var PTFILTER = "all";
+function configOf(z){
+  var left = z, parts = [], shells = {};
+  for (var i=0;i<AUFBAU.length && left>0;i++){
+    var take = Math.min(AUFBAU[i][1], left);
+    parts.push(AUFBAU[i][0] + "<sup>" + take + "</sup>");
+    var n = AUFBAU[i][0].charAt(0);
+    shells[n] = (shells[n]||0) + take;
+    left -= take;
+  }
+  return { str: parts.join(" "), shells: shells };
+}
+function bohrSVG(el){
+  var cfg = configOf(el.z), cx = 90, cy = 90, svg = '<svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">';
+  var ns = []; for (var k in cfg.shells) ns.push(parseInt(k,10)); ns.sort(function(a,b){return a-b;});
+  for (var i=0;i<ns.length;i++){
+    var r = 24 + i*19, count = cfg.shells[ns[i]];
+    svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#94a3b8" stroke-width="1.4"/>';
+    for (var j=0;j<count;j++){
+      var ang = (2*Math.PI*j/count) - Math.PI/2;
+      var ex = cx + r*Math.cos(ang), ey = cy + r*Math.sin(ang);
+      svg += '<circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="4.4" fill="#0f766e"/>';
+    }
+  }
+  svg += '<circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#d97706"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">' + el.s + "</text></svg>";
+  return svg;
+}
+function renderPT(){
+  var filters = [["all","الكل"],["alkali","الفلزات القلوية"],["alkaline","القلوية الترابية"],["halogen","الهالوجينات"],["noble","الغازات النبيلة"]];
+  var fh = "";
+  for (var i=0;i<filters.length;i++) fh += '<button class="chip' + (PTFILTER===filters[i][0] ? " on" : "") + '" data-pt="' + filters[i][0] + '">' + filters[i][1] + "</button>";
+  $("ptFilters").innerHTML = fh;
+  var chips = $("ptFilters").getElementsByTagName("button");
+  for (i=0;i<chips.length;i++) chips[i].onclick = function(){ PTFILTER = this.getAttribute("data-pt"); renderPT(); };
+  var byPos = {};
+  for (i=0;i<ELEMENTS.length;i++) byPos[ELEMENTS[i].p + ":" + ELEMENTS[i].g] = ELEMENTS[i];
+  var h = "";
+  for (var p=1;p<=4;p++){
+    h += "<tr>";
+    for (var g=1;g<=18;g++){
+      var el = byPos[p + ":" + g];
+      if (el){
+        var dim = (PTFILTER !== "all" && el.cat !== PTFILTER) ? " dim" : "";
+        h += '<td><button class="el cat-' + el.cat + dim + '" data-el="' + el.z + '"><span class="ez">' + el.z + '</span><span class="es">' + el.s + '</span><span class="en">' + el.ar + "</span></button></td>";
+      } else h += "<td></td>";
+    }
+    h += "</tr>";
+  }
+  $("ptTable").innerHTML = h;
+  var btns = $("ptTable").getElementsByTagName("button");
+  for (i=0;i<btns.length;i++) btns[i].onclick = function(){ showElement(parseInt(this.getAttribute("data-el"),10)); markSel(this); };
+}
+function markSel(btn){
+  var btns = $("ptTable").getElementsByTagName("button");
+  for (var i=0;i<btns.length;i++) btns[i].className = btns[i].className.replace(" sel","");
+  btn.className += " sel";
+}
+function showElement(z){
+  var el = null, i;
+  for (i=0;i<ELEMENTS.length;i++) if (ELEMENTS[i].z === z) el = ELEMENTS[i];
+  if (!el) return;
+  var cfg = configOf(z);
+  var shellTxt = []; for (var k in cfg.shells) shellTxt.push(cfg.shells[k]);
+  $("elDetail").innerHTML = '<div class="card"><div style="display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap">'
+    + '<div style="-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:200px"><h2 style="margin:0;color:#0f766e">' + el.ar + ' <span class="ltr" dir="ltr">(' + el.en + ')</span></h2>'
+    + '<p style="margin:4px 0">الرمز: <b class="ltr" dir="ltr" style="font-size:20px">' + el.s + '</b><br>العدد الذري: <b>' + el.z + '</b><br>الكتلة الذرية: <b class="ltr" dir="ltr">' + el.m + '</b><br>المجموعة: <b>' + el.g + '</b> • الدورة: <b>' + el.p + '</b><br>التصنيف: <b>' + el.cn + '</b><br>التوزيع الإلكتروني: <b class="ltr" dir="ltr">' + cfg.str + '</b><br>الإلكترونات في الأغلفة: <b class="ltr" dir="ltr">' + shellTxt.join(" ، ") + "</b></p></div>"
+    + '<div class="center" style="min-width:180px"><p class="small" style="margin:0 0 2px">نموذج بور</p>' + bohrSVG(el) + "</div></div></div>";
+  $("elDetail").scrollIntoView();
+}
+
+/* ================= الأدوات ================= */
+function formulaHTML(f){
+  var out = "";
+  for (var i=0;i<f.length;i++){
+    var c = f.charAt(i);
+    if (c >= "0" && c <= "9") out += "<sub>" + c + "</sub>"; else out += c;
+  }
+  return '<span class="ltr" dir="ltr">' + out + "</span>";
+}
+function initTools(){
+  var sel = $("moleSub"), h = "", i;
+  for (i=0;i<SUBSTANCES.length;i++) h += '<option value="' + i + '">' + SUBSTANCES[i].ar + " — " + SUBSTANCES[i].f + "</option>";
+  sel.innerHTML = h;
+  var bs = $("balSel"); h = "";
+  for (i=0;i<EQUATIONS.length;i++) h += '<option value="' + i + '">' + EQUATIONS[i].name + "</option>";
+  bs.innerHTML = h;
+  bs.onchange = function(){ initBalancer(parseInt(this.value,10)); };
+  $("moleCalcBtn").onclick = calcMole;
+  initBalancer(0);
+}
+function molarMass(sub){
+  var total = 0, steps = [];
+  for (var i=0;i<sub.comp.length;i++){
+    var sym = sub.comp[i][0], n = sub.comp[i][1];
+    total += ATOMIC_MASS[sym] * n;
+    steps.push((n>1 ? n + "×" : "") + ATOMIC_MASS[sym] + " (" + sym + ")");
+  }
+  return { M: total, steps: steps.join(" + ") };
+}
+function calcMole(){
+  var sub = SUBSTANCES[parseInt($("moleSub").value,10)];
+  var grams = parseFloat($("moleGrams").value);
+  if (isNaN(grams) || grams <= 0){ $("moleOut").innerHTML = '<div class="note mistake"><span class="ntitle">تنبيه</span>أدخل كتلة صحيحة أكبر من صفر.</div>'; return; }
+  var mm = molarMass(sub);
+  var n = grams / mm.M;
+  var particles = n * 6.022e23;
+  var pe = particles.toExponential(3);
+  var peParts = pe.split("e");
+  var pStr = peParts[0] + " × 10<sup>" + parseInt(peParts[1],10) + "</sup>";
+  $("moleOut").innerHTML = '<div class="note remember" style="margin-top:12px"><span class="ntitle">الحل خطوة بخطوة</span>'
+    + "<p>المادة: <b>" + formulaHTML(sub.f) + "</b><br>الكتلة المولية: " + '<span class="ltr" dir="ltr">M = ' + mm.steps + " = " + mm.M + " g/mol</span><br>"
+    + 'عدد المولات: <span class="ltr" dir="ltr">n = m / M = ' + grams + " / " + mm.M + " = " + (Math.round(n*10000)/10000) + " mol</span><br>"
+    + 'عدد الجسيمات: <span class="ltr" dir="ltr">n × 6.022×10<sup>23</sup> = ' + pStr + "</span></p></div>";
+}
+var BAL = { eq:0, coef:[] };
+function initBalancer(ei){
+  BAL.eq = ei; BAL.coef = [];
+  var eq = EQUATIONS[ei];
+  for (var i=0;i<eq.species.length;i++) BAL.coef.push(1);
+  renderBalancer("");
+}
+function countSide(eq, side){
+  var counts = {};
+  for (var i=0;i<eq.species.length;i++){
+    if (eq.side[i] !== side) continue;
+    for (var a in eq.atoms[i]) counts[a] = (counts[a]||0) + eq.atoms[i][a] * BAL.coef[i];
+  }
+  return counts;
+}
+function renderBalancer(msg){
+  var eq = EQUATIONS[BAL.eq], h = "", i;
+  var eqStr = "";
+  for (i=0;i<eq.species.length;i++){
+    if (i>0) eqStr += (eq.side[i] !== eq.side[i-1]) ? " → " : " + ";
+    eqStr += (BAL.coef[i] > 1 ? BAL.coef[i] : "") + eq.species[i].replace(/(\d+)/g, "<sub>$1</sub>");
+  }
+  h += '<div class="eqbig" id="balEqBig">' + eqStr + "</div>";
+  h += '<p class="small" style="margin:2px 0">غيّر المعاملات بأزرار + و −، أو اكتب الرقم مباشرة في المربع (من ١ إلى ٩).</p>';
+  for (i=0;i<eq.species.length;i++){
+    h += '<div class="coefrow"><span class="coefname">' + formulaHTML(eq.species[i]) + (eq.side[i]===0 ? ' <span class="small">(متفاعل)</span>' : ' <span class="small">(ناتج)</span>') + '</span>'
+      + '<button class="coefbtn" data-cd="' + i + '" aria-label="إنقاص معامل ' + eq.species[i] + '">−</button><input type="number" class="coefinput" data-cv="' + i + '" value="' + BAL.coef[i] + '" min="1" max="9" inputmode="numeric" aria-label="معامل ' + eq.species[i] + '"><button class="coefbtn" data-ci="' + i + '" aria-label="زيادة معامل ' + eq.species[i] + '">+</button></div>';
+  }
+  h += '<button class="btn block" id="balCheck">✔ تحقق من الموازنة</button><div id="balOut">' + msg + "</div>";
+  $("balBody").innerHTML = h;
+  var dec = $("balBody").querySelectorAll("[data-cd]"), inc = $("balBody").querySelectorAll("[data-ci]");
+  for (i=0;i<dec.length;i++) dec[i].onclick = function(){ var k=parseInt(this.getAttribute("data-cd"),10); if (BAL.coef[k] > 1){ BAL.coef[k]--; renderBalancer(""); } };
+  for (i=0;i<inc.length;i++) inc[i].onclick = function(){ var k=parseInt(this.getAttribute("data-ci"),10); if (BAL.coef[k] < 9){ BAL.coef[k]++; renderBalancer(""); } };
+  var cvs = $("balBody").querySelectorAll("[data-cv]");
+  for (i=0;i<cvs.length;i++) cvs[i].onchange = function(){
+    var k = parseInt(this.getAttribute("data-cv"),10), v = parseInt(this.value, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 9) v = 9;
+    BAL.coef[k] = v; this.value = v;
+    updateBalEq();
+  };
+  $("balCheck").onclick = checkBalance;
+}
+function updateBalEq(){
+  var eq = EQUATIONS[BAL.eq], eqStr = "", i, big = $("balEqBig");
+  if (!big) return;
+  for (i=0;i<eq.species.length;i++){
+    if (i>0) eqStr += (eq.side[i] !== eq.side[i-1]) ? " → " : " + ";
+    eqStr += (BAL.coef[i] > 1 ? BAL.coef[i] : "") + eq.species[i].replace(/(\d+)/g, "<sub>$1</sub>");
+  }
+  big.innerHTML = eqStr;
+}
+function checkBalance(){
+  var eq = EQUATIONS[BAL.eq];
+  var L = countSide(eq, 0), R = countSide(eq, 1);
+  var atoms = {}, a;
+  for (a in L) atoms[a] = 1; for (a in R) atoms[a] = 1;
+  var allOk = true, rows = "";
+  for (a in atoms){
+    var lv = L[a]||0, rv = R[a]||0, ok = (lv === rv);
+    if (!ok) allOk = false;
+    rows += '<tr class="' + (ok ? "balanced" : "unbalanced") + '"><td class="ltr" dir="ltr">' + a + "</td><td>" + lv + "</td><td>" + rv + "</td><td>" + (ok ? "✔" : "✖") + "</td></tr>";
+  }
+  var msg = '<table class="atomtable"><tr><th>العنصر</th><th>المتفاعلات</th><th>النواتج</th><th></th></tr>' + rows + "</table>"
+    + (allOk ? '<div class="note remember"><span class="ntitle">🎉 موزونة!</span>عدد الذرات متساوٍ في الطرفين. جرّب معادلة أخرى.</div>'
+             : '<div class="note mistake"><span class="ntitle">ليست موزونة بعد</span>عدّل المعاملات حتى تتساوى أعداد الذرات — وتذكّر: لا تغيّر الأرقام السفلية أبداً.</div>');
+  renderBalancer(msg);
+}
+
+/* ================= البحث ================= */
+function doSearch(){
+  var q = ($("searchInput").value || "").replace(/^\s+|\s+$/g, "");
+  if (q.length < 2){ $("searchResults").innerHTML = '<div class="card center">اكتب حرفين على الأقل للبحث.</div>'; return; }
+  var h = "", found = 0;
+  for (var i=0;i<UNITS.length;i++){
+    var u = UNITS[i];
+    for (var j=0;j<u.lessons.length;j++){
+      var txt = u.lessons[j].h + " " + u.lessons[j].p.replace(/<[^>]+>/g, " ");
+      if (txt.indexOf(q) >= 0){
+        found++;
+        h += '<button class="unitrow" data-sr="' + i + ":" + (j*2+1) + '"><span class="unitnum">' + (i+1) + '</span><span class="umain"><span class="utitle">' + u.lessons[j].h + '</span><span class="small">' + u.t + "</span></span></button>";
+      }
+    }
+    if ((u.remember + u.mistake).indexOf(q) >= 0){
+      found++;
+      h += '<button class="unitrow" data-sr="' + i + ":" + (u.lessons.length*2+1) + '"><span class="unitnum">💡</span><span class="umain"><span class="utitle">تذكّر وخطأ شائع</span><span class="small">' + u.t + "</span></span></button>";
+    }
+  }
+  $("searchResults").innerHTML = found ? h : '<div class="card center">لا توجد نتائج عن «' + q + "».</div>";
+  var rows = $("searchResults").getElementsByTagName("button");
+  for (var k=0;k<rows.length;k++) rows[k].onclick = function(){ var p = this.getAttribute("data-sr").split(":"); openBook(parseInt(p[0],10), parseInt(p[1],10)); };
+}
+
+/* ================= الوضع الليلي ================= */
+function applyDark(){ document.body.className = S.dark ? "dark" : ""; $("darkBtn").innerHTML = S.dark ? "☀️" : "🌙"; }
+function toggleDark(){ S.dark = !S.dark; saveS(); applyDark(); toast(S.dark ? "الوضع الليلي 🌙" : "الوضع النهاري ☀️"); }
+
+/* ================= المختبر الافتراضي ================= */
+var EXP = { i:0, step:0, ran:false, timer:null };
+function renderLabList(){
+  if (EXP.timer){ clearInterval(EXP.timer); EXP.timer = null; }
+  var h = '<p class="small" style="margin:2px">تجارب آمنة على الشاشة: نفّذ الخطوات بنفسك واضغط «نفّذ التجربة» لترى النتيجة، ثم أجب عن الأسئلة.</p>';
+  for (var i=0;i<EXPERIMENTS.length;i++){
+    var e = EXPERIMENTS[i];
+    h += '<button class="unitrow" data-exp="'+i+'"><span class="unitnum">'+e.icon+'</span><span class="umain"><span class="utitle">'+e.t+'</span><span class="small">'+e.goal+'</span></span></button>';
+  }
+  $("labBody").innerHTML = h;
+  var rows = $("labBody").getElementsByTagName("button");
+  for (var j=0;j<rows.length;j++) rows[j].onclick = function(){ openExp(parseInt(this.getAttribute("data-exp"),10)); };
+}
+function stageHTML(i){
+  if (i === 0) return "<svg width='300' height='170' viewBox='0 0 300 170'><path d='M85 30 h130 l-11 105 a12 12 0 0 1 -12 11 h-84 a12 12 0 0 1 -12 -11z' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><path d='M90 75 h120 l-6 60 a10 10 0 0 1 -10 9 h-88 a10 10 0 0 1 -10 -9z' fill='#7dd3fc' opacity='.5'/><rect id='naBlock' x='136' y='60' width='28' height='16' rx='4' fill='#cbd5e1' stroke='#64748b' stroke-width='1.5'/><g id='bubbles'></g><text x='150' y='18' text-anchor='middle' font-size='13' font-weight='bold' fill='#0f766e'>حوض ماء + قطعة صوديوم</text></svg>";
+  if (i === 1) return "<svg width='300' height='170' viewBox='0 0 300 170'><rect x='60' y='35' width='26' height='95' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><rect x='63' y='95' width='20' height='30' rx='8' fill='#e2e8f0'/><path d='M86 60 q40 5 60 30' fill='none' stroke='#94a3b8' stroke-width='3'/><path d='M150 95 h60 l-6 45 a8 8 0 0 1 -8 7 h-32 a8 8 0 0 1 -8 -7z' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><rect id='limeWater' x='159' y='105' width='42' height='36' fill='#bae6fd' opacity='.55'/><path d='M62 148 q11 -14 22 0 q-11 6 -22 0' fill='#f59e0b'/><text x='73' y='165' text-anchor='middle' font-size='12' fill='#92400e'>موقد</text><text x='180' y='165' text-anchor='middle' font-size='12' fill='#0f766e'>ماء الجير</text><g id='bubbles'></g></svg>";
+  if (i === 2) return "<svg width='300' height='170' viewBox='0 0 300 170'><path d='M95 55 h110 l-9 75 a12 12 0 0 1 -12 11 h-68 a12 12 0 0 1 -12 -11z' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><ellipse cx='128' cy='118' rx='17' ry='10' fill='#e2e8f0' stroke='#64748b'/><ellipse cx='168' cy='122' rx='20' ry='11' fill='#f1f5f9' stroke='#64748b'/><g id='steam' opacity='0'><path d='M125 85 q6 -12 0 -24 M155 88 q6 -12 0 -24 M183 85 q6 -12 0 -24' fill='none' stroke='#94a3b8' stroke-width='3' stroke-linecap='round'/></g><text x='150' y='25' text-anchor='middle' font-size='13' font-weight='bold' fill='#92400e'>جير حي CaO + ماء</text><text id='heatTxt' x='150' y='162' text-anchor='middle' font-size='12.5' fill='#dc2626' font-weight='bold'></text></svg>";
+  if (i === 3) return "<svg width='300' height='185' viewBox='0 0 300 185'><path id='flame' class='flamepath' d='M150 25 q26 38 12 62 q-6 11 -12 11 q-6 0 -12 -11 q-14 -24 12 -62' fill='#60a5fa'/><rect x='118' y='100' width='64' height='14' rx='5' fill='#475569'/><rect x='138' y='114' width='24' height='38' fill='#64748b'/><text id='flameLbl' x='150' y='172' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f766e'>اختر ملحاً من الأزرار بالأسفل</text></svg>";
+  if (i === 4) return "<svg width='300' height='170' viewBox='0 0 300 170'><path d='M80 25 h140 l-10 115 a12 12 0 0 1 -12 11 h-96 a12 12 0 0 1 -12 -11z' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><rect x='86' y='70' width='128' height='72' fill='#7dd3fc' opacity='.5'/><rect id='dObj' x='128' y='76' width='44' height='30' rx='5' fill='#d97706'/><text id='dObjTxt' x='150' y='95' text-anchor='middle' font-size='12' fill='#fff' font-weight='bold'>جسم</text><text id='dRes' x='150' y='165' text-anchor='middle' font-size='13' font-weight='bold' fill='#0f766e'>أدخل الكتلة والحجم ثم اضغط احسب</text></svg>";
+  return "<svg width='300' height='170' viewBox='0 0 300 170'><path d='M95 30 h110 l-9 95 a12 12 0 0 1 -12 11 h-68 a12 12 0 0 1 -12 -11z' fill='#e0f2f1' stroke='#0f766e' stroke-width='2'/><rect id='mixLiq' x='103' y='70' width='94' height='58' fill='#bae6fd' opacity='.55'/><g id='ppt'></g><text x='150' y='18' text-anchor='middle' font-size='13' font-weight='bold' fill='#0f766e'>NaCl + AgNO₃</text><text id='mixTxt' x='150' y='160' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#475569'>محلولان شفافان… اخلطهما!</text></svg>";
+}
+function openExp(i){
+  if (EXP.timer){ clearInterval(EXP.timer); EXP.timer = null; }
+  EXP.i = i; EXP.step = 0; EXP.ran = false;
+  renderExp();
+}
+function renderExp(){
+  var e = EXPERIMENTS[EXP.i], h = "";
+  h += '<button class="backbtn" id="expListBtn">→ كل التجارب</button>';
+  h += '<div class="card"><h2 style="margin:0 0 2px;color:#0f766e">' + e.icon + " " + e.t + '</h2>'
+     + '<p style="margin:2px 0"><b>🎯 الهدف:</b> ' + e.goal + "</p>"
+     + '<b>🧰 المواد:</b><ul class="mat" style="margin:4px 0;padding-right:20px">';
+  for (var i=0;i<e.mats.length;i++) h += "<li>" + e.mats[i] + "</li>";
+  h += '</ul><div class="labstage">' + stageHTML(EXP.i);
+  if (EXP.i === 3){
+    h += '<div style="padding:4px 0 8px"><button class="chip" data-flame="li">ليثيوم Li</button><button class="chip" data-flame="na">صوديوم Na</button><button class="chip" data-flame="k">بوتاسيوم K</button></div>';
+  }
+  if (EXP.i === 4){
+    h += '<div style="padding:2px 10px 10px;text-align:right"><label class="lbl">الكتلة m (g)</label><input type="number" id="dMass" inputmode="decimal" placeholder="مثال: 20">'
+       + '<label class="lbl">الحجم V (cm³)</label><input type="number" id="dVol" inputmode="decimal" placeholder="مثال: 4">'
+       + '<button class="btn block" id="dCalc">احسب الكثافة</button></div>';
+  }
+  h += "</div>";
+  h += '<h3 style="margin:8px 0 2px">📋 الخطوات — اضغط «الخطوة التالية»</h3><div style="margin:6px 0">';
+  for (i=0;i<e.steps.length;i++) h += '<span class="stepdot' + (i < EXP.step ? " done" : (i === EXP.step ? " now" : "")) + '">' + (i+1) + "</span>";
+  h += "</div>";
+  for (i=0;i<EXP.step && i<e.steps.length;i++) h += '<div class="note remember" style="margin:6px 0"><b>خطوة ' + (i+1) + ":</b> " + e.steps[i] + "</div>";
+  if (EXP.step < e.steps.length) h += '<button class="btn block" id="expNextStep">الخطوة التالية ←</button>';
+  else if (!EXP.ran) h += '<button class="btn warn block" id="expRun" style="font-size:18px">▶ نفّذ التجربة الآن</button>';
+  if (EXP.ran){
+    h += '<div class="note remember"><span class="ntitle">🔍 ماذا حدث؟ ولماذا؟</span>' + e.why + "</div>"
+       + '<p class="center" style="font-size:18px"><b class="ltr" dir="ltr">' + e.eq + "</b></p>"
+       + '<div class="note mistake"><span class="ntitle">🦺 السلامة</span>' + e.safety + "</div>"
+       + '<h3>❓ أسئلة سريعة</h3><div id="expQuiz"></div>';
+  }
+  h += "</div>";
+  $("labBody").innerHTML = h;
+  $("expListBtn").onclick = renderLabList;
+  var ns = $("expNextStep"); if (ns) ns.onclick = function(){ EXP.step++; renderExp(); };
+  var rn = $("expRun"); if (rn) rn.onclick = runExp;
+  if (EXP.i === 3){
+    var fb = $("labBody").querySelectorAll("[data-flame]");
+    for (i=0;i<fb.length;i++) fb[i].onclick = function(){ setFlame(this.getAttribute("data-flame")); };
+  }
+  if (EXP.i === 4){ var dc = $("dCalc"); if (dc) dc.onclick = calcDensity; }
+  if (EXP.ran) renderExpQuiz();
+}
+function setFlame(k){
+  var f = $("flame"), l = $("flameLbl"); if (!f) return;
+  if (k === "li"){ f.setAttribute("fill", "#dc2626"); l.innerHTML = "الليثيوم: لهب أحمر قرمزي"; }
+  if (k === "na"){ f.setAttribute("fill", "#f59e0b"); l.innerHTML = "الصوديوم: لهب أصفر ذهبي"; }
+  if (k === "k"){ f.setAttribute("fill", "#a78bfa"); l.innerHTML = "البوتاسيوم: لهب بنفسجي (ليلكي)"; }
+}
+function calcDensity(){
+  var m = parseFloat($("dMass").value), v = parseFloat($("dVol").value);
+  var res = $("dRes"), obj = $("dObj");
+  if (isNaN(m) || isNaN(v) || m <= 0 || v <= 0){ res.innerHTML = "أدخل كتلة وحجماً صحيحين أولاً"; return; }
+  var d = Math.round((m/v)*100)/100;
+  if (d < 1){ obj.setAttribute("y", "76"); res.innerHTML = "d = " + m + " / " + v + " = " + d + " g/cm³ — أقل من الماء: يطفو 🛟"; }
+  else { obj.setAttribute("y", "108"); res.innerHTML = "d = " + m + " / " + v + " = " + d + " g/cm³ — أكبر من الماء: يغوص ⚓"; }
+}
+function runExp(){
+  EXP.ran = true;
+  var i = EXP.i;
+  if (i === 3){ setFlame("na"); renderExpAfter(); return; }
+  if (i === 4){ renderExpAfter(); return; }
+  renderExpStageOnly();
+  var count = 0;
+  EXP.timer = setInterval(function(){
+    count++;
+    var g = document.getElementById("bubbles") || document.getElementById("ppt");
+    if (i === 0 || i === 1){
+      if (g){
+        var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", 110 + Math.random()*80); c.setAttribute("cy", 125 - count*4);
+        c.setAttribute("r", 2.5 + Math.random()*3); c.setAttribute("fill", "#ffffff");
+        c.setAttribute("stroke", "#2563eb"); c.setAttribute("class", "bubble");
+        g.appendChild(c);
+      }
+      if (i === 0){ var nb = document.getElementById("naBlock"); if (nb && count > 6) nb.setAttribute("width", Math.max(6, 28 - count)); }
+      if (i === 1 && count > 8){ var lw = document.getElementById("limeWater"); if (lw){ lw.setAttribute("fill", "#f1f5f9"); lw.setAttribute("opacity", ".95"); } }
+    }
+    if (i === 2){
+      var st = document.getElementById("steam"); if (st) st.setAttribute("opacity", Math.min(1, count/5));
+      var ht = document.getElementById("heatTxt"); if (ht && count > 4) ht.innerHTML = "🌡️ الكوب ساخن جداً — تفاعل طارد للحرارة!";
+    }
+    if (i === 5){
+      if (g){
+        var d = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        d.setAttribute("cx", 110 + Math.random()*80); d.setAttribute("cy", 75 + Math.random()*50);
+        d.setAttribute("r", 2 + Math.random()*2.5); d.setAttribute("fill", "#ffffff");
+        g.appendChild(d);
+      }
+      if (count > 5){ var ml = document.getElementById("mixLiq"); if (ml){ ml.setAttribute("fill", "#f8fafc"); ml.setAttribute("opacity", ".9"); } var mt = document.getElementById("mixTxt"); if (mt) mt.innerHTML = "تكوّن راسب أبيض: AgCl لا يذوب"; }
+    }
+    if (count >= 16){ clearInterval(EXP.timer); EXP.timer = null; renderExpAfter(); }
+  }, 160);
+}
+function renderExpStageOnly(){ /* إعادة رسم القسم مع إبقاء مرحلة التنفيذ */
+  var keepRan = EXP.ran; EXP.ran = false; renderExp(); EXP.ran = keepRan;
+  var rn = $("expRun"); if (rn) rn.style.display = "none";
+}
+function renderExpAfter(){
+  EXP.ran = true; renderExp();
+}
+function renderExpQuiz(){
+  var e = EXPERIMENTS[EXP.i], h = "";
+  for (var i=0;i<e.quiz.length;i++){
+    var q = e.quiz[i];
+    h += '<div class="card" style="margin:8px 0"><p style="margin:0 0 4px"><b>' + (i+1) + ". " + q.q + "</b></p>";
+    for (var k=0;k<q.o.length;k++) h += '<button class="qopt" data-eq="' + i + '" data-eo="' + k + '">' + q.o[k] + "</button>";
+    h += '<div class="feedback" id="eqFeed' + i + '"></div></div>';
+  }
+  $("expQuiz").innerHTML = h;
+  var opts = $("expQuiz").querySelectorAll(".qopt");
+  for (var j=0;j<opts.length;j++) opts[j].onclick = function(){
+    var qi = parseInt(this.getAttribute("data-eq"),10), oi = parseInt(this.getAttribute("data-eo"),10);
+    var q = EXPERIMENTS[EXP.i].quiz[qi], feed = $("eqFeed" + qi);
+    var sib = this.parentNode.querySelectorAll(".qopt");
+    for (var s=0;s<sib.length;s++){ sib[s].disabled = true; if (parseInt(sib[s].getAttribute("data-eo"),10) === q.a) sib[s].className = "qopt right"; }
+    if (oi === q.a){ feed.className = "feedback ok"; feed.innerHTML = "✔ صحيح! " + q.e; }
+    else { this.className = "qopt wrong"; feed.className = "feedback no"; feed.innerHTML = "✖ الصواب: " + q.o[q.a] + ". " + q.e; }
+  };
+}
+
+/* ================= الألعاب ================= */
+var MASSN = {1:1,2:4,3:7,4:9,5:11,6:12,7:14,8:16,9:19,10:20,11:23,12:24,13:27,14:28,15:31,16:32,17:35,18:40,19:39,20:40};
+var GAME_DEFS = [
+ { id:"atom", icon:"⚛️", t:"بانِي الذرة", d:"يظهر اسم عنصر، وتبني ذرّته بأزرار + و −: بروتونات ونيوترونات وإلكترونات. اللعبة تتحقق من العدد الذري والعدد الكتلي وتوزيع الإلكترونات على الأغلفة." },
+ { id:"match", icon:"⚡", t:"مطابقة العناصر السريعة", d:"٦٠ ثانية و٣ قلوب: يظهر الرمز أو الاسم وعليك اختيار المقابل الصحيح بسرعة. كل ٥ إجابات صحيحة ترفع مستواك وتزيد نقاطك." },
+ { id:"balance", icon:"⚖️", t:"سباق موازنة المعادلات", d:"٩٠ ثانية و٣ قلوب: وازِن المعادلة بالمعاملات (أزرار أو كتابة) ثم اضغط تحقق. كل معادلة موزونة ترفع مستواك." }
+];
+var GM = { timer:null, mode:"", secs:0,
+  ab:{ target:null, p:0, n:0, e:0, round:0, score:0, good:0, tries:0, locked:false },
+  mt:{ score:0, lives:3, level:1, streak:0, cur:null, locked:false },
+  bl:{ eq:0, coef:[], score:0, lives:3, level:1, solved:0, locked:false } };
+function stopGameTimer(){ if (GM.timer){ clearInterval(GM.timer); GM.timer = null; } }
+function gameBest(id){ return (S.gbest && S.gbest[id]) || 0; }
+function gameStars(id){ return (S.gstars && S.gstars[id]) || 0; }
+function saveGameResult(id, score, stars){
+  if (!S.gbest) S.gbest = {};
+  if (!S.gstars) S.gstars = {};
+  if (score > (S.gbest[id]||0)) S.gbest[id] = score;
+  if (stars > (S.gstars[id]||0)) S.gstars[id] = stars;
+  saveS();
+}
+function starsFor(pct){ return pct >= 85 ? 3 : (pct >= 60 ? 2 : (pct >= 35 ? 1 : 0)); }
+function renderGamesHome(){
+  stopGameTimer(); GM.mode = "";
+  var h = '<p class="small" style="margin:2px">تدرّب باللعب: ابنِ الذرات، طابِق العناصر بسرعة، ووازِن المعادلات. أفضل نتائجك محفوظة على هذا الجهاز.</p>';
+  for (var i=0;i<GAME_DEFS.length;i++){
+    var g = GAME_DEFS[i];
+    h += '<div class="card"><h3 style="margin:0 0 4px;font-size:19px">' + g.icon + " " + g.t + '</h3><p style="margin:2px 0">' + g.d + '</p>'
+       + '<p style="margin:6px 0">أفضل نتيجة: <b>' + gameBest(g.id) + '</b> نقطة ' + starStr(gameStars(g.id)) + '</p>'
+       + '<button class="btn block" data-game="' + g.id + '">▶ العب الآن</button></div>';
+  }
+  h += '<div class="card"><h3 style="margin:0 0 4px">🏆 جدول أفضل النتائج</h3>'
+     + '<table class="besttable"><tr><th>اللعبة</th><th>أفضل نقاط</th><th>النجوم</th></tr>';
+  for (i=0;i<GAME_DEFS.length;i++){
+    h += "<tr><td>" + GAME_DEFS[i].icon + " " + GAME_DEFS[i].t + "</td><td><b>" + gameBest(GAME_DEFS[i].id) + "</b></td><td>" + starStr(gameStars(GAME_DEFS[i].id)) + "</td></tr>";
+  }
+  h += "</table><p class='small'>تُحفظ النتائج في متصفح هذا الجهاز (localStorage).</p></div>";
+  $("gamesBody").innerHTML = h;
+  var btns = $("gamesBody").querySelectorAll("[data-game]");
+  for (i=0;i<btns.length;i++) btns[i].onclick = function(){
+    var id = this.getAttribute("data-game");
+    if (id === "atom") startAtomGame();
+    else if (id === "match") startMatchGame();
+    else startBalanceGame();
+  };
+}
+function gamesHead(title, score, extra){
+  return '<button class="backbtn" id="gmBack">→ كل الألعاب</button><div class="card"><h3 style="margin:0 0 6px;color:#0f766e">' + title + '</h3>'
+    + '<div class="center"><span class="gstat score">⭐ النقاط: <span id="gmScore">' + score + '</span></span>' + (extra || "") + "</div>";
+}
+function wireGameBack(){ var b = $("gmBack"); if (b) b.onclick = function(){ stopGameTimer(); renderGamesHome(); }; }
+function startGameTimer(secs, label){
+  stopGameTimer();
+  GM.secs = secs;
+  GM.timer = setInterval(function(){
+    GM.secs--;
+    var el = $("gmTimer");
+    if (el){ el.innerHTML = "⏱️ " + GM.secs + " ث"; if (GM.secs <= 10) el.style.background = "#dc2626"; }
+    if (GM.secs <= 0){ stopGameTimer(); if (GM.mode === "match") finishMatch(true); else if (GM.mode === "balance") finishBalance(true); }
+  }, 1000);
+  return '<span class="gstat" id="gmTimer">⏱️ ' + secs + " ث</span>";
+}
+function gameEndHTML(title, score, stars, note){
+  return '<div class="card center"><div style="font-size:46px">🏆</div><h2>' + title + '</h2>'
+    + '<div class="bigscore">' + score + '</div><p>نقطة</p><p>' + starStr(stars) + '</p>'
+    + (note || "")
+    + '<p class="small">أفضل نتيجة محفوظة: ' + gameBest(GM.mode === "atom" ? "atom" : GM.mode) + ' نقطة</p>'
+    + '<button class="btn block" id="gmAgain">↻ العب مرة أخرى</button>'
+    + '<button class="btn alt block" id="gmHome">🎮 كل الألعاب</button></div>';
+}
+/* ---------- لعبة بانِي الذرة ---------- */
+function pickAtomTarget(){
+  var used = GM.ab.used || {};
+  var pool = [], i;
+  for (i=0;i<ELEMENTS.length;i++) if (!used[ELEMENTS[i].z]) pool.push(ELEMENTS[i]);
+  if (!pool.length){ GM.ab.used = {}; pool = ELEMENTS.slice(); }
+  var el = pool[Math.floor(Math.random()*pool.length)];
+  GM.ab.used[el.z] = 1;
+  return el;
+}
+function startAtomGame(){
+  GM.mode = "atom";
+  GM.ab = { target:null, p:0, n:0, e:0, round:0, score:0, good:0, tries:0, locked:false, used:{} };
+  nextAtomRound();
+}
+function nextAtomRound(){
+  GM.ab.round++;
+  GM.ab.target = pickAtomTarget();
+  GM.ab.p = 0; GM.ab.n = 0; GM.ab.e = 0; GM.ab.tries = 0; GM.ab.locked = false;
+  renderAtomRound("");
+}
+function atomShellsSVG(p, e){
+  var cfg = configOf(Math.max(e, 0)), shells = cfg.shells, cx = 100, cy = 100;
+  var svg = '<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">';
+  var ns = []; for (var k in shells) ns.push(parseInt(k,10)); ns.sort(function(a,b){ return a-b; });
+  for (var i=0;i<ns.length;i++){
+    var r = 26 + i*21, count = shells[ns[i]];
+    svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#94a3b8" stroke-width="1.4"/>';
+    for (var j=0;j<count;j++){
+      var ang = (2*Math.PI*j/count) - Math.PI/2;
+      svg += '<circle cx="'+(cx + r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy + r*Math.sin(ang)).toFixed(1)+'" r="4.6" fill="#2563eb"/>';
+    }
+  }
+  svg += '<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="#d97706"/><text x="'+cx+'" y="'+(cy+1)+'" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">' + p + 'p</text><text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="9" fill="#fff">' + GM.ab.n + 'n</text></svg>';
+  return svg;
+}
+function atomCtl(kind, label, color, val, stateCls){
+  return '<div class="ctlrow"><span class="clabel"><span class="cdot" style="background:' + color + '"></span>' + label + '</span>'
+    + '<button class="coefbtn" data-ad="' + kind + '" aria-label="إنقاص ' + label + '">−</button><span class="ctlval ' + stateCls + '" id="av-' + kind + '">' + val + '</span><button class="coefbtn" data-ai="' + kind + '" aria-label="زيادة ' + label + '">+</button></div>';
+}
+function renderAtomRound(feedHTML){
+  var t = GM.ab.target, A = MASSN[t.z], needN = A - t.z;
+  var zNow = GM.ab.p, aNow = GM.ab.p + GM.ab.n;
+  var cfg = configOf(Math.max(GM.ab.e, 0)), shellTxt = [];
+  for (var k in cfg.shells) shellTxt.push(cfg.shells[k]);
+  var h = gamesHead("⚛️ بانِي الذرة — جولة " + GM.ab.round + " من ٥", GM.ab.score,
+      '<span class="gstat">✔ الصحيحة: ' + GM.ab.good + '</span>');
+  h += '<p class="center" style="font-size:19px;margin:8px 0 2px">ابنِ ذرة: <b style="color:#0f766e;font-size:22px">' + t.ar + '</b> <span class="ltr" dir="ltr">(' + t.s + ')</span></p>'
+     + '<p class="small center" style="margin:0">العدد الكتلي لهذا العنصر <span class="ltr" dir="ltr">A = ' + A + '</span> — عدّل الأعداد حتى تطابق الذرة الحقيقية، ثم اضغط «تحقق».</p>'
+     + '<div class="atomstage">' + atomShellsSVG(GM.ab.p, GM.ab.e) + '</div>'
+     + atomCtl("p", "البروتونات (+)", "#dc2626", GM.ab.p, "")
+     + atomCtl("n", "النيوترونات (0)", "#64748b", GM.ab.n, "")
+     + atomCtl("e", "الإلكترونات (−)", "#2563eb", GM.ab.e, "")
+     + '<div class="card" style="margin:8px 0;background:rgba(15,118,110,.06)"><p style="margin:2px 0">العدد الذري <span class="ltr" dir="ltr">Z</span> = عدد البروتونات = <b>' + zNow + '</b><br>العدد الكتلي <span class="ltr" dir="ltr">A</span> = بروتونات + نيوترونات = <b>' + aNow + '</b><br>شحنة الذرة = بروتونات − إلكترونات = <b>' + (GM.ab.p - GM.ab.e) + '</b><br>الإلكترونات على الأغلفة: <b class="ltr" dir="ltr">' + (GM.ab.e ? shellTxt.join(" ، ") : "—") + '</b></p></div>'
+     + '<div id="abFeed">' + (feedHTML || "") + '</div>'
+     + '<button class="btn block" id="abCheck" style="font-size:18px">✔ تحقق من الذرة</button>'
+     + '<button class="btn alt block" id="abSkip">تخطَّ هذا العنصر ←</button>'
+     + "</div>";
+  $("gamesBody").innerHTML = h;
+  wireGameBack();
+  var inc = $("gamesBody").querySelectorAll("[data-ai]"), dec = $("gamesBody").querySelectorAll("[data-ad]"), i;
+  for (i=0;i<inc.length;i++) inc[i].onclick = function(){ bumpAtom(this.getAttribute("data-ai"), 1); };
+  for (i=0;i<dec.length;i++) dec[i].onclick = function(){ bumpAtom(this.getAttribute("data-ad"), -1); };
+  $("abCheck").onclick = checkAtom;
+  $("abSkip").onclick = function(){ if (GM.ab.round >= 5) finishAtom(); else nextAtomRound(); };
+}
+function bumpAtom(kind, d){
+  var max = (kind === "n") ? 30 : 24;
+  GM.ab[kind] += d;
+  if (GM.ab[kind] < 0) GM.ab[kind] = 0;
+  if (GM.ab[kind] > max) GM.ab[kind] = max;
+  renderAtomRound("");
+}
+function checkAtom(){
+  var t = GM.ab.target, A = MASSN[t.z], needN = A - t.z;
+  var okP = (GM.ab.p === t.z), okN = (GM.ab.n === needN), okE = (GM.ab.e === t.z);
+  GM.ab.tries++;
+  function mark(id, ok){ var el = $(id); if (el) el.className = "ctlval " + (ok ? "okv" : "badv"); }
+  if (okP && okN && okE){
+    var pts = (GM.ab.tries === 1) ? 20 : (GM.ab.tries === 2 ? 12 : 6);
+    GM.ab.score += pts; GM.ab.good++;
+    var cfg = configOf(t.z), shellTxt = [];
+    for (var k in cfg.shells) shellTxt.push(cfg.shells[k]);
+    var feed = '<div class="feedback ok">✔ ذرة صحيحة! +' + pts + ' نقطة<br>'
+      + '<span class="ltr" dir="ltr">Z = ' + t.z + '</span> • <span class="ltr" dir="ltr">A = ' + A + '</span> • النيوترونات = ' + A + ' − ' + t.z + ' = ' + needN + '<br>'
+      + 'التوزيع على الأغلفة: <span class="ltr" dir="ltr">' + shellTxt.join(" ، ") + '</span> • التوزيع الإلكتروني: <span class="ltr" dir="ltr">' + cfg.str + '</span></div>'
+      + '<button class="btn block" id="abNext">' + (GM.ab.round >= 5 ? "عرض النتيجة" : "العنصر التالي ←") + '</button>';
+    renderAtomRound(feed);
+    mark("av-p", true); mark("av-n", true); mark("av-e", true);
+    var sc = $("gmScore"); if (sc) sc.innerHTML = GM.ab.score;
+    var ck = $("abCheck"); if (ck) ck.disabled = true;
+    var sk = $("abSkip"); if (sk) sk.style.display = "none";
+    $("abNext").onclick = function(){ if (GM.ab.round >= 5) finishAtom(); else nextAtomRound(); };
+    return;
+  }
+  var hints = [];
+  hints.push(okP ? "✔ البروتونات صحيحة (= Z)" : "✖ البروتونات: العدد الذري لـ" + t.ar + " ليس " + GM.ab.p);
+  hints.push(okN ? "✔ النيوترونات صحيحة" : "✖ النيوترونات: تذكّر أنها = A − Z = " + A + " − " + t.z);
+  hints.push(okE ? "✔ الإلكترونات صحيحة (الذرة متعادلة)" : "✖ الإلكترونات: في الذرة المتعادلة تساوي البروتونات");
+  var feed2 = '<div class="feedback no">ليست صحيحة بعد (محاولة ' + GM.ab.tries + '):<br>' + hints.join("<br>") + '</div>';
+  renderAtomRound(feed2);
+  mark("av-p", okP); mark("av-n", okN); mark("av-e", okE);
+  var sc2 = $("gmScore"); if (sc2) sc2.innerHTML = GM.ab.score;
+}
+function finishAtom(){
+  var pct = Math.round(GM.ab.good/5*100), stars = starsFor(pct);
+  saveGameResult("atom", GM.ab.score, stars);
+  GM.mode = "atom";
+  $("gamesBody").innerHTML = gameEndHTML("نتيجة بانِي الذرة", GM.ab.score, stars,
+    "<p>بنيت <b>" + GM.ab.good + "</b> من ٥ ذرات بناءً صحيحاً.</p>");
+  $("gmAgain").onclick = startAtomGame;
+  $("gmHome").onclick = renderGamesHome;
+}
+/* ---------- لعبة مطابقة العناصر ---------- */
+function startMatchGame(){
+  GM.mode = "match";
+  GM.mt = { score:0, lives:3, level:1, streak:0, cur:null, locked:false };
+  var h = gamesHead("⚡ مطابقة العناصر السريعة", 0,
+      '<span class="gstat lives">❤️ <span id="gmLives">3</span></span><span class="gstat">المستوى <span id="gmLevel">1</span></span>' + '<span class="gstat" id="gmTimer">⏱️ 60 ث</span>');
+  h += '<div id="mtZone"></div></div>';
+  $("gamesBody").innerHTML = h;
+  wireGameBack();
+  startGameTimer(60);
+  nextMatchQ();
+}
+function nextMatchQ(){
+  if (GM.mode !== "match") return;
+  var el = ELEMENTS[Math.floor(Math.random()*ELEMENTS.length)];
+  var bySymbol = Math.random() < 0.5;
+  var opts = [el], guard = 0;
+  while (opts.length < 4 && guard < 60){
+    guard++;
+    var c = ELEMENTS[Math.floor(Math.random()*ELEMENTS.length)];
+    var dup = false;
+    for (var i=0;i<opts.length;i++) if (opts[i].z === c.z) dup = true;
+    if (!dup) opts.push(c);
+  }
+  shuffle(opts);
+  GM.mt.cur = { el:el, bySymbol:bySymbol, opts:opts };
+  GM.mt.locked = false;
+  var prompt = bySymbol
+    ? 'ما اسم العنصر الذي رمزه <b class="ltr" dir="ltr" style="font-size:24px">' + el.s + '</b>؟'
+    : 'ما رمز العنصر: <b style="font-size:21px">' + el.ar + '</b>؟';
+  var h = '<p class="center" style="font-size:18px;margin:10px 0">' + prompt + '</p>';
+  for (var k=0;k<opts.length;k++){
+    var label = bySymbol ? opts[k].ar : '<span class="ltr" dir="ltr" style="font-weight:bold;font-size:18px">' + opts[k].s + '</span>';
+    h += '<button class="qopt center" data-mt="' + opts[k].z + '">' + label + '</button>';
+  }
+  h += '<div class="feedback" id="mtFeed"></div>';
+  $("mtZone").innerHTML = h;
+  var btns = $("mtZone").querySelectorAll("[data-mt]");
+  for (var j=0;j<btns.length;j++) btns[j].onclick = function(){ answerMatch(this); };
+}
+function answerMatch(btn){
+  if (GM.mt.locked || GM.mode !== "match") return;
+  GM.mt.locked = true;
+  var z = parseInt(btn.getAttribute("data-mt"),10), cur = GM.mt.cur, feed = $("mtFeed");
+  var btns = $("mtZone").querySelectorAll("[data-mt]"), i;
+  for (i=0;i<btns.length;i++){
+    if (parseInt(btns[i].getAttribute("data-mt"),10) === cur.el.z) btns[i].className = "qopt center right";
+    btns[i].disabled = true;
+  }
+  if (z === cur.el.z){
+    GM.mt.streak++;
+    var pts = 10 + (GM.mt.level - 1) * 2;
+    GM.mt.score += pts;
+    if (GM.mt.streak % 5 === 0){ GM.mt.level++; var lv = $("gmLevel"); if (lv) lv.innerHTML = GM.mt.level; }
+    feed.className = "feedback ok";
+    feed.innerHTML = "✔ صحيح! +" + pts + " نقطة — " + cur.el.ar + ' <span class="ltr" dir="ltr">(' + cur.el.s + ")</span> عدده الذري " + cur.el.z;
+  } else {
+    btn.className = "qopt center wrong";
+    GM.mt.streak = 0;
+    GM.mt.lives--;
+    var lvEl = $("gmLives"); if (lvEl) lvEl.innerHTML = GM.mt.lives;
+    feed.className = "feedback no";
+    feed.innerHTML = "✖ الصواب: " + cur.el.ar + ' <span class="ltr" dir="ltr">(' + cur.el.s + ")</span>";
+    if (GM.mt.lives <= 0){ setTimeout(function(){ finishMatch(false); }, 900); return; }
+  }
+  var sc = $("gmScore"); if (sc) sc.innerHTML = GM.mt.score;
+  setTimeout(nextMatchQ, 850);
+}
+function finishMatch(timeUp){
+  if (GM.mode !== "match") return;
+  stopGameTimer();
+  var stars = GM.mt.score >= 150 ? 3 : (GM.mt.score >= 90 ? 2 : (GM.mt.score >= 40 ? 1 : 0));
+  saveGameResult("match", GM.mt.score, stars);
+  $("gamesBody").innerHTML = gameEndHTML("نتيجة مطابقة العناصر", GM.mt.score, stars,
+    (timeUp ? '<p style="color:#dc2626;font-weight:bold">⏰ انتهى الوقت!</p>' : '<p>نفدت القلوب ❤️</p>') + "<p>وصلت إلى المستوى <b>" + GM.mt.level + "</b></p>");
+  GM.mode = "match";
+  $("gmAgain").onclick = startMatchGame;
+  $("gmHome").onclick = renderGamesHome;
+}
+/* ---------- لعبة سباق الموازنة ---------- */
+function startBalanceGame(){
+  GM.mode = "balance";
+  GM.bl = { eq:0, coef:[], score:0, lives:3, level:1, solved:0, locked:false, order:shuffle([0,1,2,3,4]) };
+  var timerHTML = '<span class="gstat" id="gmTimer">⏱️ 90 ث</span>';
+  var h = gamesHead("⚖️ سباق موازنة المعادلات", 0,
+      '<span class="gstat lives">❤️ <span id="gmLives">3</span></span><span class="gstat">المستوى <span id="gmLevel">1</span></span>' + timerHTML);
+  h += '<div id="blZone"></div></div>';
+  $("gamesBody").innerHTML = h;
+  wireGameBack();
+  startGameTimer(90);
+  nextBalanceRound();
+}
+function nextBalanceRound(){
+  if (GM.mode !== "balance") return;
+  if (GM.bl.solved >= GM.bl.order.length){ finishBalance(false); return; }
+  GM.bl.eq = GM.bl.order[GM.bl.solved];
+  var eq = EQUATIONS[GM.bl.eq];
+  GM.bl.coef = [];
+  for (var i=0;i<eq.species.length;i++) GM.bl.coef.push(1);
+  GM.bl.locked = false;
+  renderBalanceRound("");
+}
+function renderBalanceRound(feedHTML){
+  var eq = EQUATIONS[GM.bl.eq], h = "", i;
+  var eqStr = "";
+  for (i=0;i<eq.species.length;i++){
+    if (i>0) eqStr += (eq.side[i] !== eq.side[i-1]) ? " → " : " + ";
+    eqStr += (GM.bl.coef[i] > 1 ? GM.bl.coef[i] : "") + eq.species[i].replace(/(\d+)/g, "<sub>$1</sub>");
+  }
+  h += '<p class="center" style="margin:6px 0"><b>' + eq.name + '</b> — وازِنها (معادلة ' + (GM.bl.solved+1) + ' من ' + GM.bl.order.length + ')</p>'
+     + '<div class="eqbig" id="blEqBig">' + eqStr + '</div>';
+  for (i=0;i<eq.species.length;i++){
+    h += '<div class="coefrow"><span class="coefname">' + formulaHTML(eq.species[i]) + (eq.side[i]===0 ? ' <span class="small">(متفاعل)</span>' : ' <span class="small">(ناتج)</span>') + '</span>'
+      + '<button class="coefbtn" data-bd="' + i + '" aria-label="إنقاص معامل ' + eq.species[i] + '">−</button><input type="number" class="coefinput" data-bv="' + i + '" value="' + GM.bl.coef[i] + '" min="1" max="9" inputmode="numeric" aria-label="معامل ' + eq.species[i] + '"><button class="coefbtn" data-bi="' + i + '" aria-label="زيادة معامل ' + eq.species[i] + '">+</button></div>';
+  }
+  h += '<div id="blFeed">' + (feedHTML || "") + '</div><button class="btn block" id="blCheck" style="font-size:18px">✔ تحقق من الموازنة</button>';
+  $("blZone").innerHTML = h;
+  var dec = $("blZone").querySelectorAll("[data-bd]"), inc = $("blZone").querySelectorAll("[data-bi]"), cvs = $("blZone").querySelectorAll("[data-bv]"), j;
+  for (j=0;j<dec.length;j++) dec[j].onclick = function(){ var k=parseInt(this.getAttribute("data-bd"),10); if (GM.bl.coef[k] > 1){ GM.bl.coef[k]--; renderBalanceRound(""); } };
+  for (j=0;j<inc.length;j++) inc[j].onclick = function(){ var k=parseInt(this.getAttribute("data-bi"),10); if (GM.bl.coef[k] < 9){ GM.bl.coef[k]++; renderBalanceRound(""); } };
+  for (j=0;j<cvs.length;j++) cvs[j].onchange = function(){
+    var k = parseInt(this.getAttribute("data-bv"),10), v = parseInt(this.value, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 9) v = 9;
+    GM.bl.coef[k] = v; this.value = v;
+    var eq2 = EQUATIONS[GM.bl.eq], s = "", x;
+    for (x=0;x<eq2.species.length;x++){
+      if (x>0) s += (eq2.side[x] !== eq2.side[x-1]) ? " → " : " + ";
+      s += (GM.bl.coef[x] > 1 ? GM.bl.coef[x] : "") + eq2.species[x].replace(/(\d+)/g, "<sub>$1</sub>");
+    }
+    var big = $("blEqBig"); if (big) big.innerHTML = s;
+  };
+  $("blCheck").onclick = checkBalanceGame;
+}
+function balanceCounts(eq, coef, side){
+  var counts = {};
+  for (var i=0;i<eq.species.length;i++){
+    if (eq.side[i] !== side) continue;
+    for (var a in eq.atoms[i]) counts[a] = (counts[a]||0) + eq.atoms[i][a] * coef[i];
+  }
+  return counts;
+}
+function checkBalanceGame(){
+  if (GM.bl.locked || GM.mode !== "balance") return;
+  var eq = EQUATIONS[GM.bl.eq];
+  var L = balanceCounts(eq, GM.bl.coef, 0), R = balanceCounts(eq, GM.bl.coef, 1);
+  var atoms = {}, a, allOk = true, rows = "";
+  for (a in L) atoms[a] = 1;
+  for (a in R) atoms[a] = 1;
+  for (a in atoms){
+    var lv = L[a]||0, rv = R[a]||0, ok = (lv === rv);
+    if (!ok) allOk = false;
+    rows += '<tr class="' + (ok ? "balanced" : "unbalanced") + '"><td class="ltr" dir="ltr">' + a + "</td><td>" + lv + "</td><td>" + rv + "</td><td>" + (ok ? "✔" : "✖") + "</td></tr>";
+  }
+  var table = '<table class="atomtable"><tr><th>العنصر</th><th>المتفاعلات</th><th>النواتج</th><th></th></tr>' + rows + "</table>";
+  if (allOk){
+    GM.bl.locked = true;
+    GM.bl.score += 30;
+    GM.bl.solved++;
+    GM.bl.level = GM.bl.solved + 1;
+    var sc = $("gmScore"); if (sc) sc.innerHTML = GM.bl.score;
+    var lv2 = $("gmLevel"); if (lv2) lv2.innerHTML = Math.min(GM.bl.level, GM.bl.order.length);
+    renderBalanceRound(table + '<div class="feedback ok">✔ موزونة! +٣٠ نقطة</div>' + (GM.bl.solved >= GM.bl.order.length ? "" : '<button class="btn block" id="blNext">المعادلة التالية ←</button>'));
+    var ck = $("blCheck"); if (ck) ck.disabled = true;
+    if (GM.bl.solved >= GM.bl.order.length){ setTimeout(function(){ finishBalance(false); }, 1200); }
+    else { $("blNext").onclick = nextBalanceRound; }
+  } else {
+    GM.bl.lives--;
+    var lvEl = $("gmLives"); if (lvEl) lvEl.innerHTML = GM.bl.lives;
+    if (GM.bl.lives <= 0){
+      renderBalanceRound(table + '<div class="feedback no">✖ ليست موزونة — ونفدت القلوب!</div>');
+      var ck2 = $("blCheck"); if (ck2) ck2.disabled = true;
+      setTimeout(function(){ finishBalance(false); }, 1100);
+    } else {
+      renderBalanceRound(table + '<div class="feedback no">✖ ليست موزونة بعد — خسرت قلباً. عدّل المعاملات وحاول مجدداً، ولا تغيّر الأرقام السفلية أبداً.</div>');
+    }
+  }
+}
+function finishBalance(timeUp){
+  if (GM.mode !== "balance") return;
+  stopGameTimer();
+  var stars = GM.bl.solved >= 5 ? 3 : (GM.bl.solved >= 3 ? 2 : (GM.bl.solved >= 1 ? 1 : 0));
+  saveGameResult("balance", GM.bl.score, stars);
+  $("gamesBody").innerHTML = gameEndHTML("نتيجة سباق الموازنة", GM.bl.score, stars,
+    (timeUp ? '<p style="color:#dc2626;font-weight:bold">⏰ انتهى الوقت!</p>' : "") + "<p>وازنت <b>" + GM.bl.solved + "</b> من " + GM.bl.order.length + " معادلات.</p>");
+  GM.mode = "balance";
+  $("gmAgain").onclick = startBalanceGame;
+  $("gmHome").onclick = renderGamesHome;
+}
+
+/* ================= التهيئة ================= */
+function init(){
+  loadS(); applyDark(); buildDrawer();
+  $("hambBtn").onclick = openDrawer;
+  $("drawerShade").onclick = closeDrawer;
+  $("darkBtn").onclick = toggleDark;
+  $("searchBtn").onclick = function(){ show("search"); setTimeout(function(){ $("searchInput").focus(); }, 100); };
+  $("openBookBtn").onclick = function(){ openBook(S.last.u || 0, 0); };
+  $("coverHomeBtn").onclick = function(){ show("home"); };
+  $("continueBtn").onclick = function(){ openBook(S.last.u || 0, S.last.p || 0); };
+  $("bookBack").onclick = function(){ show("units"); };
+  $("quizBack").onclick = function(){ stopTimer(); show("home"); };
+  $("sumBack").onclick = function(){ show("units"); };
+  $("labBack").onclick = function(){ show("home"); };
+  $("gamesBack").onclick = function(){ show("home"); };
+  $("searchBack").onclick = function(){ show("home"); };
+  $("prevPageBtn").onclick = function(){ goPage(-1); };
+  $("nextPageBtn").onclick = function(){ goPage(1); };
+  $("bmBtn").onclick = toggleBookmark;
+  $("tocFilter").oninput = renderTOC;
+  $("searchInput").oninput = doSearch;
+  var navBtns = $("bottomNav").getElementsByTagName("button");
+  for (var i=0;i<navBtns.length;i++) navBtns[i].onclick = function(){ show(this.getAttribute("data-nav")); };
+  var goBtns = document.querySelectorAll("[data-go]");
+  for (i=0;i<goBtns.length;i++) goBtns[i].onclick = function(){ show(this.getAttribute("data-go")); };
+  var accs = document.querySelectorAll("#scr-tools .acc");
+  for (i=0;i<accs.length;i++){ (function(acc){ acc.querySelector(".accHead").onclick = function(){ acc.className = (acc.className.indexOf("open")>=0) ? "acc" : "acc open"; }; })(accs[i]); }
+  /* السحب للتقليب */
+  var tx = 0;
+  var pv = $("pageView");
+  pv.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; }, false);
+  pv.addEventListener("touchend", function(e){
+    var dx = e.changedTouches[0].clientX - tx;
+    if (dx < -55) goPage(1);
+    else if (dx > 55) goPage(-1);
+  }, false);
+  document.addEventListener("keydown", function(e){
+    if ($("scr-book").className.indexOf("on") < 0) return;
+    if (e.keyCode === 37) goPage(1);
+    else if (e.keyCode === 39) goPage(-1);
+  }, false);
+  renderPT();
+  initTools();
+  renderHome();
+  show("cover");
+}
+init();
+</script>
+
+
+</div></body></html>
